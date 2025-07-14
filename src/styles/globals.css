@@ -16,12 +16,37 @@ body {
   overflow-x: hidden;
 }
 
+/* 반응형 레이아웃 기본 */
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Sans KR", Arial, sans-serif;
+  background: #fafbfc;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+@media (max-width: 900px) {
+  main {
+    max-width: 100%;
+    padding: 16px 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 8px 4px;
+  }
+  header,
+  footer,
+  nav {
+    font-size: 0.95rem;
+    padding: 8px 0;
+  }
 }
 
 * {

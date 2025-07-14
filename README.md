@@ -1,40 +1,138 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# 큐레이션 + 견적서 프로젝트
 
-## Getting Started
+- https://docs.google.com/spreadsheets/d/1tKGAKQ7A1C-FWqoy6Q8YMFvX2KAJleHps90VDeelWGw/edit?gid=0#gid=0
 
-First, run the development server:
+## 프로젝트 목표
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- 다양한 여행 패키지를 생성, 저장, 관리할 수 있다.
+- 자유여행을 원하는 고객에게 맞춤 패키지 일정을 추천한다.
+- 여러 패키지 견적서를 하나로 묶어 큐레이션 형태로 고객에게 제공한다.
+- 고객이 패키지 중 원하는 것을 선택할 수 있도록 유도한다.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 기술 스택
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+- Next.js (Page Router)
+- Emotion (css``)
+- React Query
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+---
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## 전체 Task
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. 프로젝트 세팅
 
-## Learn More
+- [x] Next.js + TypeScript 프로젝트 초기화
+- [x] Emotion, React Query 등 필수 패키지 설치
+- [x] ESLint, Prettier 등 개발 환경 세팅
+- [x] Git 저장소 및 .gitignore 설정
 
-To learn more about Next.js, take a look at the following resources:
+### 2. 공통 컴포넌트/레이아웃
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+- [x] 헤더, 푸터, 네비게이션 바 구현
+- [x] 반응형 레이아웃 설계
+- [x] antd(ant design) 디자인 프레임워크 적용
+- [x] 홈 → 큐레이션 메뉴로 변경 및 라우팅
+- [x] 큐레이션 페이지(상세) antd 기반 넓고 시원한 레이아웃으로 리디자인
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 3. 어드민(큐레이션 생성/관리) 기능
 
-## Deploy on Vercel
+#### 3.1 고객 정보 입력 섹션
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [x] 고객 성함 입력 폼
+- [x] 여행 시작일자 선택
+- [x] 인원 수 입력
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+#### 3.2 패키지 관리 섹션
+
+- [x] 패키지 리스트/필터(여행 컨셉, 기간, 제목 검색)
+- [x] 패키지 다중 선택(추천 일정 선별)
+- [x] 새로운 패키지 추가 버튼
+
+#### 3.3 큐레이션 생성
+
+- [x] 고객용 큐레이션 만들기 버튼(푸터)
+- [x] 선택된 패키지로 큐레이션 생성 및 저장
+
+### 4. 고객용 큐레이션 페이지
+
+#### 4.1 소개 섹션
+
+- [x] 큐레이션 소개(가장 많이 물어보는 패키지 등)
+
+#### 4.2 고객 정보 섹션
+
+- [x] 상단에 어드민에서 작성한 고객 정보 노출
+
+#### 4.3 패키지 추천 섹션
+
+- [x] 어드민이 선택한 패키지 카드 형태로 노출
+- [x] 각 카드에 1인 금액 표시
+
+#### 4.4 문의/회사 정보
+
+- [x] 카카오톡, 상담 문의, 웹사이트 정보
+- [x] 회사 어필 섹션
+
+#### 4.5 큐레이션 상세 페이지(넓고 시원한 antd 카드형, 반응형 레이아웃)
+
+### 5. 패키지 관리/생성 기능
+
+#### 5.1 디자인/저장
+
+- [x] 패키지 리스트(antd Table, 추가/수정/삭제/상세)
+- [x] 패키지 상세(슬라이드/탭 구조, 일정/포함/견적/후기 등)
+- [ ] PPT 슬라이드처럼 섹션별 구분
+- [ ] 패키지 이름과 함께 저장 기능
+- [ ] 카테고리, 일정기간(예: 3박 5일) 입력
+
+#### 5.2 패키지 상세 섹션
+
+- [x] 훅: 패키지 설명, MD 추천 이유
+- [x] 스케줄: 일정/포함/후기/견적 등 섹션별 탭 구현
+- [x] 포함사항: 리스트화 및 상세 반영
+- [x] 견적서: 1인 금액, 결제 방식 등 표시
+- [x] 후기: 후기 리스트화, 빈 값 방어 처리
+
+#### 5.3 진행상태
+
+- [x] 패키지 관리/생성 기능 기획 및 UI 설계 중 (완료)
+- [x] 리스트-상세 데이터 구조 통일 및 연동 (완료)
+- [x] 주요 입력/출력 필드(이미지, 설명, 포함, 일정 등) 반영 (완료)
+
+#### 5.4 고도화(다음 단계)
+
+- [x] 상세/수정페이지 용어 및 UI 자연스러운 개선
+- [x] DAY별 스케줄/포함/불포함/견적/쿠폰/어필 등 실제 서비스 구조 반영
+- [ ] 스케줄 블록 직접 편집(드래그/클릭 등)
+- [ ] DAY별 일정 추가/삭제 및 순서 변경
+- [ ] 패키지 복제/템플릿화 기능
+- [ ] UX 개선(입력값 미리보기, 에러/가이드 메시지, 반응형 등)
+- [ ] API 연동(실제 데이터 저장/불러오기)
+- [ ] 테스트/배포/문서화
+
+### 6. 예시 패키지(샘플 데이터)
+
+- [ ] 지친 직장인들을 위한 피로회복 마사지
+- [ ] 어르신 가족 단체 관광
+- [ ] 여자 둘이 많이하는 투어
+- [ ] 인스타그램 투어
+- [ ] 먹짱을 위한 먹방투어(코코레스토랑 무료)
+- [ ] 1일 1마사지(1회 무료)
+- [ ] 단체 워크샵 패키지
+- [ ] 친구와 24시간 패키지(10% 할인)
+- [ ] 사랑받는 스케줄러 패키지
+
+### 7. API/서버 연동
+
+- [ ] 패키지/큐레이션/고객 정보 CRUD API 설계
+- [ ] 프론트-백엔드 연동, 에러/로딩 처리
+
+### 8. 배포/운영
+
+- [ ] Vercel 등 프론트 배포
+- [ ] 도메인 연결, HTTPS 적용
+
+### 9. 테스트/문서화
+
+- [ ] 주요 기능 유닛/E2E 테스트
+- [ ] README, API 명세, 아키텍처 다이어그램 작성
