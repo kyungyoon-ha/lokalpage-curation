@@ -6,6 +6,7 @@ import {
   SmileOutlined,
   ArrowRightOutlined,
 } from "@ant-design/icons";
+import { useQuery } from "@tanstack/react-query";
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -28,6 +29,18 @@ const features = [
 ];
 
 const Home = () => {
+  const { data: curations } = useQuery({
+    queryKey: ["curations"],
+    queryFn: async (): Promise<Curation[]> => {
+      const response = await fetch("/api/curations");
+      const data = await response.json();
+      if (!data.success) {
+        throw new Error(data.error);
+      }
+      return data.data;
+    },
+  });
+
   return (
     <div
       style={{
@@ -75,6 +88,41 @@ const Home = () => {
         >
           큐레이션 둘러보기
         </Button>
+
+        {/* 큐레이션 데이터 표시 */}
+        {curations && curations.length > 0 && (
+          <div style={{ marginBottom: 40 }}>
+            <Title level={3}>최근 큐레이션</Title>
+            <Row gutter={[16, 16]} justify="center">
+              {curations.slice(0, 3).map((curation) => (
+                <Col xs={24} md={8} key={curation.id}>
+                  <Card
+                    bordered={false}
+                    style={{
+                      borderRadius: 12,
+                      boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+                      background: "#fff",
+                    }}
+                  >
+                    <Text strong style={{ fontSize: 16 }}>
+                      {curation.customerName}님의 큐레이션
+                    </Text>
+                    <br />
+                    <Text style={{ color: "#666", fontSize: 14 }}>
+                      {curation.amountAdult + curation.amountKid}명 •{" "}
+                      {curation.duration}
+                    </Text>
+                    <br />
+                    <Text style={{ color: "#1976d2", fontSize: 12 }}>
+                      {curation.startDate}
+                    </Text>
+                  </Card>
+                </Col>
+              ))}
+            </Row>
+          </div>
+        )}
+
         <Row gutter={[32, 32]} justify="center" style={{ marginTop: 0 }}>
           {features.map((f, i) => (
             <Col xs={24} md={8} key={i}>
