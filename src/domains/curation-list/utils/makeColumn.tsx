@@ -1,6 +1,7 @@
 import { useRouter } from "next/router";
 import { ColumnsType } from "antd/es/table";
 import { Button, Tag } from "antd";
+import { formatNumber } from "../../../utils/formatNumber";
 
 export const makeColumn = (
   router: ReturnType<typeof useRouter>
@@ -48,14 +49,14 @@ export const makeColumn = (
     dataIndex: "amountAdult",
     key: "amountAdult",
     align: "center" as const,
-    render: (v: number) => `${v}명`,
+    render: (value: number) => formatNumber(value),
   },
   {
     title: "아동수",
     dataIndex: "amountKid",
     key: "amountKid",
     align: "center" as const,
-    render: (v: number) => `${v}명`,
+    render: (value: number) => formatNumber(value),
   },
   {
     title: "패키지 수",

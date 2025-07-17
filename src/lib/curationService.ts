@@ -49,7 +49,7 @@ export class CurationService {
       ...data,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
-      state: "pending",
+      state: "PENDING",
     };
     await sheet.addRow({
       id,
@@ -59,6 +59,7 @@ export class CurationService {
       startDate: data.startDate,
       duration: data.duration,
       packageIds: JSON.stringify(data.packageIds),
+      state: "PENDING",
     });
     return curation;
   }

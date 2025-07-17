@@ -8,8 +8,25 @@ interface Package {
   recommendReason: string;
   thumbnailUrl?: string;
   productIds: string[];
-  coupons: string[];
+  couponIds: string[];
+  category: string;
+  duration: number;
+  balance: number;
+  deposit: number;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string;
 }
+
+type PackageCategory =
+  | "FAMILY"
+  | "COUPLE"
+  | "SOLO"
+  | "GROUP"
+  | "CO-WORKER"
+  | "KIDS"
+  | "FRIEND"
+  | "ETC";
 
 interface Schedule {
   id: string;
@@ -37,7 +54,11 @@ interface CreatePackageRequest {
   recommendReason: string;
   thumbnailUrl?: string;
   productIds: string[];
-  coupons: string[];
+  couponIds: string[];
+  category: PackageCategory;
+  duration: number;
+  balance: number;
+  deposit: number;
 }
 
 interface UpdatePackageRequest extends Partial<CreatePackageRequest> {

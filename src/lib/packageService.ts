@@ -44,7 +44,7 @@ export class PackageService {
     const sheet = doc.sheetsByTitle["Packages"];
     if (!sheet) throw new Error("Packages sheet not found");
     const id = this.generateId();
-    const pkg: Package = { id, ...data };
+
     await sheet.addRow({
       id,
       title: data.title,
@@ -53,9 +53,23 @@ export class PackageService {
       recommendReason: data.recommendReason,
       thumbnailUrl: data.thumbnailUrl || "",
       productIds: JSON.stringify(data.productIds),
-      coupons: JSON.stringify(data.coupons),
+      couponIds: JSON.stringify(data.couponIds),
+      category: data.category,
+      duration: data.duration,
+      balance: data.balance,
+      deposit: data.deposit,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
     });
-    return pkg;
+    return {
+      id,
+      ...data,
+      couponIds: [],
+      productIds: [],
+      createdAt: "",
+      updatedAt: "",
+      createdBy: "",
+    };
   }
 
   async updatePackage(
@@ -99,26 +113,28 @@ export class PackageService {
   private rowToPackage(row: GoogleSpreadsheetRow): Package {
     // JSON 파싱을 안전하게 처리
     let productIds: string[] = [];
-    let coupons: string[] = [];
+    let couponIds: string[] = [];
 
-    try {
-      const productIdsStr = row.get("productIds");
-      if (productIdsStr && productIdsStr.trim() !== "") {
-        productIds = JSON.parse(productIdsStr);
-      }
-    } catch (error) {
-      console.warn("Failed to parse productIds JSON:", error);
-      productIds = [];
+    const productIdsStr = row.get("productIds");
+    const couponIdsStr = row.get("couponIds");
+
+    if (productIdsStr.startsWith("[") && productIdsStr.endsWith("]")) {
+      productIds = JSON.parse(productIdsStr);
+    } else {
+      // 쉼표로 구분된 문자열인 경우
+      productIds = productIdsStr
+        .split(",")
+        .map((id: string) => id.trim())
+        .filter((id: string) => id !== "");
     }
 
-    try {
-      const couponsStr = row.get("coupons");
-      if (couponsStr && couponsStr.trim() !== "") {
-        coupons = JSON.parse(couponsStr);
-      }
-    } catch (error) {
-      console.warn("Failed to parse coupons JSON:", error);
-      coupons = [];
+    if (couponIdsStr.startsWith("[") && couponIdsStr.endsWith("]")) {
+      couponIds = JSON.parse(couponIdsStr);
+    } else {
+      couponIds = couponIdsStr
+        .split(",")
+        .map((id: string) => id.trim())
+        .filter((id: string) => id !== "");
     }
 
     return {
@@ -129,7 +145,14 @@ export class PackageService {
       recommendReason: row.get("recommendReason") || "",
       thumbnailUrl: row.get("thumbnailUrl") || "",
       productIds,
-      coupons,
+      couponIds,
+      category: row.get("category") || "",
+      duration: row.get("duration") || 0,
+      balance: row.get("balance") || 0,
+      deposit: row.get("deposit") || 0,
+      createdAt: row.get("createdAt") || "",
+      updatedAt: row.get("updatedAt") || "",
+      createdBy: row.get("createdBy") || "",
     };
   }
 }
