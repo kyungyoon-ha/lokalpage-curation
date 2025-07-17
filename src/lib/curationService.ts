@@ -44,7 +44,13 @@ export class CurationService {
     const sheet = doc.sheetsByTitle["Curations"];
     if (!sheet) throw new Error("Curations sheet not found");
     const id = this.generateId();
-    const curation: Curation = { id, ...data };
+    const curation: Curation = {
+      id,
+      ...data,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      state: "pending",
+    };
     await sheet.addRow({
       id,
       customerName: data.customerName,
@@ -94,15 +100,24 @@ export class CurationService {
   }
 
   private rowToCuration(row: GoogleSpreadsheetRow): Curation {
-    // JSON 파싱을 안전하게 처리
+    // packageIds를 쉼표로 구분된 문자열에서 배열로 변환
     let packageIds: string[] = [];
     try {
       const packageIdsStr = row.get("packageIds");
       if (packageIdsStr && packageIdsStr.trim() !== "") {
-        packageIds = JSON.parse(packageIdsStr);
+        // JSON 형식인지 확인
+        if (packageIdsStr.startsWith("[") && packageIdsStr.endsWith("]")) {
+          packageIds = JSON.parse(packageIdsStr);
+        } else {
+          // 쉼표로 구분된 문자열인 경우
+          packageIds = packageIdsStr
+            .split(",")
+            .map((id: string) => id.trim())
+            .filter((id: string) => id !== "");
+        }
       }
     } catch (error) {
-      console.warn("Failed to parse packageIds JSON:", error);
+      console.warn("Failed to parse packageIds:", error);
       packageIds = [];
     }
 
@@ -114,6 +129,9 @@ export class CurationService {
       startDate: row.get("startDate") || "",
       duration: row.get("duration") || "",
       packageIds,
+      createdAt: row.get("createdAt") || "",
+      updatedAt: row.get("updatedAt") || "",
+      state: row.get("state") || "pending",
     };
   }
 }

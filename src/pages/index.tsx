@@ -6,7 +6,8 @@ import {
   SmileOutlined,
   ArrowRightOutlined,
 } from "@ant-design/icons";
-import { useQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { useRouter } from "next/router";
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -29,10 +30,11 @@ const features = [
 ];
 
 const Home = () => {
-  const { data: curations } = useQuery({
+  const router = useRouter();
+  const { data: curations } = useSuspenseQuery({
     queryKey: ["curations"],
     queryFn: async (): Promise<Curation[]> => {
-      const response = await fetch("/api/curations");
+      const response = await fetch("http://localhost:3000/api/curations");
       const data = await response.json();
       if (!data.success) {
         throw new Error(data.error);
@@ -97,11 +99,14 @@ const Home = () => {
               {curations.slice(0, 3).map((curation) => (
                 <Col xs={24} md={8} key={curation.id}>
                   <Card
-                    bordered={false}
                     style={{
                       borderRadius: 12,
                       boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
                       background: "#fff",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => {
+                      router.push(`/curation/${curation.id}`);
                     }}
                   >
                     <Text strong style={{ fontSize: 16 }}>

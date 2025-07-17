@@ -8,7 +8,12 @@ interface Curation {
   startDate: string;
   duration: string;
   packageIds: string[];
+  createdAt: string;
+  updatedAt: string;
+  state: CurationState;
 }
+
+type CurationState = "PENDING" | "CONFIRMED" | "CANCELLED" | "COMPLETED";
 
 interface CurationPackageProductOption {
   id: string;
