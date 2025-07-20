@@ -44,7 +44,7 @@ const CurationList = () => {
           <Title level={2} style={{ margin: 0 }}>
             로컬페이지 큐레이션
           </Title>
-          <Button type="primary" onClick={() => router.push("/admin")}>
+          <Button type="primary" onClick={() => router.push("/curation/form")}>
             큐레이션 만들기
           </Button>
         </Space>

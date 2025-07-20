@@ -12,8 +12,9 @@ import {
   Alert,
   Space,
 } from "antd";
-import { ArrowLeftOutlined } from "@ant-design/icons";
-import { initialPackages } from "../package";
+import Image from "next/image";
+// import { ArrowLeftOutlined } from "@ant-design/icons";
+// import { initialPackages } from "../package";
 // Package 타입을 직접 정의 (initialPackages와 동일하게)
 type ScheduleBlock = {
   id: number;
@@ -210,9 +211,16 @@ const renderScheduleGrid = (
 const PackageDetailPage: React.FC = () => {
   const router = useRouter();
   // 패키지 id에 맞는 데이터 추출
-  const pkg = initialPackages.find((p) => p.id === Number(router.query.id)) as
-    | Package
-    | undefined;
+  // const pkg = initialPackages.find((p) => p.id === Number(router.query.id)) as
+  //   | Package
+  //   | undefined;
+  const pkg = {
+    id: 1,
+    name: "패키지 1",
+    category: "카테고리 1",
+    duration: "1일",
+    price: 100000,
+  } as Package;
 
   if (!pkg) {
     return (
@@ -226,7 +234,7 @@ const PackageDetailPage: React.FC = () => {
     <div style={{ maxWidth: 1100, margin: "40px auto", padding: 0 }}>
       <Button
         type="link"
-        icon={<ArrowLeftOutlined />}
+        // icon={<ArrowLeftOutlined />}
         onClick={() => router.back()}
         style={{ marginBottom: 16 }}
       >
@@ -235,7 +243,7 @@ const PackageDetailPage: React.FC = () => {
       <Card bordered style={{ borderRadius: 16, marginBottom: 32 }}>
         <Row gutter={32} align="middle">
           <Col xs={24} md={8}>
-            <img
+            <Image
               src={pkg.img}
               alt={pkg.name}
               style={{

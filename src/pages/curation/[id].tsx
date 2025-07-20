@@ -1,15 +1,16 @@
 import React from "react";
 import { useRouter } from "next/router";
 import { Card, Button, Tag } from "antd";
-import { initialPackages } from "../package";
-import {
-  UserOutlined,
-  CalendarOutlined,
-  TeamOutlined,
-  PhoneOutlined,
-  GlobalOutlined,
-  MessageOutlined,
-} from "@ant-design/icons";
+import Image from "next/image";
+// import { initialPackages } from "../package";
+// import {
+//   UserOutlined,
+//   CalendarOutlined,
+//   TeamOutlined,
+//   PhoneOutlined,
+//   GlobalOutlined,
+//   MessageOutlined,
+// } from "@ant-design/icons";
 
 // 샘플 데이터 (실제 서비스에서는 API로 대체)
 export const sampleCurations = [
@@ -229,9 +230,10 @@ const CurationDetailPage: React.FC = () => {
   const router = useRouter();
   const { id } = router.query;
   const curation = sampleCurations.find((c) => String(c.id) === String(id));
-  const packageDetails = (curation?.packages || []).map((pkg) =>
-    initialPackages.find((p) => p.id === pkg.id)
-  );
+  // const packageDetails = (curation?.packages || []).map((pkg) =>
+  //   initialPackages.find((p) => p.id === pkg.id)
+  // );
+  const packageDetails = [];
   if (!curation) return <div>존재하지 않는 큐레이션입니다.</div>;
 
   return (
@@ -276,15 +278,15 @@ const CurationDetailPage: React.FC = () => {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <UserOutlined style={{ fontSize: 32, color: "#1976d2" }} />
+          {/* <UserOutlined style={{ fontSize: 32, color: "#1976d2" }} /> */}
           <div style={{ flex: 1 }}>
             <div style={{ fontWeight: 700, fontSize: 18 }}>
               demo 고객님을 위한 추천
             </div>
             <div style={{ color: "#888", fontSize: 15, marginTop: 2 }}>
-              <CalendarOutlined style={{ marginRight: 4 }} /> 출발일:{" "}
+              {/* <CalendarOutlined style={{ marginRight: 4 }} /> 출발일:{" "} */}
               {curation.startDate} &nbsp;{" "}
-              <TeamOutlined style={{ marginRight: 4 }} /> {curation.peopleCount}
+              {/* <TeamOutlined style={{ marginRight: 4 }} /> {curation.peopleCount} */}
               명
             </div>
           </div>
@@ -340,7 +342,7 @@ const CurationDetailPage: React.FC = () => {
                   }}
                 >
                   {pkg.img ? (
-                    <img
+                    <Image
                       src={pkg.img}
                       alt={pkg.name}
                       style={{
@@ -493,7 +495,7 @@ const CurationDetailPage: React.FC = () => {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <MessageOutlined style={{ fontSize: 28, color: "#fbc02d" }} />
+            {/* <MessageOutlined style={{ fontSize: 28, color: "#fbc02d" }} /> */}
             <div>
               <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 2 }}>
                 카카오톡 상담
@@ -511,7 +513,7 @@ const CurationDetailPage: React.FC = () => {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <PhoneOutlined style={{ fontSize: 28, color: "#43a047" }} />
+            {/* <PhoneOutlined style={{ fontSize: 28, color: "#43a047" }} /> */}
             <div>
               <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 2 }}>
                 전화 상담
@@ -529,7 +531,7 @@ const CurationDetailPage: React.FC = () => {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <GlobalOutlined style={{ fontSize: 28, color: "#1976d2" }} />
+            {/* <GlobalOutlined style={{ fontSize: 28, color: "#1976d2" }} /> */}
             <div>
               <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 2 }}>
                 웹사이트

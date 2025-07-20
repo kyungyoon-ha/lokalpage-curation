@@ -2,7 +2,6 @@ import { Space } from "antd";
 import { ColumnsType } from "antd/es/table";
 import Link from "next/link";
 import { Button } from "antd";
-import { EyeOutlined, EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { useRouter } from "next/router";
 import { formatNumber } from "../../../utils/formatNumber";
 
@@ -52,30 +51,21 @@ export const makeColumn = (
       <div style={{ fontSize: 13 }}>{record.createdBy}</div>
     ),
   },
-
   {
     title: "액션",
     key: "action",
     render: (_: unknown, record: Package) => (
       <Space>
         <Link href={`/package/${record.id}`} passHref>
-          <Button icon={<EyeOutlined />} size="small">
-            상세
-          </Button>
+          <Button size="small">👁️ 상세</Button>
         </Link>
         <Button
-          icon={<EditOutlined />}
           size="small"
           onClick={() => router.push(`/package/form?id=${record.id}`)}
         >
           수정
         </Button>
-        <Button
-          icon={<DeleteOutlined />}
-          size="small"
-          danger
-          onClick={() => {}}
-        >
+        <Button size="small" danger onClick={() => {}}>
           삭제
         </Button>
         <Button size="small" onClick={() => {}}>

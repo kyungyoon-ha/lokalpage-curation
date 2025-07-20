@@ -1,5 +1,6 @@
 import { GoogleSpreadsheet, GoogleSpreadsheetRow } from "google-spreadsheet";
 import { JWT } from "google-auth-library";
+import { format } from "date-fns";
 
 const SPREADSHEET_ID = process.env.GOOGLE_SPREADSHEET_ID!;
 const GOOGLE_SERVICE_ACCOUNT_EMAIL = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL!;
@@ -27,7 +28,7 @@ export class CurationService {
     const sheet = doc.sheetsByTitle["Curations"];
     if (!sheet) throw new Error("Curations sheet not found");
     const rows = await sheet.getRows();
-    return rows.map((row) => this.rowToCuration(row));
+    return rows.map((row) => this.rowToCuration(row)).reverse();
   }
 
   async getCurationById(id: string): Promise<Curation | null> {
@@ -39,28 +40,36 @@ export class CurationService {
     return row ? this.rowToCuration(row) : null;
   }
 
-  async createCuration(data: CreateCurationRequest): Promise<Curation> {
+  async createCuration(data: string): Promise<Curation> {
     await this.initDoc();
     const sheet = doc.sheetsByTitle["Curations"];
     if (!sheet) throw new Error("Curations sheet not found");
     const id = this.generateId();
+
+    const parsedData = JSON.parse(data) as CreateCurationRequest;
+
     const curation: Curation = {
       id,
-      ...data,
+      ...parsedData,
+      packageIds: parsedData.packageIds,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       state: "PENDING",
     };
+
     await sheet.addRow({
-      id,
-      customerName: data.customerName,
-      amountAdult: data.amountAdult,
-      amountKid: data.amountKid,
-      startDate: data.startDate,
-      duration: data.duration,
-      packageIds: JSON.stringify(data.packageIds),
-      state: "PENDING",
+      id: curation.id,
+      customerName: curation.customerName,
+      amountAdult: curation.amountAdult,
+      amountKid: curation.amountKid,
+      startDate: format(curation.startDate, "yyyy-MM-dd"),
+      duration: curation.duration,
+      packageIds: curation.packageIds.join(","),
+      createdAt: curation.createdAt,
+      updatedAt: curation.updatedAt,
+      state: curation.state,
     });
+
     return curation;
   }
 

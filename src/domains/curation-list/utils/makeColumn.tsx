@@ -2,6 +2,9 @@ import { useRouter } from "next/router";
 import { ColumnsType } from "antd/es/table";
 import { Button, Tag } from "antd";
 import { formatNumber } from "../../../utils/formatNumber";
+import { Space } from "antd";
+import Link from "next/link";
+import { format } from "date-fns";
 
 export const makeColumn = (
   router: ReturnType<typeof useRouter>
@@ -70,19 +73,33 @@ export const makeColumn = (
     dataIndex: "createdAt",
     key: "createdAt",
     align: "center" as const,
-    render: (v: string) => v?.slice(0, 10),
+    render: (dateString: string) => {
+      if (!dateString) return "-";
+      const date = new Date(dateString);
+      return isNaN(date.getTime()) ? "-" : format(date, "yyyy-MM-dd");
+    },
   },
   {
-    title: "상세",
+    title: "액션",
     key: "action",
-    align: "center" as const,
     render: (_: unknown, record: Curation) => (
-      <Button
-        type="primary"
-        onClick={() => router.push(`/curation/${record.id}`)}
-      >
-        상세보기
-      </Button>
+      <Space>
+        <Link href={`/curation/${record.id}`} passHref>
+          <Button size="small">👁️ 상세</Button>
+        </Link>
+        <Button
+          size="small"
+          onClick={() => router.push(`/package/form?id=${record.id}`)}
+        >
+          ✏️ 수정
+        </Button>
+        <Button size="small" danger onClick={() => {}}>
+          🗑️ 삭제
+        </Button>
+        <Button size="small" onClick={() => {}}>
+          📋 복제
+        </Button>
+      </Space>
     ),
   },
 ];
