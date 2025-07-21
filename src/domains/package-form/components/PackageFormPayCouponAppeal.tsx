@@ -1,16 +1,16 @@
-import React from "react";
-import { Card, Form, Input, Select } from "antd";
+import React from 'react'
+import { Card, Form, Input, Select } from 'antd'
 
-const { Option } = Select;
+const { Option } = Select
 
-const PackagePayCouponAppealForm: React.FC = () => (
+const PackageFormPayCouponAppeal: React.FC = () => (
   <>
     <Card bordered style={{ marginBottom: 24 }}>
       <h4>견적 및 결제 안내</h4>
       <Form.Item
         name="payType"
         label="결제방식"
-        rules={[{ required: true, message: "결제방식을 입력하세요." }]}
+        rules={[{ required: true, message: '결제방식을 입력하세요.' }]}
       >
         <Select>
           <Option value="현장지불">현장지불</Option>
@@ -31,6 +31,6 @@ const PackagePayCouponAppealForm: React.FC = () => (
       </Form.Item>
     </Card>
   </>
-);
+)
 
-export default PackagePayCouponAppealForm;
+export default PackageFormPayCouponAppeal

@@ -55,6 +55,7 @@ const CurationList = () => {
           pagination={false}
           bordered
           loading={isLoading}
+          size="small"
         />
       </Card>
     </div>

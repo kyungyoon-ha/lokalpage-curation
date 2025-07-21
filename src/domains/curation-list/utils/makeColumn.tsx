@@ -82,6 +82,7 @@ export const makeColumn = (
   {
     title: "액션",
     key: "action",
+    align: "center" as const,
     render: (_: unknown, record: Curation) => (
       <Space>
         <Link href={`/curation/${record.id}`} passHref>
@@ -89,15 +90,9 @@ export const makeColumn = (
         </Link>
         <Button
           size="small"
-          onClick={() => router.push(`/package/form?id=${record.id}`)}
+          onClick={() => router.push(`/curation/form?id=${record.id}`)}
         >
           ✏️ 수정
-        </Button>
-        <Button size="small" danger onClick={() => {}}>
-          🗑️ 삭제
-        </Button>
-        <Button size="small" onClick={() => {}}>
-          📋 복제
         </Button>
       </Space>
     ),

@@ -1,24 +1,24 @@
-import React from "react";
-import { Form, Input, Select, Card, Typography } from "antd";
+import React from 'react'
+import { Form, Input, Select, Card, Typography } from 'antd'
 
-const { Title } = Typography;
+const { Title } = Typography
 
-const { Option } = Select;
+const { Option } = Select
 
-const PackageBasicInfoForm: React.FC = () => (
+const PackageFormBasicInfo: React.FC = () => (
   <Card style={{ marginBottom: 24 }}>
     <Title level={4}>기본 정보</Title>
     <Form.Item
       name="name"
       label="패키지명"
-      rules={[{ required: true, message: "패키지명을 입력하세요." }]}
+      rules={[{ required: true, message: '패키지명을 입력하세요.' }]}
     >
       <Input />
     </Form.Item>
     <Form.Item
       name="category"
       label="카테고리"
-      rules={[{ required: true, message: "카테고리를 입력하세요." }]}
+      rules={[{ required: true, message: '카테고리를 입력하세요.' }]}
     >
       <Select>
         <Option value="마사지">마사지</Option>
@@ -31,7 +31,7 @@ const PackageBasicInfoForm: React.FC = () => (
     <Form.Item
       name="duration"
       label="기간"
-      rules={[{ required: true, message: "기간을 선택하세요." }]}
+      rules={[{ required: true, message: '기간을 선택하세요.' }]}
     >
       <Select placeholder="기간을 선택하세요">
         <Option value="3박 4일">3박 4일</Option>
@@ -47,11 +47,11 @@ const PackageBasicInfoForm: React.FC = () => (
     <Form.Item
       name="img"
       label="이미지 URL"
-      rules={[{ required: true, message: "이미지 URL을 입력하세요." }]}
+      rules={[{ required: true, message: '이미지 URL을 입력하세요.' }]}
     >
       <Input placeholder="https://..." />
     </Form.Item>
   </Card>
-);
+)
 
-export default PackageBasicInfoForm;
+export default PackageFormBasicInfo

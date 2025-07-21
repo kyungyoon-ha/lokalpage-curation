@@ -65,12 +65,6 @@ export const makeColumn = (
         >
           수정
         </Button>
-        <Button size="small" danger onClick={() => {}}>
-          삭제
-        </Button>
-        <Button size="small" onClick={() => {}}>
-          복제
-        </Button>
       </Space>
     ),
   },

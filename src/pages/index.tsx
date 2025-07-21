@@ -1,11 +1,11 @@
 import React from "react";
 import { Card, Typography, Button, Row, Col, Space } from "antd";
-// import {
-//   RocketOutlined,
-//   StarOutlined,
-//   SmileOutlined,
-//   ArrowRightOutlined,
-// } from "@ant-design/icons";
+import {
+  RocketOutlined,
+  StarOutlined,
+  SmileOutlined,
+  ArrowRightOutlined,
+} from "@ant-design/icons";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 
@@ -13,17 +13,17 @@ const { Title, Paragraph, Text } = Typography;
 
 const features = [
   {
-    // icon: <RocketOutlined style={{ fontSize: 32, color: "#1976d2" }} />,
+    icon: <RocketOutlined style={{ fontSize: 32, color: "#1976d2" }} />,
     title: "초간편 여행 큐레이션",
     desc: "여행 목적, 취향, 예산에 맞춘 맞춤형 패키지와 일정을 한 번에!",
   },
   {
-    // icon: <StarOutlined style={{ fontSize: 32, color: "#ff9800" }} />,
+    icon: <StarOutlined style={{ fontSize: 32, color: "#ff9800" }} />,
     title: "MD가 직접 고른 추천",
     desc: "현지 전문가와 MD가 직접 검증한 프리미엄 여행 상품만 선별",
   },
   {
-    // icon: <SmileOutlined style={{ fontSize: 32, color: "#43a047" }} />,
+    icon: <SmileOutlined style={{ fontSize: 32, color: "#43a047" }} />,
     title: "견적/상담/예약까지 원스톱",
     desc: "상담부터 견적, 예약, 결제까지 한 번에 쉽고 빠르게!",
   },
@@ -78,7 +78,7 @@ const Home = () => {
         <Button
           type="primary"
           size="large"
-          // icon={<ArrowRightOutlined />}
+          icon={<ArrowRightOutlined />}
           href="/curation"
           style={{
             fontWeight: 600,
@@ -103,7 +103,6 @@ const Home = () => {
                       borderRadius: 12,
                       boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
                       background: "#fff",
-                      cursor: "pointer",
                     }}
                     onClick={() => {
                       router.push(`/curation/${curation.id}`);
@@ -146,7 +145,7 @@ const Home = () => {
                   align="center"
                   style={{ width: "100%" }}
                 >
-                  {/* {f.icon} */}
+                  {f.icon}
                   <Text strong style={{ fontSize: 20 }}>
                     {f.title}
                   </Text>
