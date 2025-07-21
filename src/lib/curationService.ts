@@ -48,9 +48,25 @@ export class CurationService {
 
     const parsedData = JSON.parse(data) as CreateCurationRequest
 
+    // startDate 처리 (dayjs 객체일 수 있음)
+    let startDate: string
+    const startDateValue = parsedData.startDate
+    if (startDateValue) {
+      if (typeof startDateValue === 'object' && startDateValue !== null) {
+        // dayjs 객체인 경우
+        startDate = startDateValue.format('YYYY-MM-DD')
+      } else {
+        // 문자열인 경우
+        startDate = startDateValue as string
+      }
+    } else {
+      startDate = new Date().toISOString().split('T')[0] // 기본값으로 오늘 날짜
+    }
+
     const curation: Curation = {
       id,
       ...parsedData,
+      startDate,
       packageIds: parsedData.packageIds,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -62,7 +78,7 @@ export class CurationService {
       customerName: curation.customerName,
       amountAdult: curation.amountAdult,
       amountKid: curation.amountKid,
-      startDate: format(curation.startDate, 'yyyy-MM-dd'),
+      startDate: format(new Date(startDate), 'yyyy-MM-dd'),
       duration: curation.duration,
       packageIds: curation.packageIds.join(','),
       createdAt: curation.createdAt,
@@ -82,11 +98,20 @@ export class CurationService {
 
     if (!row) throw new Error('Curation not found')
     const parsedData = JSON.parse(updateData) as UpdateCurationRequest
+
     Object.entries(parsedData).forEach(([key, value]) => {
-      if (key === 'startDate'){
-        row.set('startDate', format(parsedData.startDate, 'yyyy-MM-dd'))
-      }
-      else if (key === 'packageIds' && value) {
+      if (key === 'startDate' && value) {
+        // startDate 처리 (dayjs 객체일 수 있음)
+        let startDate: string
+        if (typeof value === 'object' && value !== null) {
+          // dayjs 객체인 경우
+          startDate = value.format('YYYY-MM-DD')
+        } else {
+          // 문자열인 경우
+          startDate = value as string
+        }
+        row.set('startDate', format(new Date(startDate), 'yyyy-MM-dd'))
+      } else if (key === 'packageIds' && value) {
         row.set('packageIds', JSON.stringify(value))
       } else if (value !== undefined) {
         row.set(key, value)

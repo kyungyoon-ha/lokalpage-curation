@@ -1,0 +1,3 @@
+[submodule "src/protocol/repo"]
+	path = src/protocol/repo
+	url = https://github.com/lokalpage/lokalpage-protocol.git

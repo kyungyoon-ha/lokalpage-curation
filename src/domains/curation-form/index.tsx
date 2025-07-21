@@ -1,28 +1,19 @@
 import { css } from '@emotion/react'
-import {
-  Form,
-  Input,
-  DatePicker,
-  Select,
-  InputNumber,
-  Button,
-  Typography,
-  message,
-} from 'antd'
+import { Form, Input, DatePicker, Select, InputNumber, Typography } from 'antd'
 import { useEffect, useState } from 'react'
 import CurationFormPackage from './components/CurationFormPackage'
-import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/router'
 import { useQuery } from '@tanstack/react-query'
 import dayjs from 'dayjs'
-import { useQueryClient } from '@tanstack/react-query'
+import CurationFormSubmitCreate from './components/CurationFormSubmitCreate'
+import CurationFormSubmitUpdate from './components/CurationFormSubmitUpdate'
 
 const { Title } = Typography
 const { Option } = Select
 
 const CurationForm = () => {
   const [form] = Form.useForm()
-  const queryClient = useQueryClient()
+
   const router = useRouter()
   const { id } = router.query
 
@@ -36,55 +27,6 @@ const CurationForm = () => {
       ),
     enabled: !!id,
   })
-
-  const { mutate: updateCuration, isPending: isUpdating } = useMutation({
-    mutationFn: (data: CreateCurationRequest) => {
-      console.log(data)
-      return fetch(`http://localhost:3000/api/curations/${id}`, {
-        method: 'PUT',
-        body: JSON.stringify(data),
-      })
-    },
-    onSuccess: () => {
-      message.success('큐레이션 수정 완료')
-      queryClient.invalidateQueries({ queryKey: ['curations'] })
-      router.push('/curation')
-    },
-  })
-  const { mutate: createCuration, isPending: isCreating } = useMutation({
-    mutationFn: (data: CreateCurationRequest) => {
-      return fetch('http://localhost:3000/api/curations', {
-        method: 'POST',
-        body: JSON.stringify(data),
-      })
-    },
-    onSuccess: () => {
-      message.success('큐레이션 생성 완료')
-      queryClient.invalidateQueries({ queryKey: ['curations'] })
-      router.push('/curation')
-    },
-  })
-
-  const handleCreateCuration = () => {
-    if (packageIds.length === 0) return message.error('패키지를 선택하세요.')
-
-    if (id) {
-      updateCuration({
-        id,
-        ...form.getFieldsValue(),
-      })
-      return
-    }
-
-    createCuration({
-      customerName: form.getFieldValue('customerName'),
-      amountAdult: form.getFieldValue('amountAdult'),
-      amountKid: form.getFieldValue('amountKid'),
-      startDate: form.getFieldValue('startDate'),
-      duration: form.getFieldValue('duration'),
-      packageIds,
-    })
-  }
 
   useEffect(() => {
     const curation = data?.data
@@ -109,7 +51,7 @@ const CurationForm = () => {
       <Form
         form={form}
         layout="vertical"
-        onFinish={handleCreateCuration}
+        // onFinish={handleCreateCuration}
         initialValues={{ peopleCount: 1 }}
       >
         <Form.Item
@@ -164,16 +106,11 @@ const CurationForm = () => {
           />
         </Form.Item>
         <Form.Item>
-          <Button
-            type="primary"
-            htmlType="submit"
-            block
-            disabled={packageIds.length === 0}
-            loading={isUpdating || isCreating}
-            style={{ height: 48, fontSize: 18, fontWeight: 600 }}
-          >
-            {id ? '수정하기' : '생성하기'}
-          </Button>
+          {id ? (
+            <CurationFormSubmitUpdate form={form} packageIds={packageIds} />
+          ) : (
+            <CurationFormSubmitCreate form={form} packageIds={packageIds} />
+          )}
         </Form.Item>
       </Form>
     </div>
