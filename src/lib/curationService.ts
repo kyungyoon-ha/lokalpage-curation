@@ -1,52 +1,52 @@
-import { GoogleSpreadsheet, GoogleSpreadsheetRow } from "google-spreadsheet";
-import { JWT } from "google-auth-library";
-import { format } from "date-fns";
+import { GoogleSpreadsheet, GoogleSpreadsheetRow } from 'google-spreadsheet'
+import { JWT } from 'google-auth-library'
+import { format } from 'date-fns'
 
-const SPREADSHEET_ID = process.env.GOOGLE_SPREADSHEET_ID!;
-const GOOGLE_SERVICE_ACCOUNT_EMAIL = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL!;
+const SPREADSHEET_ID = process.env.GOOGLE_SPREADSHEET_ID!
+const GOOGLE_SERVICE_ACCOUNT_EMAIL = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL!
 const GOOGLE_PRIVATE_KEY = process.env.GOOGLE_PRIVATE_KEY!.replace(
   /\\n/gm,
-  "\n"
-);
+  '\n',
+)
 
 const auth = new JWT({
   email: GOOGLE_SERVICE_ACCOUNT_EMAIL,
   key: GOOGLE_PRIVATE_KEY,
-  scopes: ["https://www.googleapis.com/auth/spreadsheets"],
-});
+  scopes: ['https://www.googleapis.com/auth/spreadsheets'],
+})
 
-const doc = new GoogleSpreadsheet(SPREADSHEET_ID, auth);
+const doc = new GoogleSpreadsheet(SPREADSHEET_ID, auth)
 
 export class CurationService {
   private async initDoc() {
-    await doc.loadInfo();
+    await doc.loadInfo()
   }
 
   // Curations CRUD
   async getAllCurations(): Promise<Curation[]> {
-    await this.initDoc();
-    const sheet = doc.sheetsByTitle["Curations"];
-    if (!sheet) throw new Error("Curations sheet not found");
-    const rows = await sheet.getRows();
-    return rows.map((row) => this.rowToCuration(row)).reverse();
+    await this.initDoc()
+    const sheet = doc.sheetsByTitle['Curations']
+    if (!sheet) throw new Error('Curations sheet not found')
+    const rows = await sheet.getRows()
+    return rows.map((row) => this.rowToCuration(row)).reverse()
   }
 
   async getCurationById(id: string): Promise<Curation | null> {
-    await this.initDoc();
-    const sheet = doc.sheetsByTitle["Curations"];
-    if (!sheet) throw new Error("Curations sheet not found");
-    const rows = await sheet.getRows();
-    const row = rows.find((row) => row.get("id") === id);
-    return row ? this.rowToCuration(row) : null;
+    await this.initDoc()
+    const sheet = doc.sheetsByTitle['Curations']
+    if (!sheet) throw new Error('Curations sheet not found')
+    const rows = await sheet.getRows()
+    const row = rows.find((row) => row.get('id') === id)
+    return row ? this.rowToCuration(row) : null
   }
 
   async createCuration(data: string): Promise<Curation> {
-    await this.initDoc();
-    const sheet = doc.sheetsByTitle["Curations"];
-    if (!sheet) throw new Error("Curations sheet not found");
-    const id = this.generateId();
+    await this.initDoc()
+    const sheet = doc.sheetsByTitle['Curations']
+    if (!sheet) throw new Error('Curations sheet not found')
+    const id = this.generateId()
 
-    const parsedData = JSON.parse(data) as CreateCurationRequest;
+    const parsedData = JSON.parse(data) as CreateCurationRequest
 
     const curation: Curation = {
       id,
@@ -54,96 +54,98 @@ export class CurationService {
       packageIds: parsedData.packageIds,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
-      state: "PENDING",
-    };
+      state: 'PENDING',
+    }
 
     await sheet.addRow({
       id: curation.id,
       customerName: curation.customerName,
       amountAdult: curation.amountAdult,
       amountKid: curation.amountKid,
-      startDate: format(curation.startDate, "yyyy-MM-dd"),
+      startDate: format(curation.startDate, 'yyyy-MM-dd'),
       duration: curation.duration,
-      packageIds: curation.packageIds.join(","),
+      packageIds: curation.packageIds.join(','),
       createdAt: curation.createdAt,
       updatedAt: curation.updatedAt,
       state: curation.state,
-    });
+    })
 
-    return curation;
+    return curation
   }
 
-  async updateCuration(
-    id: string,
-    updateData: UpdateCurationRequest
-  ): Promise<Curation> {
-    await this.initDoc();
-    const sheet = doc.sheetsByTitle["Curations"];
-    if (!sheet) throw new Error("Curations sheet not found");
-    const rows = await sheet.getRows();
-    const row = rows.find((row) => row.get("id") === id);
-    if (!row) throw new Error("Curation not found");
-    Object.entries(updateData).forEach(([key, value]) => {
-      if (key === "packageIds" && value) {
-        row.set("packageIds", JSON.stringify(value));
-      } else if (value !== undefined) {
-        row.set(key, value);
+  async updateCuration(id: string, updateData: string): Promise<Curation> {
+    await this.initDoc()
+    const sheet = doc.sheetsByTitle['Curations']
+    if (!sheet) throw new Error('Curations sheet not found')
+    const rows = await sheet.getRows()
+    const row = rows.find((row) => row.get('id') === id)
+
+    if (!row) throw new Error('Curation not found')
+    const parsedData = JSON.parse(updateData) as UpdateCurationRequest
+    Object.entries(parsedData).forEach(([key, value]) => {
+      if (key === 'startDate'){
+        row.set('startDate', format(parsedData.startDate, 'yyyy-MM-dd'))
       }
-    });
-    await row.save();
-    return this.rowToCuration(row);
+      else if (key === 'packageIds' && value) {
+        row.set('packageIds', JSON.stringify(value))
+      } else if (value !== undefined) {
+        row.set(key, value)
+      }
+    })
+    await row.save()
+    return this.rowToCuration(row)
   }
 
   async deleteCuration(id: string): Promise<boolean> {
-    await this.initDoc();
-    const sheet = doc.sheetsByTitle["Curations"];
-    if (!sheet) throw new Error("Curations sheet not found");
-    const rows = await sheet.getRows();
-    const row = rows.find((row) => row.get("id") === id);
-    if (!row) return false;
-    await row.delete();
-    return true;
+    await this.initDoc()
+    const sheet = doc.sheetsByTitle['Curations']
+    if (!sheet) throw new Error('Curations sheet not found')
+    const rows = await sheet.getRows()
+    const row = rows.find((row) => row.get('id') === id)
+    if (!row) return false
+    await row.delete()
+    return true
   }
 
   private generateId(): string {
-    return `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    return `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
   }
 
   private rowToCuration(row: GoogleSpreadsheetRow): Curation {
     // packageIds를 쉼표로 구분된 문자열에서 배열로 변환
-    let packageIds: string[] = [];
+    let packageIds: string[] = []
     try {
-      const packageIdsStr = row.get("packageIds");
-      if (packageIdsStr && packageIdsStr.trim() !== "") {
+      const packageIdsStr = row.get('packageIds')
+      if (packageIdsStr && packageIdsStr.trim() !== '') {
         // JSON 형식인지 확인
-        if (packageIdsStr.startsWith("[") && packageIdsStr.endsWith("]")) {
-          packageIds = JSON.parse(packageIdsStr);
+        if (packageIdsStr.startsWith('[') && packageIdsStr.endsWith(']')) {
+          packageIds = JSON.parse(packageIdsStr)
         } else {
           // 쉼표로 구분된 문자열인 경우
           packageIds = packageIdsStr
-            .split(",")
+            .split(',')
             .map((id: string) => id.trim())
-            .filter((id: string) => id !== "");
+            .filter((id: string) => id !== '')
         }
       }
     } catch (error) {
-      console.warn("Failed to parse packageIds:", error);
-      packageIds = [];
+      console.warn('Failed to parse packageIds:', error)
+      packageIds = []
     }
 
     return {
-      id: row.get("id") || "",
-      customerName: row.get("customerName") || "",
-      amountAdult: parseInt(row.get("amountAdult") || "0"),
-      amountKid: parseInt(row.get("amountKid") || "0"),
-      startDate: row.get("startDate") || "",
-      duration: row.get("duration") || "",
+      id: row.get('id') || '',
+      customerName: row.get('customerName') || '',
+      amountAdult: parseInt(row.get('amountAdult') || '0'),
+      amountKid: parseInt(row.get('amountKid') || '0'),
+      startDate: row.get('startDate') || '',
+      duration: row.get('duration') || '',
       packageIds,
-      createdAt: row.get("createdAt") || "",
-      updatedAt: row.get("updatedAt") || "",
-      state: row.get("state") || "pending",
-    };
+      createdAt: row.get('createdAt') || '',
+      updatedAt: row.get('updatedAt') || '',
+      state: row.get('state') || 'pending',
+    }
   }
 }
 
-export const curationService = new CurationService();
+export const curationService = new CurationService()
