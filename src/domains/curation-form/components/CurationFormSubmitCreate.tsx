@@ -54,7 +54,7 @@ const CurationFormSubmitCreate = ({ form, packageIds }: Props) => {
           ...values,
           packageIds,
         }
-        console.log('전송할 데이터:', formData)
+
         createCuration(formData as CreateCurationRequest)
       })
       .catch((error) => {

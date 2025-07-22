@@ -25,7 +25,7 @@ export class PackageService {
     if (!sheet) throw new Error('Packages sheet not found')
     const rows = await sheet.getRows()
 
-    return rows.map((row) => this.rowToPackage(row))
+    return rows.map((row) => this.rowToPackage(row)).reverse()
   }
 
   async getPackageById(id: string): Promise<Package | null> {
@@ -61,19 +61,25 @@ export class PackageService {
     return newData
   }
 
-  async updatePackage(id: string, updateData: string): Promise<Package> {
-    const parsedData = JSON.parse(updateData) as UpdatePackageRequest
+  async updatePackage(
+    id: string,
+    updateData: UpdatePackageRequest,
+  ): Promise<Package> {
     await this.initDoc()
     const sheet = doc.sheetsByTitle['Packages']
     if (!sheet) throw new Error('Packages sheet not found')
     const rows = await sheet.getRows()
     const row = rows.find((row) => row.get('id') === id)
     if (!row) throw new Error('Package not found')
-    Object.entries(parsedData).forEach(([key, value]) => {
+    Object.entries(updateData).forEach(([key, value]) => {
       if (key === 'productIds' && value) {
         row.set('productIds', JSON.stringify(value))
-      } else if (key === 'coupons' && value) {
-        row.set('coupons', JSON.stringify(value))
+      } else if (key === 'couponIds' && value) {
+        row.set('couponIds', JSON.stringify(value))
+      } else if (key === 'categorys' && value) {
+        row.set('categorys', JSON.stringify(value))
+      } else if (key === 'regions' && value) {
+        row.set('regions', JSON.stringify(value))
       } else if (value !== undefined) {
         row.set(key, value)
       }

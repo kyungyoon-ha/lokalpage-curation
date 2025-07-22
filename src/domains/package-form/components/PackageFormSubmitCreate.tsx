@@ -1,15 +1,17 @@
 import { Button, message } from 'antd'
 import { FormInstance } from 'antd/lib/form'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useUserContext } from '@/contexts/useUserContext'
+import { useRouter } from 'next/router'
 
 interface Props {
-  title: string
   form: FormInstance<Package>
 }
 
-const PackageSubmitButton = ({ title, form }: Props) => {
+const PackageFormSubmitCreate = ({ form }: Props) => {
   const { admin } = useUserContext()
+  const queryClient = useQueryClient()
+  const router = useRouter()
 
   const { mutate, isPending } = useMutation({
     mutationFn: async (data: Package) => {
@@ -27,6 +29,8 @@ const PackageSubmitButton = ({ title, form }: Props) => {
     },
     onSuccess: () => {
       message.success('패키지 저장 완료')
+      queryClient.invalidateQueries({ queryKey: ['packages'] })
+      router.push('/package')
     },
     onError: () => {
       message.error('패키지 저장 실패')
@@ -41,9 +45,9 @@ const PackageSubmitButton = ({ title, form }: Props) => {
 
   return (
     <Button type="primary" onClick={handleSubmit} loading={isPending}>
-      {title}
+      저장
     </Button>
   )
 }
 
-export default PackageSubmitButton
+export default PackageFormSubmitCreate

@@ -34,9 +34,11 @@ const CurationFormSubmitUpdate = ({ form, packageIds }: Props) => {
 
       return response.json()
     },
-    onSuccess: () => {
+    onSuccess: (updatedData) => {
       message.success('큐레이션 수정 완료')
       queryClient.invalidateQueries({ queryKey: ['curations'] })
+      queryClient.setQueryData(['curation', id], updatedData)
+      form.resetFields()
       router.push('/curation')
     },
     onError: (error: Error) => {

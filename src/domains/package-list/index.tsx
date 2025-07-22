@@ -18,8 +18,6 @@ const PackageList = () => {
       fetch('http://localhost:3000/api/packages').then((res) => res.json()),
   })
 
-  console.log(data)
-
   const packages = data?.data
   if (isError) return <div>데이터를 불러올 수 없습니다.</div>
 

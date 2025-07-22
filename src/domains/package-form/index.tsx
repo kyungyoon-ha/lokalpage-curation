@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
-import { Form, message } from 'antd'
+import { Form, message, Spin } from 'antd'
 import PackageFormBasicInfo from './components/PackageFormBasicInfo'
 import PackageFormMdReason from './components/PackageFormMdReason'
 // import PackageScheduleEditor from './components/PackageScheduleEditor'
@@ -8,7 +8,9 @@ import PackageFormMdReason from './components/PackageFormMdReason'
 import BlockEditModal from './components/BlockEditModal'
 // import PreviewModal from './components/PreviewModal'
 import { css } from '@emotion/react'
-import PackageSubmitButton from './components/PackageSubmitButton'
+import PackageFormSubmitCreate from './components/PackageFormSubmitCreate'
+import { useQuery } from '@tanstack/react-query'
+import PackageFormSubmitUpdate from './components/PackageFormSubmitUpdate'
 
 type ScheduleBlock = {
   id: number
@@ -23,7 +25,7 @@ const PackageForm: React.FC = () => {
   const router = useRouter()
   const { id } = router.query
   const [form] = Form.useForm()
-  const [loading, setLoading] = useState(true)
+
   // const [daysDraft, setDaysDraft] = useState([
   //   { day: 1, label: 'DAY1' },
   //   { day: 2, label: 'DAY2' },
@@ -32,11 +34,20 @@ const PackageForm: React.FC = () => {
   const [scheduleDraft, setScheduleDraft] = useState<ScheduleBlock[]>([])
   const [editingBlock, setEditingBlock] = useState<ScheduleBlock | null>(null)
   const [blockEditModalOpen, setBlockEditModalOpen] = useState(false)
-  // const [previewOpen, setPreviewOpen] = useState(false)
 
-  useEffect(() => {
-    setLoading(false)
-  }, [])
+  const { data, isLoading } = useQuery({
+    queryKey: ['package', id],
+    queryFn: async () => {
+      const response = await fetch(`/api/packages/${id}`)
+      if (!response.ok) {
+        throw new Error('Failed to fetch package')
+      }
+      return response.json()
+    },
+    enabled: !!id,
+  })
+
+  // const [previewOpen, setPreviewOpen] = useState(false)
 
   // const addDay = () => {
   //   const nextDay = daysDraft.length + 1
@@ -126,7 +137,29 @@ const PackageForm: React.FC = () => {
   //   }
   // }
 
-  if (loading) return <div>로딩 중...</div>
+  useEffect(() => {
+    const dataPackage = data?.data
+    if (dataPackage) {
+      form.setFieldsValue(dataPackage)
+    }
+  }, [data, form])
+
+  if (isLoading) {
+    return (
+      <div css={WrapperCSS}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            height: '100vh',
+          }}
+        >
+          <Spin />
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div css={WrapperCSS}>
@@ -157,7 +190,11 @@ const PackageForm: React.FC = () => {
             /> */}
             {/* <PackageFormPayCouponAppeal /> */}
             <Form.Item>
-              <PackageSubmitButton title={id ? '수정' : '저장'} form={form} />
+              {id ? (
+                <PackageFormSubmitUpdate form={form} />
+              ) : (
+                <PackageFormSubmitCreate form={form} />
+              )}
             </Form.Item>
           </Form>
         </div>
