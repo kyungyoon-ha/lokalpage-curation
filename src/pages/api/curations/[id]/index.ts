@@ -1,5 +1,5 @@
+import { curationService } from '@/lib/curationService'
 import { NextApiRequest, NextApiResponse } from 'next'
-import { curationService } from '../../../lib/curationService'
 
 export default async function handler(
   req: NextApiRequest,

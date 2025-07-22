@@ -61,6 +61,7 @@ const CurationForm = () => {
         >
           <Input placeholder="고객 성함을 입력하세요" />
         </Form.Item>
+
         <Form.Item
           label="여행 시작 일자"
           name="startDate"

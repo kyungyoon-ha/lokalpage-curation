@@ -7,6 +7,7 @@ import PackageScheduleEditor from './components/PackageScheduleEditor'
 import PackageFormPayCouponAppeal from './components/PackageFormPayCouponAppeal'
 import BlockEditModal from './components/BlockEditModal'
 import PreviewModal from './components/PreviewModal'
+import { css } from '@emotion/react'
 
 type ScheduleBlock = {
   id: number
@@ -138,7 +139,7 @@ const PackageForm: React.FC = () => {
   if (loading) return <div>로딩 중...</div>
 
   return (
-    <div style={{ maxWidth: 1200, margin: '40px auto', padding: 0 }}>
+    <div css={WrapperCSS}>
       <div
         style={{
           display: 'flex',
@@ -197,3 +198,8 @@ const PackageForm: React.FC = () => {
 }
 
 export default PackageForm
+
+const WrapperCSS = css`
+  max-width: 800px;
+  margin: 32px auto;
+`

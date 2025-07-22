@@ -1,50 +1,45 @@
-import { useRouter } from "next/router";
-import { Card, Space, Table, Typography, Button } from "antd";
-import { makeColumn } from "./utils/makeColumn";
-import { useQuery } from "@tanstack/react-query";
+import { useRouter } from 'next/router'
+import { Card, Space, Table, Typography, Button } from 'antd'
+import { makeColumn } from './utils/makeColumn'
+import { useQuery } from '@tanstack/react-query'
+import { css } from '@emotion/react'
 
-const { Title } = Typography;
+const { Title } = Typography
 
 const CurationList = () => {
-  const router = useRouter();
-  const columns = makeColumn(router);
+  const router = useRouter()
+  const columns = makeColumn(router)
 
   const { data: curations, isLoading } = useQuery({
-    queryKey: ["curations"],
+    queryKey: ['curations'],
     queryFn: async (): Promise<Curation[]> => {
-      const response = await fetch("http://localhost:3000/api/curations");
-      const data = await response.json();
-      return data.data;
+      const response = await fetch('http://localhost:3000/api/curations')
+      const data = await response.json()
+      return data.data
     },
-  });
+  })
 
   return (
-    <div
-      style={{
-        maxWidth: 1200,
-        margin: "40px auto",
-        padding: 24,
-      }}
-    >
+    <div css={WrapperCSS}>
       <Card
         bordered
         style={{
           borderRadius: 12,
-          boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
+          boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
           padding: 32,
         }}
       >
         <Space
           style={{
-            width: "100%",
-            justifyContent: "space-between",
+            width: '100%',
+            justifyContent: 'space-between',
             marginBottom: 24,
           }}
         >
           <Title level={2} style={{ margin: 0 }}>
-            로컬페이지 큐레이션
+            큐레이션
           </Title>
-          <Button type="primary" onClick={() => router.push("/curation/form")}>
+          <Button type="primary" onClick={() => router.push('/curation/form')}>
             큐레이션 만들기
           </Button>
         </Space>
@@ -59,7 +54,13 @@ const CurationList = () => {
         />
       </Card>
     </div>
-  );
-};
+  )
+}
 
-export default CurationList;
+export default CurationList
+
+const WrapperCSS = css`
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 24px;
+`

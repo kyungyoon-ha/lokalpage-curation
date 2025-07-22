@@ -54,7 +54,7 @@ export class CurationService {
     if (startDateValue) {
       if (typeof startDateValue === 'object' && startDateValue !== null) {
         // dayjs 객체인 경우
-        startDate = startDateValue.format('YYYY-MM-DD')
+        startDate = format(startDateValue, 'YYYY-MM-DD')
       } else {
         // 문자열인 경우
         startDate = startDateValue as string
@@ -117,6 +117,19 @@ export class CurationService {
         row.set(key, value)
       }
     })
+    await row.save()
+    return this.rowToCuration(row)
+  }
+
+  async updateCurationState(id: string, state: string): Promise<Curation> {
+    await this.initDoc()
+    const sheet = doc.sheetsByTitle['Curations']
+    if (!sheet) throw new Error('Curations sheet not found')
+    const rows = await sheet.getRows()
+
+    const row = rows.find((row) => row.get('id') === id)
+    if (!row) throw new Error('Curation not found')
+    row.set('state', state)
     await row.save()
     return this.rowToCuration(row)
   }

@@ -1,16 +1,18 @@
-import "../styles/globals.css";
-import type { AppProps } from "next/app";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import "antd/dist/reset.css";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState } from "react";
-import { Suspense } from "react";
-import FallbackSuspense from "../components/FallbackSuspense";
-import FallbackError from "../components/FallbackError";
-import { ErrorBoundary } from "react-error-boundary";
+import '../styles/globals.css'
+import type { AppProps } from 'next/app'
+import Layout from '@/components/Layout'
+import 'antd/dist/reset.css'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { useState } from 'react'
+import { Suspense } from 'react'
+import FallbackSuspense from '../components/FallbackSuspense'
+import FallbackError from '../components/FallbackError'
+import { ErrorBoundary } from 'react-error-boundary'
+import { useRouter } from 'next/router'
+import { UserProvider } from '@/contexts/useUserContext'
 
 function MyApp({ Component, pageProps }: AppProps) {
+  const router = useRouter()
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -20,30 +22,28 @@ function MyApp({ Component, pageProps }: AppProps) {
             retry: false,
           },
         },
-      })
-  );
+      }),
+  )
+
+  const isLoginPage = router.pathname === '/' || router.pathname === '/login'
 
   return (
     <QueryClientProvider client={queryClient}>
       <Suspense fallback={<FallbackSuspense />}>
         <ErrorBoundary FallbackComponent={FallbackError}>
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              minHeight: "100vh",
-            }}
-          >
-            <Header />
-            <div style={{ flex: 1 }}>
+          <UserProvider>
+            {isLoginPage ? (
               <Component {...pageProps} />
-            </div>
-            <Footer />
-          </div>
+            ) : (
+              <Layout>
+                <Component {...pageProps} />
+              </Layout>
+            )}
+          </UserProvider>
         </ErrorBoundary>
       </Suspense>
     </QueryClientProvider>
-  );
+  )
 }
 
-export default MyApp;
+export default MyApp

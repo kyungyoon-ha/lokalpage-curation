@@ -24,6 +24,7 @@ export class PackageService {
     const sheet = doc.sheetsByTitle['Packages']
     if (!sheet) throw new Error('Packages sheet not found')
     const rows = await sheet.getRows()
+
     return rows.map((row) => this.rowToPackage(row))
   }
 
@@ -53,7 +54,7 @@ export class PackageService {
       thumbnailUrl: parsedData.thumbnailUrl || '',
       productIds: JSON.stringify(parsedData.productIds),
       couponIds: JSON.stringify(parsedData.couponIds),
-      category: parsedData.category,
+      categorys: JSON.stringify(parsedData.categorys),
       duration: parsedData.duration,
       balance: parsedData.balance,
       deposit: parsedData.deposit,
@@ -65,6 +66,8 @@ export class PackageService {
       ...parsedData,
       couponIds: [],
       productIds: [],
+      categorys: [],
+      regions: [],
       createdAt: '',
       updatedAt: '',
       createdBy: '',
@@ -111,15 +114,28 @@ export class PackageService {
     // JSON 파싱을 안전하게 처리
     let productIds: string[] = []
     let couponIds: string[] = []
+    let categorys: Category[] = []
+    let regions: Region[] = []
 
     const productIdsStr = row.get('productIds')
     const couponIdsStr = row.get('couponIds')
+    const categorysStr = row.get('categorys')
+    const regionsStr = row.get('regions')
 
     if (productIdsStr.startsWith('[') && productIdsStr.endsWith(']')) {
       productIds = JSON.parse(productIdsStr)
     } else {
       // 쉼표로 구분된 문자열인 경우
       productIds = productIdsStr
+        .split(',')
+        .map((id: string) => id.trim())
+        .filter((id: string) => id !== '')
+    }
+
+    if (categorysStr.startsWith('[') && categorysStr.endsWith(']')) {
+      categorys = JSON.parse(categorysStr)
+    } else {
+      categorys = categorysStr
         .split(',')
         .map((id: string) => id.trim())
         .filter((id: string) => id !== '')
@@ -134,6 +150,15 @@ export class PackageService {
         .filter((id: string) => id !== '')
     }
 
+    if (regionsStr && regionsStr.startsWith('[') && regionsStr.endsWith(']')) {
+      regions = JSON.parse(regionsStr)
+    } else {
+      regions = regionsStr
+        .split(',')
+        .map((id: string) => id.trim())
+        .filter((id: string) => id !== '')
+    }
+
     return {
       id: row.get('id') || '',
       title: row.get('title') || '',
@@ -143,7 +168,8 @@ export class PackageService {
       thumbnailUrl: row.get('thumbnailUrl') || '',
       productIds,
       couponIds,
-      category: row.get('category') || '',
+      categorys,
+      regions,
       duration: row.get('duration') || 0,
       balance: row.get('balance') || 0,
       deposit: row.get('deposit') || 0,
