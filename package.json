@@ -23,6 +23,7 @@
     "react-dom": "^19.0.0",
     "react-error-boundary": "^6.0.0",
     "react-icons": "^5.5.0",
+    "react-markdown": "^10.1.0",
     "ts-proto": "^2.7.5"
   },
   "devDependencies": {

@@ -37,41 +37,28 @@ export class PackageService {
     return row ? this.rowToPackage(row) : null
   }
 
-  async createPackage(data: string): Promise<Package> {
+  async createPackage(data: Package): Promise<Package> {
     await this.initDoc()
     const sheet = doc.sheetsByTitle['Packages']
     if (!sheet) throw new Error('Packages sheet not found')
     const id = this.generateId()
 
-    const parsedData = JSON.parse(data) as CreatePackageRequest
-
-    await sheet.addRow({
+    const newData: Package = {
+      ...data,
       id,
-      title: parsedData.title,
-      description: parsedData.description,
-      state: parsedData.state,
-      recommendReason: parsedData.recommendReason,
-      thumbnailUrl: parsedData.thumbnailUrl || '',
-      productIds: JSON.stringify(parsedData.productIds),
-      couponIds: JSON.stringify(parsedData.couponIds),
-      categorys: JSON.stringify(parsedData.categorys),
-      duration: parsedData.duration,
-      balance: parsedData.balance,
-      deposit: parsedData.deposit,
+      state: 'active',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
-    })
-    return {
-      id,
-      ...parsedData,
-      couponIds: [],
-      productIds: [],
-      categorys: [],
-      regions: [],
-      createdAt: '',
-      updatedAt: '',
-      createdBy: '',
     }
+
+    await sheet.addRow({
+      ...newData,
+      productIds: JSON.stringify(newData.productIds),
+      couponIds: JSON.stringify(newData.couponIds),
+      categorys: JSON.stringify(newData.categorys),
+      regions: JSON.stringify(newData.regions),
+    })
+    return newData
   }
 
   async updatePackage(id: string, updateData: string): Promise<Package> {

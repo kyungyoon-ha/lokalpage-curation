@@ -26,7 +26,7 @@ const PackageFormBasicInfo: React.FC = () => {
         <Input />
       </Form.Item>
       <Form.Item
-        name="category"
+        name="categorys"
         label="카테고리"
         rules={[{ required: true, message: '카테고리를 입력하세요.' }]}
       >
