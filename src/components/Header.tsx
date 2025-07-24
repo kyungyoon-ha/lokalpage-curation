@@ -147,12 +147,11 @@ const Header: React.FC = () => {
               패키지
             </SidebarMenuLink>
             <SidebarMenuLink
-              href="/tour"
-              active={router.pathname.startsWith('/tour')}
+              href="/coupon"
+              active={router.pathname.startsWith('/coupon')}
             >
-              투어
+              쿠폰
             </SidebarMenuLink>
-            <SidebarMenuLink onClick={logout}>로그아웃</SidebarMenuLink>
           </Sidebar>
         </>
       )}

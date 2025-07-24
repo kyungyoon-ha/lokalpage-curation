@@ -39,7 +39,7 @@ const PackageFormSubmitCreate = ({ form }: Props) => {
 
   const handleSubmit = () => {
     form.validateFields().then((values) => {
-      mutate(values)
+      mutate({ ...values, productIds: [1, 4, 5] })
     })
   }
 

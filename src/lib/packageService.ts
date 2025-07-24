@@ -159,7 +159,7 @@ export class PackageService {
       state: (row.get('state') as 'active' | 'inactive' | 'draft') || 'draft',
       recommendReason: row.get('recommendReason') || '',
       thumbnailUrl: row.get('thumbnailUrl') || '',
-      productIds,
+      productIds: productIds.map((id) => Number(id)),
       couponIds,
       categorys,
       regions,

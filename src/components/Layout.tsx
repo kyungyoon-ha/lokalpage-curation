@@ -1,5 +1,5 @@
 import Header from '@/components/Header'
-import Footer from '@/components/Footer'
+// import Footer from '@/components/Footer'
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -12,7 +12,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
     >
       <Header />
       <div style={{ flex: 1 }}>{children}</div>
-      <Footer />
+      {/* <Footer /> */}
     </div>
   )
 }
