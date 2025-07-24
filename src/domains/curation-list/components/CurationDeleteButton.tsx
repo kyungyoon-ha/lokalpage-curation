@@ -12,7 +12,7 @@ const CurationDeleteButton = ({ id }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const { mutate: deleteCuration, isPending } = useMutation({
     mutationFn: async () => {
-      await fetch(`http://localhost:3000/api/curations/${id}`, {
+      await fetch(`http://localhost:3000/api/curation-delete?id=${id}`, {
         method: 'DELETE',
       })
     },
