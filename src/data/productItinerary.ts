@@ -1,15 +1,15 @@
-interface ProductSchedule {
+export interface ProductItinerary {
   startTime: string
   duration: number
-  schedule: string[]
+  itinerary: string[]
 }
 
-const productSchedule: Record<number, ProductSchedule> = {
+const productItinerary: Record<number, ProductItinerary> = {
   // 1: 캐녀닝
   1: {
     startTime: '05:30',
     duration: 9,
-    schedule: [
+    itinerary: [
       '05:30 숙소 픽업 (공항, 스파도 가능, 이동 중 조식)',
       '08:30 베이스캠프 도착 및 준비',
       '09:00 짚라인 체험 (선택사항)',
@@ -24,7 +24,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   2: {
     startTime: '03:00',
     duration: 13,
-    schedule: [
+    itinerary: [
       '03:00~04:00 숙소 픽업 (공항, 스파, 호텔 가능, 이동 중 졸리비 조식 제공)',
       '06:00 오슬롭 도착 및 필수 안전 교육',
       '06:30 고래상어 스노클링',
@@ -42,13 +42,13 @@ const productSchedule: Record<number, ProductSchedule> = {
   3: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 4: 모알보알 + 캐녀닝
   4: {
     startTime: '04:00',
     duration: 13,
-    schedule: [
+    itinerary: [
       '04:00~04:30 숙소 픽업 및 이동 (스파, 공항, 호텔 가능, 이동 중 조식/개별 지불)',
       '07:30 모알보알 투어 오피스 도착 & 호핑장소 이동',
       '08:30 페스카도르 섬 스노클링',
@@ -65,7 +65,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   5: {
     startTime: '03:00',
     duration: 13,
-    schedule: [
+    itinerary: [
       '03:00~04:00 숙소 픽업 (공항, 스파, 호텔 가능, 이동 중 졸리비 조식 제공)',
       '06:00 오슬롭 도착 및 필수 안전 교육',
       '06:30 고래상어 스노클링',
@@ -83,7 +83,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   6: {
     startTime: '03:00',
     duration: 12,
-    schedule: [
+    itinerary: [
       '03:00~04:00 숙소 픽업 (공항, 스파도 가능 / 이동 중 졸리비 조식 제공)',
       '06:00 오슬롭 도착 및 필수 안전 교육',
       '06:30 고래상어 스노클링',
@@ -102,25 +102,25 @@ const productSchedule: Record<number, ProductSchedule> = {
   7: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 8: 1박2일
   8: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 9: 공항출발
   9: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 10: 올인원 남부
   10: {
     startTime: '02:00',
     duration: 15,
-    schedule: [
+    itinerary: [
       '02:00~03:00 숙소 픽업 및 이동 (공항, 스파, 호텔 가능 / 이동 중 졸리비 조식 제공)',
       '05:00 오슬롭 도착 및 필수 안전 교육 이수',
       '06:00 고래상어 스노클링 & 샤워',
@@ -141,7 +141,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   11: {
     startTime: '09:30',
     duration: 6,
-    schedule: [
+    itinerary: [
       '09:30 이전 호텔 픽업',
       '09:40 출항 및 레크리에이션 (공연 및 사진촬영)',
       '11:00 힐루뚱안 스노클링',
@@ -157,7 +157,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   12: {
     startTime: '09:30',
     duration: 6,
-    schedule: [
+    itinerary: [
       '09:30 이전 호텔 픽업',
       '09:40 출항 및 레크리에이션 (공연 및 사진촬영)',
       '11:00 힐루뚱안 스노클링',
@@ -173,7 +173,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   13: {
     startTime: '09:30',
     duration: 14,
-    schedule: [
+    itinerary: [
       '09:30 이전 호텔 픽업',
       '09:40 출항 및 레크리에이션 (공연 및 사진촬영)',
       '11:00 힐루뚱안 스노클링',
@@ -192,7 +192,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   14: {
     startTime: '11:00',
     duration: 11,
-    schedule: [
+    itinerary: [
       '11:00 숙소 픽업 (세부시티, 막탄)',
       '12:00 탑오브세부 점심식사',
       '+레아 신전',
@@ -208,31 +208,31 @@ const productSchedule: Record<number, ProductSchedule> = {
   15: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 16: 막탄 체험 다이빙
   16: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 17: 막탄 해양스포츠
   17: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 18: 선셋 크루즈
   18: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 19: 발리카삭 아일랜드 호핑
   19: {
     startTime: '06:30',
     duration: 6,
-    schedule: [
+    itinerary: [
       '06:30 숙소 픽업',
       '06:50 터틀즈 도착 & 투어 오리엔테이션',
       '07:10 돌고래 와칭',
@@ -249,7 +249,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   20: {
     startTime: '09:00',
     duration: 7,
-    schedule: [
+    itinerary: [
       '09:00 숙소 픽업 (9-12시까지 원하는 픽업시간으로 조정 가능)',
       '11:00 초콜렛힐',
       '12:00 타르시어 원숭이',
@@ -264,7 +264,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   21: {
     startTime: '05:00',
     duration: 6,
-    schedule: [
+    itinerary: [
       '05:00~06:00 숙소 픽업 (공항, 스파, 호텔 가능)',
       '07:00 릴라 도착 및 안전 교육',
       '07:30 고래상어 스노클링',
@@ -277,7 +277,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   22: {
     startTime: '06:30',
     duration: 7,
-    schedule: [
+    itinerary: [
       '06:30 숙소 픽업',
       '06:50 터틀즈 도착 & 투어 오리엔테이션',
       '07:10 돌고래 와칭',
@@ -296,7 +296,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   23: {
     startTime: '05:00',
     duration: 11,
-    schedule: [
+    itinerary: [
       '05:00~06:00 숙소 픽업 (공항, 스파, 호텔 가능)',
       '07:00 릴라 도착 및 안전 교육',
       '07:30 고래상어 스노클링',
@@ -315,7 +315,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   24: {
     startTime: '11:00',
     duration: 9,
-    schedule: [
+    itinerary: [
       '11:00 숙소 픽업',
       '12:00 나비&뱀 농장',
       '12:30 로복강 선상투어 & 크루즈 런치 & 원주민 마을 체험',
@@ -333,7 +333,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   25: {
     startTime: '06:30',
     duration: 13,
-    schedule: [
+    itinerary: [
       '06:30 숙소 픽업',
       '06:50 터틀즈 도착 & 투어 오리엔테이션',
       '07:10 돌고래 와칭',
@@ -357,7 +357,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   26: {
     startTime: '06:30',
     duration: 6,
-    schedule: [
+    itinerary: [
       '06:30 숙소 픽업',
       '07:30 고래상어 포인트 도착 (신청서 작성 및 안전교육)',
       '08:00 고래상어 스노클링 (30분)',
@@ -371,7 +371,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   27: {
     startTime: '17:30',
     duration: 4,
-    schedule: [
+    itinerary: [
       '17:30 숙소 픽업',
       '18:00 비팜 저녁식사 (별도 지불)',
       '20:00 카약센터 도착',
@@ -384,7 +384,7 @@ const productSchedule: Record<number, ProductSchedule> = {
   28: {
     startTime: '08:00',
     duration: 3,
-    schedule: [
+    itinerary: [
       '08:00 숙소 픽업',
       '08:15 다이빙 오피스 이동',
       '08:30 브리핑 및 안전교육 (10분)',
@@ -399,110 +399,110 @@ const productSchedule: Record<number, ProductSchedule> = {
   29: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 30: 첫날 마사지 팩
   30: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 31: 귀국 마사지 팩
   31: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 32: 일반 마사지
   32: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 33: 첫날 라운지 팩
   33: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 34: 귀국 라운지 팩
   34: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 35: 귀국 라운지 + 마사지 팩
   35: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 36: 차량 배차 (세부)
   36: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 37: 차량 배차 (보홀)
   37: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 38: 나팔링 + 히닥다난
   38: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 39: 입국 골드호핑
   39: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 40: 렘푸양 투어
   40: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 41: 우붓 시티투어
   41: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 42: 바투르 지프투어
   42: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 43: 로비나 돌핀투어
   43: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 44: 북부 인스타그래머블 투어
   44: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 45: 우붓 액티비티 투어
   45: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
   // 46: 프라이빗 차량 전세
   46: {
     startTime: '00:00',
     duration: 0,
-    schedule: [],
+    itinerary: [],
   },
 }
 
-export default productSchedule
+export default productItinerary

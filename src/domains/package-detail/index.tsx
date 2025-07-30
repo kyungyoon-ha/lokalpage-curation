@@ -1,29 +1,31 @@
 import { useRouter } from 'next/router'
 import { css } from '@emotion/react'
-import { useQuery } from '@tanstack/react-query'
 import { Flex } from 'antd'
 import PackageDetailTop from './components/PackageDetailTop'
 import PackageDetailRecommendReason from './components/PackageDetailRecommendReason'
 import PackageDetailProvidedList from './components/PackageDetailProvidedList'
+import usePackageDetail from './hooks/usePackageDetail'
+import PackageDetailSchedule from './components/PackageDetailSchedule'
 
 const PackageDetail = () => {
   const router = useRouter()
   const { id } = router.query
 
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ['package', id],
-    queryFn: () =>
-      fetch(`http://localhost:3000/api/packages/${id}`).then((res) =>
-        res.json(),
-      ),
-    enabled: !!id,
+  const { getPackageQuery, getScheduleQuery } = usePackageDetail({
+    id: id as string,
   })
 
-  const pkg = data?.data
+  const pkg = getPackageQuery.data?.data
+  const schedules = getScheduleQuery.data?.data
 
-  if (isLoading) return <div css={WrapperCSS}>Loading...</div>
-  if (isError) return <div css={WrapperCSS}>Error</div>
+  if (getPackageQuery.isLoading || getScheduleQuery.isLoading)
+    return <div css={WrapperCSS}>Loading...</div>
+  if (getPackageQuery.isError || getScheduleQuery.isError)
+    return <div css={WrapperCSS}>Error</div>
   if (!pkg) return <div css={WrapperCSS}>Package not found</div>
+  if (!schedules) return <div css={WrapperCSS}>Schedules not found</div>
+
+  const productIds = schedules.map((schedule) => schedule.productId)
 
   return (
     <Flex css={WrapperCSS} vertical gap={24}>
@@ -34,8 +36,8 @@ const PackageDetail = () => {
         thumbnailUrl={pkg.thumbnailUrl}
       />
       <PackageDetailRecommendReason recommendReason={pkg.recommendReason} />
-      {/* <PackageDetailSchedule schedule={pkg.schedule} /> */}
-      <PackageDetailProvidedList productIds={pkg.scheduleIds} />
+      <PackageDetailSchedule totalDays={pkg.duration} schedules={schedules} />
+      <PackageDetailProvidedList productIds={productIds} />
     </Flex>
   )
 }

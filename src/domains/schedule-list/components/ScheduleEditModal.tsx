@@ -100,7 +100,7 @@ const ScheduleEditModal = ({
         form.resetFields()
       } else if (schedule) {
         form.setFieldsValue({
-          packageId: schedule.packageId,
+          productId: schedule.productId,
           title: schedule.title,
           day: schedule.day,
           startTime: schedule.startTime,

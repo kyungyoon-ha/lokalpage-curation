@@ -51,6 +51,25 @@ export class ScheduleService {
     return this.rowToSchedule(row)
   }
 
+  async listScheduleByIds(scheduleIds: string[]): Promise<Schedule[]> {
+    await this.initDoc()
+    const sheet = doc.sheetsByTitle['Schedules']
+    if (!sheet) {
+      throw new Error('Schedules sheet not found')
+    }
+
+    if (!scheduleIds || scheduleIds.length === 0) {
+      return []
+    }
+
+    const rows = await sheet.getRows()
+    const schedules = rows
+      .filter((row) => scheduleIds.includes(row.get('id') || ''))
+      .map((row) => this.rowToSchedule(row))
+
+    return schedules
+  }
+
   async createSchedule(data: CreateScheduleRequest): Promise<Schedule> {
     await this.initDoc()
     const sheet = doc.sheetsByTitle['Schedules']
@@ -63,7 +82,7 @@ export class ScheduleService {
 
     const newRow = await sheet.addRow({
       id,
-      packageId: data.packageId,
+      productId: data.productId,
       title: data.title,
       day: data.day.toString(),
       startTime: data.startTime,
@@ -101,8 +120,8 @@ export class ScheduleService {
       updatedAt: new Date().toISOString(),
     }
 
-    if (updateData.packageId !== undefined) {
-      updateFields.packageId = updateData.packageId
+    if (updateData.productId !== undefined) {
+      updateFields.productId = updateData.productId
     }
     if (updateData.title !== undefined) {
       updateFields.title = updateData.title
@@ -165,7 +184,7 @@ export class ScheduleService {
   private rowToSchedule(row: GoogleSpreadsheetRow): Schedule {
     return {
       id: row.get('id') || '',
-      packageId: row.get('packageId') || '',
+      productId: row.get('productId') || '',
       title: row.get('title') || '',
       day: parseInt(row.get('day') || '0'),
       startTime: row.get('startTime') || '',

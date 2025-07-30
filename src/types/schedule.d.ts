@@ -1,6 +1,6 @@
 export interface Schedule {
   id: string
-  packageId: string
+  productId: string
   title: string
   day: number
   startTime: string
@@ -13,7 +13,7 @@ export interface Schedule {
 }
 
 export interface CreateScheduleRequest {
-  packageId: string
+  productId: string
   title: string
   day: number
   startTime: string
@@ -26,7 +26,7 @@ export interface CreateScheduleRequest {
 }
 
 export interface UpdateScheduleRequest {
-  packageId?: string
+  productId?: string
   title?: string
   day?: number
   startTime?: string
@@ -37,3 +37,5 @@ export interface UpdateScheduleRequest {
   deposit?: number
   balance?: number
 }
+
+export type ScheduleType = '투어' | '마사지' | '차량' | '식사' | '쇼핑' | '비행'

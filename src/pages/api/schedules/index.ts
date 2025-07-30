@@ -8,8 +8,18 @@ export default async function handler(
   try {
     switch (req.method) {
       case 'GET':
-        const schedules = await scheduleService.getAllSchedules()
-        return res.status(200).json({ data: schedules })
+        const { ids } = req.query
+
+        // ids 쿼리 파라미터가 있으면 listScheduleByIds 호출
+        if (ids && typeof ids === 'string') {
+          const scheduleIds = ids.split(',')
+          const schedules = await scheduleService.listScheduleByIds(scheduleIds)
+          return res.status(200).json({ data: schedules })
+        }
+
+        // ids가 없으면 모든 스케줄 조회
+        const allSchedules = await scheduleService.getAllSchedules()
+        return res.status(200).json({ data: allSchedules })
 
       case 'POST':
         const newSchedule = await scheduleService.createSchedule(req.body)

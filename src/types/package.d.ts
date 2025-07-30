@@ -19,25 +19,6 @@ interface Package {
   createdBy: string
 }
 
-interface Schedule {
-  id: string
-  packageId: string
-  title: string
-  day: number
-  startTime: string
-  duration: number
-  type: 'tour' | 'pickup' | 'accommodation' | 'meal' | 'activity' | 'rest'
-  description?: string
-}
-
-interface Coupon {
-  id: string
-  title: string
-  description: string
-  discount: number
-  discountType: 'percentage' | 'fixed'
-}
-
 interface CreatePackageRequest {
   title: string
   description: string
@@ -53,31 +34,6 @@ interface CreatePackageRequest {
 }
 
 interface UpdatePackageRequest extends Partial<CreatePackageRequest> {
-  id: string
-}
-
-interface CreateScheduleRequest {
-  packageId: string
-  title: string
-  day: number
-  startTime: string
-  duration: number
-  type: 'tour' | 'pickup' | 'accommodation' | 'meal' | 'activity' | 'rest'
-  description?: string
-}
-
-interface UpdateScheduleRequest extends Partial<CreateScheduleRequest> {
-  id: string
-}
-
-interface CreateCouponRequest {
-  title: string
-  description: string
-  discount: number
-  discountType: 'percentage' | 'fixed'
-}
-
-interface UpdateCouponRequest extends Partial<CreateCouponRequest> {
   id: string
 }
 
