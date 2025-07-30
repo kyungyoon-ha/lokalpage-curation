@@ -7,7 +7,7 @@ interface Package {
   state: 'active' | 'inactive' | 'draft'
   recommendReason: string
   thumbnailUrl?: string
-  productIds: number[]
+  scheduleIds: number[]
   couponIds: string[]
   categorys: Category[]
   regions: Region[]
@@ -44,7 +44,7 @@ interface CreatePackageRequest {
   state: 'active' | 'inactive' | 'draft'
   recommendReason: string
   thumbnailUrl?: string
-  productIds: number[]
+  scheduleIds: number[]
   couponIds: string[]
   categorys: Category[]
   duration: number

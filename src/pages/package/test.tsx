@@ -487,12 +487,6 @@ const PackageDetailPage: React.FC = () => {
         </Row>
       </Card>
 
-      {/* 설명 섹션 */}
-      <Card bordered style={{ marginBottom: 24 }}>
-        <Title level={4}>이 패키지에 대한 설명</Title>
-        <Paragraph>{pkg.desc}</Paragraph>
-      </Card>
-
       {/* 추천 포인트 섹션 */}
       <Card bordered style={{ marginBottom: 24 }}>
         <Title level={4}>이런 분께 추천해요</Title>

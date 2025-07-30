@@ -34,7 +34,8 @@ const PackageDetail = () => {
         thumbnailUrl={pkg.thumbnailUrl}
       />
       <PackageDetailRecommendReason recommendReason={pkg.recommendReason} />
-      <PackageDetailProvidedList productIds={pkg.productIds} />
+      {/* <PackageDetailSchedule schedule={pkg.schedule} /> */}
+      <PackageDetailProvidedList productIds={pkg.scheduleIds} />
     </Flex>
   )
 }

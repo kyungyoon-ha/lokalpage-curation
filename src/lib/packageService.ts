@@ -53,7 +53,7 @@ export class PackageService {
 
     await sheet.addRow({
       ...newData,
-      productIds: JSON.stringify(newData.productIds),
+      scheduleIds: JSON.stringify(newData.scheduleIds),
       couponIds: JSON.stringify(newData.couponIds),
       categorys: JSON.stringify(newData.categorys),
       regions: JSON.stringify(newData.regions),
@@ -105,21 +105,21 @@ export class PackageService {
 
   private rowToPackage(row: GoogleSpreadsheetRow): Package {
     // JSON 파싱을 안전하게 처리
-    let productIds: string[] = []
+    let scheduleIds: string[] = []
     let couponIds: string[] = []
     let categorys: Category[] = []
     let regions: Region[] = []
 
-    const productIdsStr = row.get('productIds')
+    const scheduleIdsStr = row.get('scheduleIds')
     const couponIdsStr = row.get('couponIds')
     const categorysStr = row.get('categorys')
     const regionsStr = row.get('regions')
 
-    if (productIdsStr.startsWith('[') && productIdsStr.endsWith(']')) {
-      productIds = JSON.parse(productIdsStr)
+    if (scheduleIdsStr.startsWith('[') && scheduleIdsStr.endsWith(']')) {
+      scheduleIds = JSON.parse(scheduleIdsStr)
     } else {
       // 쉼표로 구분된 문자열인 경우
-      productIds = productIdsStr
+      scheduleIds = scheduleIdsStr
         .split(',')
         .map((id: string) => id.trim())
         .filter((id: string) => id !== '')
@@ -159,7 +159,7 @@ export class PackageService {
       state: (row.get('state') as 'active' | 'inactive' | 'draft') || 'draft',
       recommendReason: row.get('recommendReason') || '',
       thumbnailUrl: row.get('thumbnailUrl') || '',
-      productIds: productIds.map((id) => Number(id)),
+      scheduleIds: scheduleIds.map((id) => Number(id)),
       couponIds,
       categorys,
       regions,
