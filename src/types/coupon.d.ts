@@ -8,20 +8,23 @@ export interface Coupon {
   id: string
   title: string
   description: string
-  discount: number
+  balance: number
+  deposit: number
   category: CouponCategory
 }
 
 export interface CreateCouponRequest {
   title: string
   description: string
-  discount: number
+  balance: number
+  deposit: number
   category: CouponCategory
 }
 
 export interface UpdateCouponRequest {
   title?: string
   description?: string
-  discount?: number
+  balance?: number
+  deposit?: number
   category?: CouponCategory
 }

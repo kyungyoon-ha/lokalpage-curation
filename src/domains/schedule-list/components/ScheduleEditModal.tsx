@@ -107,9 +107,6 @@ const ScheduleEditModal = ({
           duration: schedule.duration,
           type: schedule.type,
           description: schedule.description,
-          amount: schedule.amount,
-          deposit: schedule.deposit,
-          balance: schedule.balance,
         })
       }
     }

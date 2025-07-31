@@ -15,7 +15,7 @@ const PackageDetailSchedule = ({ totalDays, schedules }: Props) => {
   if (!schedules || schedules.length === 0) {
     return (
       <Card bordered style={{ marginBottom: 24 }}>
-        <Title level={4}>일정표</Title>
+        <Title level={4}>✅ 일정표</Title>
         <Alert message="등록된 일정이 없습니다." type="info" showIcon />
       </Card>
     )
@@ -23,7 +23,7 @@ const PackageDetailSchedule = ({ totalDays, schedules }: Props) => {
 
   return (
     <Card bordered css={WrapperCSS}>
-      <Title level={4}>일정표</Title>
+      <Title level={4}>✅ 일정표</Title>
       <Alert
         message="실제 스케줄과 오차가 있을 수 있습니다. 정확한 일정은 하단을 참고해주세요."
         type="info"

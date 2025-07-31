@@ -89,9 +89,6 @@ export class ScheduleService {
       duration: data.duration.toString(),
       type: data.type,
       description: data.description,
-      amount: data.amount.toString(),
-      deposit: data.deposit.toString(),
-      balance: data.balance.toString(),
       createdAt: now,
       updatedAt: now,
     })
@@ -141,15 +138,6 @@ export class ScheduleService {
     if (updateData.description !== undefined) {
       updateFields.description = updateData.description
     }
-    if (updateData.amount !== undefined) {
-      updateFields.amount = updateData.amount.toString()
-    }
-    if (updateData.deposit !== undefined) {
-      updateFields.deposit = updateData.deposit.toString()
-    }
-    if (updateData.balance !== undefined) {
-      updateFields.balance = updateData.balance.toString()
-    }
 
     Object.entries(updateFields).forEach(([key, value]) => {
       row.set(key, value)
@@ -191,9 +179,6 @@ export class ScheduleService {
       duration: parseInt(row.get('duration') || '0'),
       type: row.get('type') || '',
       description: row.get('description') || '',
-      amount: parseFloat(row.get('amount') || '0'),
-      deposit: parseFloat(row.get('deposit') || '0'),
-      balance: parseFloat(row.get('balance') || '0'),
     }
   }
 }

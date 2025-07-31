@@ -5,13 +5,13 @@ import Document, {
   Main,
   NextScript,
   DocumentContext,
-} from "next/document";
-import { createCache, extractStyle, StyleProvider } from "@ant-design/cssinjs";
+} from 'next/document'
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs'
 
 class MyDocument extends Document {
   static async getInitialProps(ctx: DocumentContext) {
-    const cache = createCache();
-    const originalRenderPage = ctx.renderPage;
+    const cache = createCache()
+    const originalRenderPage = ctx.renderPage
     ctx.renderPage = () =>
       originalRenderPage({
         enhanceApp: (App) => (props) => (
@@ -19,10 +19,10 @@ class MyDocument extends Document {
             <App {...props} />
           </StyleProvider>
         ),
-      });
+      })
 
-    const initialProps = await Document.getInitialProps(ctx);
-    const style = extractStyle(cache, true);
+    const initialProps = await Document.getInitialProps(ctx)
+    const style = extractStyle(cache, true)
     return {
       ...initialProps,
       styles: (
@@ -31,7 +31,7 @@ class MyDocument extends Document {
           <style dangerouslySetInnerHTML={{ __html: style }} />
         </>
       ),
-    };
+    }
   }
 
   render() {
@@ -49,8 +49,8 @@ class MyDocument extends Document {
           <NextScript />
         </body>
       </Html>
-    );
+    )
   }
 }
 
-export default MyDocument;
+export default MyDocument

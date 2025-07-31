@@ -102,7 +102,8 @@ const CouponEditModal = ({
         form.setFieldsValue({
           title: coupon.title,
           description: coupon.description,
-          discount: coupon.discount,
+          balance: coupon.balance,
+          deposit: coupon.deposit,
           category: coupon.category,
         })
       }
@@ -150,13 +151,26 @@ const CouponEditModal = ({
         </Form.Item>
 
         <Form.Item
-          name="discount"
-          label="할인 금액"
-          rules={[{ required: true, message: '할인 금액을 입력해주세요' }]}
+          name="balance"
+          label="잔액"
+          rules={[{ required: true, message: '잔액을 입력해주세요' }]}
         >
           <InputNumber
             style={{ width: '100%' }}
-            placeholder="할인 금액을 입력하세요"
+            placeholder="잔액을 입력하세요"
+            min={0}
+            addonBefore="₩"
+          />
+        </Form.Item>
+
+        <Form.Item
+          name="deposit"
+          label="예약금"
+          rules={[{ required: true, message: '예약금을 입력해주세요' }]}
+        >
+          <InputNumber
+            style={{ width: '100%' }}
+            placeholder="예약금을 입력하세요"
             min={0}
             addonBefore="₩"
           />

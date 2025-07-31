@@ -1,27 +1,15 @@
 import { Card, Typography, Tag } from 'antd'
-import { useQuery } from '@tanstack/react-query'
 import { css } from '@emotion/react'
 import { mapCouponCategory } from '@/utils/formatCouponCategory'
-import PackageDetailCouponLoading from './PackageDetailCouponLoading'
+import { Coupon } from '../../../types/coupon'
 
 const { Title, Text } = Typography
 
 interface Props {
-  couponIds: number[]
+  coupons: Coupon[] | null
 }
 
-const PackageDetailCoupon = ({ couponIds }: Props) => {
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ['coupons', couponIds],
-    queryFn: () =>
-      fetch(
-        `http://localhost:3000/api/coupons?ids=${couponIds.join(',')}`,
-      ).then((res) => res.json()),
-    enabled: !!couponIds.length,
-  })
-
-  const coupons = data?.data
-
+const PackageDetailCoupon = ({ coupons }: Props) => {
   const getCouponColor = (index: number) => {
     const colors = [
       { bg: '#FF6B6B', text: '#fff' },
@@ -36,11 +24,7 @@ const PackageDetailCoupon = ({ couponIds }: Props) => {
     return colors[index % colors.length]
   }
 
-  if (isLoading) return <PackageDetailCouponLoading />
-  if (isError) return <div>Error</div>
-  if (!coupons) return
-
-  console.log(coupons)
+  if (!coupons?.length) return
 
   return (
     <Card
@@ -52,7 +36,7 @@ const PackageDetailCoupon = ({ couponIds }: Props) => {
       }}
     >
       <Title level={4} style={{ marginBottom: 24, color: '#1a1a1a' }}>
-        적용된 쿠폰
+        ✅ 적용된 쿠폰
       </Title>
 
       <div css={CouponContainerCSS}>
@@ -62,7 +46,8 @@ const PackageDetailCoupon = ({ couponIds }: Props) => {
               id: string
               title: string
               description: string
-              discount: number
+              deposit: number
+              balance: number
               category: string
             },
             index: number,
@@ -77,7 +62,7 @@ const PackageDetailCoupon = ({ couponIds }: Props) => {
                 <div css={CouponLeftCSS} style={{ backgroundColor: color.bg }}>
                   <div css={CouponDiscountCSS}>
                     <Text css={DiscountAmountCSS} style={{ color: color.text }}>
-                      ₩{coupon.discount?.toLocaleString() || 0}
+                      ₩{coupon.deposit?.toLocaleString() || 0}
                     </Text>
                     <Text css={DiscountTextCSS} style={{ color: color.text }}>
                       할인

@@ -86,7 +86,8 @@ export class CouponService {
       id,
       title: data.title,
       description: data.description,
-      discount: data.discount.toString(),
+      balance: data.balance.toString(),
+      deposit: data.deposit.toString(),
       category: data.category,
       createdAt: now,
       updatedAt: now,
@@ -122,8 +123,11 @@ export class CouponService {
     if (updateData.description !== undefined) {
       updateFields.description = updateData.description
     }
-    if (updateData.discount !== undefined) {
-      updateFields.discount = updateData.discount.toString()
+    if (updateData.balance !== undefined) {
+      updateFields.balance = updateData.balance.toString()
+    }
+    if (updateData.deposit !== undefined) {
+      updateFields.deposit = updateData.deposit.toString()
     }
     if (updateData.category !== undefined) {
       updateFields.category = updateData.category
@@ -164,7 +168,8 @@ export class CouponService {
       id: row.get('id') || '',
       title: row.get('title') || '',
       description: row.get('description') || '',
-      discount: parseFloat(row.get('discount') || '0'),
+      balance: parseFloat(row.get('balance') || '0'),
+      deposit: parseFloat(row.get('deposit') || '0'),
       category: (row.get('category') as CouponCategory) || 'CACAOTREE_COUPON',
     }
   }

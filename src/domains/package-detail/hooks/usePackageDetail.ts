@@ -25,7 +25,18 @@ const usePackageDetail = ({ id }: Props) => {
     enabled: !!id,
   })
 
-  return { getPackageQuery, getScheduleQuery }
+  const couponIds = getPackageQuery.data?.data.couponIds || []
+
+  const listCouponQuery = useQuery({
+    queryKey: ['coupons', couponIds],
+    queryFn: () =>
+      fetch(
+        `http://localhost:3000/api/coupons?ids=${couponIds.join(',')}`,
+      ).then((res) => res.json()),
+    enabled: !!couponIds.length,
+  })
+
+  return { getPackageQuery, getScheduleQuery, listCouponQuery }
 }
 
 export default usePackageDetail

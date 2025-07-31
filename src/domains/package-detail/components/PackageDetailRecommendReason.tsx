@@ -11,7 +11,7 @@ const PackageDetailRecommendReason = ({ recommendReason }: Props) => {
   return (
     <Card bordered>
       <Title level={4} underline>
-        이런 분께 추천해요
+        ✅ 이런 분께 추천해요
       </Title>
       <div
         style={{

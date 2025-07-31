@@ -35,7 +35,7 @@ const PackageDetailInfo = ({ schedules, totalDays }: Props) => {
       }}
     >
       <Title level={4} style={{ marginBottom: 24, color: '#1a1a1a' }}>
-        일정 요약
+        ✅ 일정 요약
       </Title>
       <div style={{ marginTop: 24 }}>
         {dayNumbers.map((day) => {
