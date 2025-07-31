@@ -52,6 +52,26 @@ export class CouponService {
     return this.rowToCoupon(row)
   }
 
+  async listCouponByIds(ids: string[]): Promise<Coupon[]> {
+    await this.initDoc()
+    const sheet = doc.sheetsByTitle['Coupons']
+    if (!sheet) {
+      throw new Error('Coupons sheet not found')
+    }
+
+    // 빈 배열이면 빈 배열 반환
+    if (!ids || ids.length === 0) {
+      return []
+    }
+
+    const rows = await sheet.getRows()
+    const idSet = new Set(ids)
+
+    const filteredRows = rows.filter((row) => idSet.has(row.get('id')))
+
+    return filteredRows.map((row) => this.rowToCoupon(row))
+  }
+
   async createCoupon(data: CreateCouponRequest): Promise<Coupon> {
     await this.initDoc()
     const sheet = doc.sheetsByTitle['Coupons']

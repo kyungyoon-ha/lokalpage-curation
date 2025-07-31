@@ -9,7 +9,7 @@ interface Props {
 
 const PackageDetailRecommendReason = ({ recommendReason }: Props) => {
   return (
-    <Card bordered style={{ marginBottom: 24 }}>
+    <Card bordered>
       <Title level={4} underline>
         이런 분께 추천해요
       </Title>

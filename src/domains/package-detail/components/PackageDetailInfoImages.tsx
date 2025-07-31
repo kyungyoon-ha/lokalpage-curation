@@ -5,7 +5,7 @@ interface Props {
   galleryImageUrls: string[]
 }
 
-const PackageDetailScheduleSummaryImages = ({ galleryImageUrls }: Props) => {
+const PackageDetailInfoImages = ({ galleryImageUrls }: Props) => {
   const displayImages = galleryImageUrls.slice(0, 5)
   const isMobile = useMediaQuery({ maxWidth: 768 })
 
@@ -22,6 +22,7 @@ const PackageDetailScheduleSummaryImages = ({ galleryImageUrls }: Props) => {
                 width: '100%',
                 height: '200px',
                 objectFit: 'cover',
+                maxWidth: '400px',
               }}
             />
           </div>
@@ -44,4 +45,4 @@ const PackageDetailScheduleSummaryImages = ({ galleryImageUrls }: Props) => {
   )
 }
 
-export default PackageDetailScheduleSummaryImages
+export default PackageDetailInfoImages

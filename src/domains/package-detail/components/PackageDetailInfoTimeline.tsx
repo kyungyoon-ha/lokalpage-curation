@@ -7,7 +7,7 @@ interface Props {
 
 const { Title } = Typography
 
-const PackageDetailScheduleSummaryTimeline = ({ itinerary }: Props) => {
+const PackageDetailInfoTimeline = ({ itinerary }: Props) => {
   const formatTime = (timeString: string) => {
     const timeMatch = timeString.match(/^(\d{2}:\d{2})/)
     return timeMatch ? timeMatch[1] : ''
@@ -77,7 +77,7 @@ const PackageDetailScheduleSummaryTimeline = ({ itinerary }: Props) => {
   )
 }
 
-export default PackageDetailScheduleSummaryTimeline
+export default PackageDetailInfoTimeline
 
 const TimelineItemCSS = css`
   display: flex;

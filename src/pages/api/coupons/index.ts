@@ -8,8 +8,22 @@ export default async function handler(
   try {
     switch (req.method) {
       case 'GET':
-        const coupons = await couponService.getAllCoupons()
-        return res.status(200).json({ data: coupons })
+        const { ids } = req.query
+
+        if (ids) {
+          // ids가 문자열로 오므로 배열로 변환
+          const idArray =
+            typeof ids === 'string'
+              ? ids.split(',')
+              : Array.isArray(ids)
+                ? ids
+                : []
+          const coupons = await couponService.listCouponByIds(idArray)
+          return res.status(200).json({ data: coupons })
+        } else {
+          const coupons = await couponService.getAllCoupons()
+          return res.status(200).json({ data: coupons })
+        }
 
       case 'POST':
         const newCoupon = await couponService.createCoupon(req.body)

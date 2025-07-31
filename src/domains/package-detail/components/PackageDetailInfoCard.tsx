@@ -4,9 +4,9 @@ import { css } from '@emotion/react'
 import productItinerary from '../../../data/productItinerary'
 import { useState } from 'react'
 import { Product } from '@/protocol/proto-typescript/it/lokalpage/tour/message/v1/product'
-import PackageDetailScheduleSummaryTimeline from './PackageDetailScheduleSummaryTimeline'
-import PackageDetailScheduleSummaryProvided from './PackageDetailScheduleSummaryProvided'
-import PackageDetailScheduleSummaryImages from './PackageDetailScheduleSummaryImages'
+import PackageDetailInfoTimeline from './PackageDetailInfoTimeline'
+import PackageDetailInfoProvided from './PackageDetailInfoProvided'
+import PackageDetailInfoImages from './PackageDetailInfoImages'
 
 const { Text } = Typography
 
@@ -15,7 +15,7 @@ interface Props {
   product: Product
 }
 
-const PackageDetailScheduleSummaryCard = ({ schedule, product }: Props) => {
+const PackageDetailInfoCard = ({ schedule, product }: Props) => {
   const [isExpanded, setIsExpanded] = useState(true)
   const productId = Number(schedule.productId)
   const itinerary = productItinerary[productId]?.itinerary || []
@@ -52,12 +52,12 @@ const PackageDetailScheduleSummaryCard = ({ schedule, product }: Props) => {
           </div>
           {isExpanded && (
             <Flex vertical style={{ width: '100%' }} gap={16}>
-              <PackageDetailScheduleSummaryImages
+              <PackageDetailInfoImages
                 galleryImageUrls={product.galleryImageUrls}
               />
               <Flex css={ResponsiveCSS}>
-                <PackageDetailScheduleSummaryTimeline itinerary={itinerary} />
-                <PackageDetailScheduleSummaryProvided productId={productId} />
+                <PackageDetailInfoTimeline itinerary={itinerary} />
+                <PackageDetailInfoProvided productId={productId} />
               </Flex>
             </Flex>
           )}
@@ -67,7 +67,7 @@ const PackageDetailScheduleSummaryCard = ({ schedule, product }: Props) => {
   )
 }
 
-export default PackageDetailScheduleSummaryCard
+export default PackageDetailInfoCard
 
 const WrapperCSS = css`
   margin-bottom: 16px;

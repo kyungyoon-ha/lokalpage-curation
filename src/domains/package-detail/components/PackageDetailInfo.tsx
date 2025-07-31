@@ -1,6 +1,6 @@
 import { Schedule } from '../../../types/schedule'
 import { Card, Typography, Spin } from 'antd'
-import PackageDetailScheduleSummaryCard from './PackageDetailScheduleSummaryCard'
+import PackageDetailInfoCard from './PackageDetailInfoCard'
 import useListProducts from '@/hooks/useListProducts'
 
 const { Title } = Typography
@@ -10,7 +10,7 @@ interface Props {
   totalDays: number
 }
 
-const PackageDetailScheduleSummary = ({ schedules, totalDays }: Props) => {
+const PackageDetailInfo = ({ schedules, totalDays }: Props) => {
   const productIds = schedules.map((s) => Number(s.productId))
 
   const {
@@ -29,7 +29,6 @@ const PackageDetailScheduleSummary = ({ schedules, totalDays }: Props) => {
     <Card
       bordered
       style={{
-        marginBottom: 24,
         borderRadius: 12,
         boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
         overflow: 'hidden',
@@ -53,7 +52,7 @@ const PackageDetailScheduleSummary = ({ schedules, totalDays }: Props) => {
             <div key={day} style={{ marginBottom: 16 }}>
               <h4>DAY {day}</h4>
               {sortedSchedules.map((schedule) => (
-                <PackageDetailScheduleSummaryCard
+                <PackageDetailInfoCard
                   key={schedule.id}
                   schedule={schedule}
                   product={listProductsMap[schedule.productId]}
@@ -67,4 +66,4 @@ const PackageDetailScheduleSummary = ({ schedules, totalDays }: Props) => {
   )
 }
 
-export default PackageDetailScheduleSummary
+export default PackageDetailInfo

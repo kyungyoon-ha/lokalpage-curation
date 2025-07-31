@@ -5,7 +5,9 @@ import PackageDetailTop from './components/PackageDetailTop'
 import PackageDetailRecommendReason from './components/PackageDetailRecommendReason'
 import usePackageDetail from './hooks/usePackageDetail'
 import PackageDetailSchedule from './components/PackageDetailSchedule'
-import PackageDetailScheduleSummary from './components/PackageDetailScheduleSummary'
+import PackageDetailInfo from './components/PackageDetailInfo'
+import PackageDetailCoupon from './components/PackageDetailCoupon'
+import PackageDetailLoading from './components/PackageDetailLoading'
 
 const PackageDetail = () => {
   const router = useRouter()
@@ -19,7 +21,7 @@ const PackageDetail = () => {
   const schedules = getScheduleQuery.data?.data
 
   if (getPackageQuery.isLoading || getScheduleQuery.isLoading)
-    return <div css={WrapperCSS}>Loading...</div>
+    return <PackageDetailLoading />
   if (getPackageQuery.isError || getScheduleQuery.isError)
     return <div css={WrapperCSS}>Error</div>
   if (!pkg) return <div css={WrapperCSS}>Package not found</div>
@@ -35,10 +37,8 @@ const PackageDetail = () => {
       />
       <PackageDetailRecommendReason recommendReason={pkg.recommendReason} />
       <PackageDetailSchedule totalDays={pkg.duration} schedules={schedules} />
-      <PackageDetailScheduleSummary
-        schedules={schedules}
-        totalDays={pkg.duration}
-      />
+      <PackageDetailInfo schedules={schedules} totalDays={pkg.duration} />
+      <PackageDetailCoupon couponIds={pkg.couponIds} />
     </Flex>
   )
 }

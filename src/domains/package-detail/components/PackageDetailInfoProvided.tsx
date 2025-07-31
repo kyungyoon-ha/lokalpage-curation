@@ -8,7 +8,7 @@ interface Props {
   productId: number
 }
 
-const PackageDetailScheduleSummaryProvided = ({ productId }: Props) => {
+const PackageDetailInfoProvided = ({ productId }: Props) => {
   const { data, isLoading } = useQuery({
     queryKey: ['product', productId],
     queryFn: () => fetchGetProductDetail({ productId }),
@@ -63,4 +63,4 @@ const PackageDetailScheduleSummaryProvided = ({ productId }: Props) => {
   )
 }
 
-export default PackageDetailScheduleSummaryProvided
+export default PackageDetailInfoProvided
