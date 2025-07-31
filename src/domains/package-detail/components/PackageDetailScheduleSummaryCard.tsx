@@ -47,7 +47,7 @@ const PackageDetailScheduleSummaryCard = ({ schedule, product }: Props) => {
             onClick={() => setIsExpanded(!isExpanded)}
           >
             <Text strong style={{ color: '#1890ff', cursor: 'pointer' }}>
-              📋 상세보기 {isExpanded ? '▼' : '▶'}
+              📋 {isExpanded ? '접기 ▼' : '상세보기 ▶'}
             </Text>
           </div>
           {isExpanded && (
@@ -73,7 +73,7 @@ const WrapperCSS = css`
   margin-bottom: 16px;
   padding: 16px;
   background: #ffffff;
-  border: 1px solid #f0f0f0;
+  border: 1px solid #1890ff;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 `
@@ -83,7 +83,7 @@ const HeaderCSS = css`
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
-  background: #e3f2fd;
+  /* background: #e3f2fd; */
 `
 
 const ItineraryCSS = css`

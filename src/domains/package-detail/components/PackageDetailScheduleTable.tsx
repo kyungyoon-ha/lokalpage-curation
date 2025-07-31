@@ -95,8 +95,9 @@ const PackageDetailScheduleTable = ({ schedules, totalDays }: Props) => {
 export default PackageDetailScheduleTable
 
 const WrapperCSS = css`
-  overflow-x: auto;
   margin: 16px 0;
+  min-width: 800px;
+  overflow-x: auto;
 `
 
 const HeaderCSS = css`
@@ -135,7 +136,7 @@ const TimeCellCSS = css`
 const DayCellCSS = css`
   flex: 1;
   text-align: center;
-  border-left: 2px dotted #e0e0e0;
+  border-left: 1px solid #f0f0f0;
   font-size: 13px;
   position: relative;
   min-height: 24px;

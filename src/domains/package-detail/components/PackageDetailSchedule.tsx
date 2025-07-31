@@ -2,6 +2,7 @@ import React from 'react'
 import { Card, Typography, Alert } from 'antd'
 import { Schedule } from '../../../types/schedule'
 import PackageDetailScheduleTable from './PackageDetailScheduleTable'
+import { css } from '@emotion/react'
 
 const { Title } = Typography
 
@@ -21,13 +22,13 @@ const PackageDetailSchedule = ({ totalDays, schedules }: Props) => {
   }
 
   return (
-    <Card bordered style={{ marginBottom: 24 }}>
+    <Card bordered css={WrapperCSS}>
       <Title level={4}>일정표</Title>
       <Alert
         message="실제 스케줄과 오차가 있을 수 있습니다. 정확한 일정은 하단을 참고해주세요."
         type="info"
         showIcon
-        style={{ marginBottom: 16 }}
+        style={{ marginBottom: 16, minWidth: '800px' }}
       />
 
       <PackageDetailScheduleTable schedules={schedules} totalDays={totalDays} />
@@ -36,3 +37,9 @@ const PackageDetailSchedule = ({ totalDays, schedules }: Props) => {
 }
 
 export default PackageDetailSchedule
+
+const WrapperCSS = css`
+  width: 100%;
+
+  overflow-x: auto;
+`

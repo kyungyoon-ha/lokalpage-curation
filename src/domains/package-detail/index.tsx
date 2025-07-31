@@ -3,7 +3,6 @@ import { css } from '@emotion/react'
 import { Flex } from 'antd'
 import PackageDetailTop from './components/PackageDetailTop'
 import PackageDetailRecommendReason from './components/PackageDetailRecommendReason'
-import PackageDetailProvidedList from './components/PackageDetailProvidedList'
 import usePackageDetail from './hooks/usePackageDetail'
 import PackageDetailSchedule from './components/PackageDetailSchedule'
 import PackageDetailScheduleSummary from './components/PackageDetailScheduleSummary'
@@ -26,8 +25,6 @@ const PackageDetail = () => {
   if (!pkg) return <div css={WrapperCSS}>Package not found</div>
   if (!schedules) return <div css={WrapperCSS}>Schedules not found</div>
 
-  const productIds = schedules.map((schedule) => schedule.productId)
-
   return (
     <Flex css={WrapperCSS} vertical gap={24}>
       <PackageDetailTop
@@ -42,7 +39,6 @@ const PackageDetail = () => {
         schedules={schedules}
         totalDays={pkg.duration}
       />
-      <PackageDetailProvidedList productIds={productIds} />
     </Flex>
   )
 }
