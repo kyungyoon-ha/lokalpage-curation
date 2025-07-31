@@ -16,7 +16,6 @@ const PackageDetailTop = ({
   categorys,
   thumbnailUrl,
 }: Props) => {
-  console.log('?', thumbnailUrl)
   return (
     <Card bordered>
       <Row gutter={32} align="middle">

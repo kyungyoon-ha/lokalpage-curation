@@ -6,6 +6,7 @@ import PackageDetailRecommendReason from './components/PackageDetailRecommendRea
 import PackageDetailProvidedList from './components/PackageDetailProvidedList'
 import usePackageDetail from './hooks/usePackageDetail'
 import PackageDetailSchedule from './components/PackageDetailSchedule'
+import PackageDetailScheduleSummary from './components/PackageDetailScheduleSummary'
 
 const PackageDetail = () => {
   const router = useRouter()
@@ -37,6 +38,10 @@ const PackageDetail = () => {
       />
       <PackageDetailRecommendReason recommendReason={pkg.recommendReason} />
       <PackageDetailSchedule totalDays={pkg.duration} schedules={schedules} />
+      <PackageDetailScheduleSummary
+        schedules={schedules}
+        totalDays={pkg.duration}
+      />
       <PackageDetailProvidedList productIds={productIds} />
     </Flex>
   )

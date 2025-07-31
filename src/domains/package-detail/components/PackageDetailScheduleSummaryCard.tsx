@@ -1,62 +1,24 @@
 import { Schedule } from '../../../types/schedule'
-import { Tag, Timeline, Typography } from 'antd'
+import { Tag, Typography, Flex } from 'antd'
 import { css } from '@emotion/react'
 import productItinerary from '../../../data/productItinerary'
+import { useState } from 'react'
+import { Product } from '@/protocol/proto-typescript/it/lokalpage/tour/message/v1/product'
+import PackageDetailScheduleSummaryTimeline from './PackageDetailScheduleSummaryTimeline'
+import PackageDetailScheduleSummaryProvided from './PackageDetailScheduleSummaryProvided'
+import PackageDetailScheduleSummaryImages from './PackageDetailScheduleSummaryImages'
 
 const { Text } = Typography
 
 interface Props {
   schedule: Schedule
+  product: Product
 }
 
-const PackageDetailScheduleSummaryCard = ({ schedule }: Props) => {
-  const productId = schedule.productId
+const PackageDetailScheduleSummaryCard = ({ schedule, product }: Props) => {
+  const [isExpanded, setIsExpanded] = useState(true)
+  const productId = Number(schedule.productId)
   const itinerary = productItinerary[productId]?.itinerary || []
-
-  const formatTime = (timeString: string) => {
-    const timeMatch = timeString.match(/^(\d{2}:\d{2})/)
-    return timeMatch ? timeMatch[1] : ''
-  }
-
-  const formatActivity = (timeString: string) => {
-    const activityMatch = timeString.match(/^\d{2}:\d{2}\s+(.+)/)
-    return activityMatch ? activityMatch[1] : timeString
-  }
-
-  const getActivityType = (activity: string) => {
-    const lowerActivity = activity.toLowerCase()
-    if (lowerActivity.includes('픽업') || lowerActivity.includes('드랍'))
-      return 'transport'
-    if (
-      lowerActivity.includes('식사') ||
-      lowerActivity.includes('브런치') ||
-      lowerActivity.includes('컵라면')
-    )
-      return 'meal'
-    if (
-      lowerActivity.includes('투어') ||
-      lowerActivity.includes('오리엔테이션')
-    )
-      return 'info'
-    if (lowerActivity.includes('샤워') || lowerActivity.includes('정비'))
-      return 'rest'
-    return 'activity'
-  }
-
-  const getActivityColor = (type: string) => {
-    switch (type) {
-      case 'transport':
-        return 'blue'
-      case 'meal':
-        return 'green'
-      case 'info':
-        return 'purple'
-      case 'rest':
-        return 'orange'
-      default:
-        return 'geekblue'
-    }
-  }
 
   return (
     <div css={WrapperCSS}>
@@ -80,26 +42,25 @@ const PackageDetailScheduleSummaryCard = ({ schedule }: Props) => {
 
       {itinerary.length > 0 && (
         <div css={ItineraryCSS}>
-          <Text
-            strong
-            style={{ display: 'block', marginBottom: 12, color: '#1890ff' }}
+          <div
+            css={CollapseHeaderCSS}
+            onClick={() => setIsExpanded(!isExpanded)}
           >
-            📋 상세 일정
-          </Text>
-          <Timeline
-            items={itinerary.map((item) => {
-              const activityType = getActivityType(item)
-              return {
-                color: getActivityColor(activityType),
-                children: (
-                  <div css={TimelineItemCSS}>
-                    <div css={TimeCSS}>{formatTime(item)}</div>
-                    <div css={ActivityCSS}>{formatActivity(item)}</div>
-                  </div>
-                ),
-              }
-            })}
-          />
+            <Text strong style={{ color: '#1890ff', cursor: 'pointer' }}>
+              📋 상세보기 {isExpanded ? '▼' : '▶'}
+            </Text>
+          </div>
+          {isExpanded && (
+            <Flex vertical style={{ width: '100%' }} gap={16}>
+              <PackageDetailScheduleSummaryImages
+                galleryImageUrls={product.galleryImageUrls}
+              />
+              <Flex css={ResponsiveCSS}>
+                <PackageDetailScheduleSummaryTimeline itinerary={itinerary} />
+                <PackageDetailScheduleSummaryProvided productId={productId} />
+              </Flex>
+            </Flex>
+          )}
         </div>
       )}
     </div>
@@ -122,6 +83,7 @@ const HeaderCSS = css`
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
+  background: #e3f2fd;
 `
 
 const ItineraryCSS = css`
@@ -130,22 +92,20 @@ const ItineraryCSS = css`
   border-top: 1px solid #f0f0f0;
 `
 
-const TimelineItemCSS = css`
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
+const CollapseHeaderCSS = css`
+  margin-bottom: 12px;
+  padding: 8px 0;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #f5f5f5;
+    border-radius: 4px;
+  }
 `
 
-const TimeCSS = css`
-  font-weight: 600;
-  color: #1890ff;
-  font-size: 13px;
-  min-width: 45px;
-`
-
-const ActivityCSS = css`
-  flex: 1;
-  font-size: 13px;
-  line-height: 1.4;
-  color: #333;
+const ResponsiveCSS = css`
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
 `

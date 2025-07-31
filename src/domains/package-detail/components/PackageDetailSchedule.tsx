@@ -31,11 +31,6 @@ const PackageDetailSchedule = ({ totalDays, schedules }: Props) => {
       />
 
       <PackageDetailScheduleTable schedules={schedules} totalDays={totalDays} />
-
-      {/* <PackageDetailScheduleSummary
-        schedules={schedules}
-        totalDays={totalDays}
-      /> */}
     </Card>
   )
 }
