@@ -12,7 +12,7 @@ interface Props {
 
 const PackageFormBasic = ({ packageData }: Props) => {
   const router = useRouter()
-  const { id } = router.query
+  const { packageId } = router.query
   const [form] = Form.useForm()
 
   useEffect(() => {
@@ -26,8 +26,11 @@ const PackageFormBasic = ({ packageData }: Props) => {
       <PackageFormBasicInfo />
       <PackageFormBasicMdReason />
       <Form.Item>
-        {id ? (
-          <PackageFormBasicSubmitUpdate form={form} />
+        {packageId ? (
+          <PackageFormBasicSubmitUpdate
+            form={form}
+            packageId={packageId as string}
+          />
         ) : (
           <PackageFormBasicSubmitCreate form={form} />
         )}

@@ -7,8 +7,8 @@ interface Package {
   state: 'active' | 'inactive' | 'draft'
   recommendReason: string
   thumbnailUrl?: string
-  scheduleIds: number[]
   couponIds: string[]
+  coupons?: Coupon[]
   categorys: Category[]
   regions: Region[]
   duration: number
@@ -17,24 +17,6 @@ interface Package {
   createdAt: string
   updatedAt: string
   createdBy: string
-}
-
-interface CreatePackageRequest {
-  title: string
-  description: string
-  state: 'active' | 'inactive' | 'draft'
-  recommendReason: string
-  thumbnailUrl?: string
-  scheduleIds: number[]
-  couponIds: string[]
-  categorys: Category[]
-  duration: number
-  balance: number
-  deposit: number
-}
-
-interface UpdatePackageRequest extends Partial<CreatePackageRequest> {
-  id: string
 }
 
 interface ApiResponse<T> {

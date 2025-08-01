@@ -1,6 +1,7 @@
 import { Transfer, Spin } from 'antd'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { fetchListPackage } from '@/lib/package'
 
 interface TransferItem {
   key: string
@@ -18,12 +19,8 @@ const CurationFormPackage = ({
   const [selectedKeys, setSelectedKeys] = useState<string[]>([])
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['packages'],
-    queryFn: async () => {
-      const response = await fetch('http://localhost:3000/api/packages')
-      const data = await response.json()
-      return data
-    },
+    queryKey: ['list-package'],
+    queryFn: () => fetchListPackage({ packageIds: [] }),
   })
 
   const packages = data?.data

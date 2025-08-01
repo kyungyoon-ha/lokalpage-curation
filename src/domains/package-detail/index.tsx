@@ -13,28 +13,20 @@ import PackageDetailQuotation2 from '@/domains/package-detail/components/Package
 
 const PackageDetail = () => {
   const router = useRouter()
-  const { id } = router.query
 
-  const { getPackageQuery, getScheduleQuery, listCouponQuery } =
-    usePackageDetail({
-      id: id as string,
-    })
+  const packageId = router.query.packageId as string
+
+  const { getPackageQuery, getScheduleQuery } = usePackageDetail({
+    packageId,
+  })
 
   const pkg = getPackageQuery.data?.data
   const schedules = getScheduleQuery.data?.data
-  const coupons = listCouponQuery.data?.data || []
+  const coupons = pkg?.coupons || []
 
-  if (
-    getPackageQuery.isLoading ||
-    getScheduleQuery.isLoading ||
-    listCouponQuery.isLoading
-  )
+  if (getPackageQuery.isLoading || getScheduleQuery.isLoading)
     return <PackageDetailLoading />
-  if (
-    getPackageQuery.isError ||
-    getScheduleQuery.isError ||
-    listCouponQuery.isError
-  )
+  if (getPackageQuery.isError || getScheduleQuery.isError)
     return <div css={WrapperCSS}>Error</div>
   if (!pkg) return <div css={WrapperCSS}>Package not found</div>
   if (!schedules) return <div css={WrapperCSS}>Schedules not found</div>

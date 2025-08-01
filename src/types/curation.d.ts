@@ -7,7 +7,8 @@ interface Curation {
   amountKid: number
   startDate: string
   duration: string
-  packageIds: string[]
+  packageIds?: string[]
+  packages?: Package[]
   createdAt: string
   updatedAt: string
   state: CurationState

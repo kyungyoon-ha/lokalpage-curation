@@ -8,6 +8,7 @@ import { useState } from 'react'
 import { Flex } from 'antd'
 import PackageFormNav from './components/PackageFormNav'
 import PackageFormSchedule from './components/PackageFormSchedule'
+import { fetchGetPackage } from '@/lib/package'
 
 const PackageForm: React.FC = () => {
   const router = useRouter()
@@ -16,9 +17,8 @@ const PackageForm: React.FC = () => {
   const [step, setStep] = useState<'basic' | 'schedule' | 'price'>('schedule')
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['package', packageId],
-    queryFn: () =>
-      fetch(`/api/packages/${packageId}`).then((res) => res.json()),
+    queryKey: ['get-package', packageId],
+    queryFn: () => fetchGetPackage({ packageId }),
     enabled: !!packageId,
   })
 

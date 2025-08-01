@@ -1,19 +1,17 @@
 import { useQuery } from '@tanstack/react-query'
 import { fethListSchedule } from '@/lib/schedule'
-import { fetchListCoupon } from '@/lib/coupon'
+import { fetchGetPackage } from '@/lib/package'
 
 interface Props {
-  id: string
+  packageId: string
 }
 
-const usePackageDetail = ({ id }: Props) => {
+const usePackageDetail = ({ packageId }: Props) => {
   const getPackageQuery = useQuery({
-    queryKey: ['package', id],
-    queryFn: () => fetch(`/api/packages/${id}`).then((res) => res.json()),
-    enabled: !!id,
+    queryKey: ['get-package', packageId],
+    queryFn: () => fetchGetPackage({ packageId }),
+    enabled: !!packageId,
   })
-
-  const packageId = getPackageQuery.data?.data.id
 
   const getScheduleQuery = useQuery({
     queryKey: ['list-schedule', packageId],
@@ -21,13 +19,7 @@ const usePackageDetail = ({ id }: Props) => {
     enabled: !!packageId,
   })
 
-  const listCouponQuery = useQuery({
-    queryKey: ['list-coupon', packageId],
-    queryFn: () => fetchListCoupon({ packageId }),
-    enabled: !!packageId,
-  })
-
-  return { getPackageQuery, getScheduleQuery, listCouponQuery }
+  return { getPackageQuery, getScheduleQuery }
 }
 
 export default usePackageDetail

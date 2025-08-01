@@ -3,33 +3,22 @@ import { FormInstance } from 'antd/lib/form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { useRouter } from 'next/router'
+import { fetchUpdatePackage } from '@/lib/package'
 interface Props {
+  packageId: string
   form: FormInstance<Package>
 }
 
-const PackageFormBasicSubmitUpdate = ({ form }: Props) => {
+const PackageFormBasicSubmitUpdate = ({ form, packageId }: Props) => {
   const router = useRouter()
-  const { id } = router.query
   const queryClient = useQueryClient()
 
   const { mutate, isPending } = useMutation({
-    mutationFn: async (data: Package) => {
-      const response = await fetch(`http://localhost:3000/api/packages/${id}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      })
-      if (!response.ok) {
-        throw new Error('Failed to save package')
-      }
-      return response.json()
-    },
-    onSuccess: (updatedData) => {
+    mutationFn: () =>
+      fetchUpdatePackage({ ...form.getFieldsValue(), id: packageId }),
+    onSuccess: () => {
       message.success('패키지 수정 완료')
-      queryClient.invalidateQueries({ queryKey: ['packages'] })
-      queryClient.setQueryData(['package', id], updatedData)
+      queryClient.invalidateQueries({ queryKey: ['search-package'] })
       form.resetFields()
       router.push('/package')
     },
@@ -38,17 +27,11 @@ const PackageFormBasicSubmitUpdate = ({ form }: Props) => {
     },
   })
 
-  const handleSubmit = () => {
-    form.validateFields().then((values) => {
-      mutate(values)
-    })
-  }
-
   return (
     <Flex justify="center">
       <Button
         type="primary"
-        onClick={handleSubmit}
+        onClick={() => mutate()}
         loading={isPending}
         style={{ width: '300px' }}
       >

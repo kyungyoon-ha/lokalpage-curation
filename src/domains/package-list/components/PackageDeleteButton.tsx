@@ -2,23 +2,20 @@ import { useMutation } from '@tanstack/react-query'
 import { Button, message, Popconfirm } from 'antd'
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
+import { fetchDeletePackage } from '@/lib/package'
 
 interface Props {
-  id: string
+  packageId: string
 }
 
-const PackageDeleteButton = ({ id }: Props) => {
+const PackageDeleteButton = ({ packageId }: Props) => {
   const queryClient = useQueryClient()
   const [isOpen, setIsOpen] = useState(false)
   const { mutate: deletePackage, isPending } = useMutation({
-    mutationFn: async () => {
-      await fetch(`http://localhost:3000/api/packages/${id}`, {
-        method: 'DELETE',
-      })
-    },
+    mutationFn: () => fetchDeletePackage({ packageId }),
     onSuccess: () => {
       message.success('패키지가 삭제되었습니다.')
-      queryClient.invalidateQueries({ queryKey: ['packages'] })
+      queryClient.invalidateQueries({ queryKey: ['search-package'] })
     },
     onError: () => {
       message.error('패키지 삭제에 실패했습니다.')

@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query'
 import { makeColumn } from './utils/makeColumn'
 import { css } from '@emotion/react'
 import { Typography } from 'antd'
+import { fetchSearchPackage } from '@/lib/package'
 
 const { Title } = Typography
 
@@ -13,9 +14,13 @@ const PackageList = () => {
 
   const columns = makeColumn(router)
   const { data, isPending, isError } = useQuery({
-    queryKey: ['packages'],
+    queryKey: ['search-package'],
     queryFn: () =>
-      fetch('http://localhost:3000/api/packages').then((res) => res.json()),
+      fetchSearchPackage({
+        page: 1,
+        size: 100,
+        query: { title: '', categorys: [], duration: null, regions: [] },
+      }),
   })
 
   const packages = data?.data
@@ -27,7 +32,7 @@ const PackageList = () => {
         bordered
         style={{
           borderRadius: 12,
-          boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
+          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
           padding: 32,
         }}
       >

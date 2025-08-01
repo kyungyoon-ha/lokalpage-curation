@@ -5,6 +5,8 @@ import { useRouter } from 'next/router'
 import { formatNumber } from '../../../utils/formatNumber'
 import PackageDeleteButton from '../components/PackageDeleteButton'
 import formatCategory from '@/utils/formatCategory'
+import formatRegion from '@/utils/formatRegion'
+import { safeJsonParse } from '@/utils/safeJsonParse'
 
 export const makeColumn = (
   router: ReturnType<typeof useRouter>,
@@ -35,7 +37,35 @@ export const makeColumn = (
       </div>
     ),
   },
-
+  {
+    title: '지역',
+    key: 'regions',
+    width: 60,
+    render: (data: Package) => {
+      return (
+        <div style={{ fontSize: 13 }}>
+          {data.regions.map((region) => (
+            <Tag
+              key={region}
+              color={formatRegion(region).color}
+              style={{ marginRight: 4, marginBottom: 4 }}
+            >
+              {formatRegion(region).label}
+            </Tag>
+          ))}
+        </div>
+      )
+    },
+  },
+  {
+    title: '쿠폰수',
+    key: 'couponCount',
+    width: 60,
+    render: (_: unknown, record: Package) => {
+      const couponIds = safeJsonParse(record.couponIds as unknown as string, [])
+      return <div style={{ fontSize: 13 }}>{couponIds?.length || 0}</div>
+    },
+  },
   {
     title: '잔금',
     key: 'estimate',
@@ -63,16 +93,13 @@ export const makeColumn = (
     align: 'center' as const,
     render: (_: unknown, record: Package) => (
       <Space>
-        {/* <Link href={`/package/${record.id}`} passHref>
-          <Button size="small">👁️ 상세</Button>
-        </Link> */}
         <Button
           size="small"
           onClick={() => router.push(`/package/form?packageId=${record.id}`)}
         >
           ✏️ 수정
         </Button>
-        <PackageDeleteButton id={record.id} />
+        <PackageDeleteButton packageId={record.id} />
       </Space>
     ),
   },
