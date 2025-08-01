@@ -1,5 +1,6 @@
 export interface Schedule {
   id: string
+  packageId: string
   productId: string
   title: string
   day: number
@@ -10,7 +11,8 @@ export interface Schedule {
 }
 
 export interface CreateScheduleRequest {
-  productId: string
+  productId?: string
+  packageId: string
   title: string
   day: number
   startTime: string
@@ -21,6 +23,7 @@ export interface CreateScheduleRequest {
 
 export interface UpdateScheduleRequest {
   productId?: string
+  packageId: string
   title?: string
   day?: number
   startTime?: string

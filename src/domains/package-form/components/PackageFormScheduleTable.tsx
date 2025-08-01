@@ -1,15 +1,17 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useRouter } from 'next/router'
 import { Card, Space, Table, Typography, Button } from 'antd'
-import { makeColumn } from './utils/makeColumn'
-import { useQuery } from '@tanstack/react-query'
-import { css } from '@emotion/react'
-import { Schedule } from '../../types/schedule'
-import ScheduleEditModal from './components/ScheduleEditModal'
+import { makeColumn } from '../utils/makeColumn'
+import { Schedule } from '../../../types/schedule'
+import PackageFormScheduleForm from './PackageFormScheduleForm'
 
 const { Title } = Typography
 
-const ScheduleList = () => {
+interface Props {
+  schedules: Schedule[]
+}
+
+const PackageFormScheduleTable = ({ schedules }: Props) => {
   const router = useRouter()
   const [editingSchedule, setEditingSchedule] = useState<Schedule | null>(null)
   const [isModalVisible, setIsModalVisible] = useState(false)
@@ -35,23 +37,13 @@ const ScheduleList = () => {
 
   const columns = makeColumn(router, handleEditSchedule)
 
-  const { data: schedules, isLoading } = useQuery({
-    queryKey: ['schedules'],
-    queryFn: async (): Promise<Schedule[]> => {
-      const response = await fetch('http://localhost:3000/api/schedules')
-      const data = await response.json()
-      return data.data
-    },
-  })
-
   return (
-    <div css={WrapperCSS}>
+    <>
       <Card
         bordered
         style={{
           borderRadius: 12,
           boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
-          padding: 32,
         }}
       >
         <Space
@@ -61,11 +53,11 @@ const ScheduleList = () => {
             marginBottom: 24,
           }}
         >
-          <Title level={2} style={{ margin: 0 }}>
-            스케줄
+          <Title level={4} style={{ margin: 0 }}>
+            ✅ 스케줄
           </Title>
           <Button type="primary" onClick={handleCreateSchedule}>
-            스케줄 만들기
+            스케줄 추가
           </Button>
         </Space>
         <Table
@@ -74,25 +66,18 @@ const ScheduleList = () => {
           rowKey="id"
           pagination={false}
           bordered
-          loading={isLoading}
           size="small"
         />
       </Card>
 
-      <ScheduleEditModal
+      <PackageFormScheduleForm
         visible={isModalVisible}
         onCancel={handleModalCancel}
         schedule={editingSchedule}
         isCreate={isCreateMode}
       />
-    </div>
+    </>
   )
 }
 
-export default ScheduleList
-
-const WrapperCSS = css`
-  max-width: 1200px;
-  margin: 40px auto;
-  padding: 24px;
-`
+export default PackageFormScheduleTable

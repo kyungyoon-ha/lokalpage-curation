@@ -91,7 +91,7 @@ export const makeColumn = (
     },
   },
   {
-    title: '액션',
+    title: '큐레이션 액션',
     key: 'action',
     align: 'center' as const,
     render: (_: unknown, record: Curation) => (

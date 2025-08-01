@@ -1,8 +1,8 @@
 import React from 'react'
 import { Card, Typography, Alert } from 'antd'
-import { Schedule } from '../../../types/schedule'
-import PackageDetailScheduleTable from './PackageDetailScheduleTable'
+import { Schedule } from '../../types/schedule'
 import { css } from '@emotion/react'
+import ScheduleSlotDetail from './ScheduleSlotDetail'
 
 const { Title } = Typography
 
@@ -11,7 +11,7 @@ interface Props {
   schedules: Schedule[]
 }
 
-const PackageDetailSchedule = ({ totalDays, schedules }: Props) => {
+const ScheduleSlot = ({ totalDays, schedules }: Props) => {
   if (!schedules || schedules.length === 0) {
     return (
       <Card bordered style={{ marginBottom: 24 }}>
@@ -31,12 +31,12 @@ const PackageDetailSchedule = ({ totalDays, schedules }: Props) => {
         style={{ marginBottom: 16, minWidth: '800px' }}
       />
 
-      <PackageDetailScheduleTable schedules={schedules} totalDays={totalDays} />
+      <ScheduleSlotDetail schedules={schedules} totalDays={totalDays} />
     </Card>
   )
 }
 
-export default PackageDetailSchedule
+export default ScheduleSlot
 
 const WrapperCSS = css`
   width: 100%;

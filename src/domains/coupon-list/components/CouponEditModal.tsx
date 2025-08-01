@@ -1,11 +1,10 @@
 import React from 'react'
 import { Modal, Form, Input, InputNumber, Select, message } from 'antd'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import {
-  Coupon,
-  UpdateCouponRequest,
-  CreateCouponRequest,
-} from '../../../types/coupon'
+import { Coupon } from '@/types/coupon'
+import { CreateCouponRequest } from '@/pages/api/new/coupon/create-coupon'
+import { UpdateCouponRequest } from '@/pages/api/new/coupon/update-coupon'
+import { fetchCreateCoupon, fetchUpdateCoupon } from '@/lib/coupon'
 
 interface Props {
   visible: boolean
@@ -24,23 +23,10 @@ const CouponEditModal = ({
   const queryClient = useQueryClient()
 
   const createCouponMutation = useMutation({
-    mutationFn: async (values: CreateCouponRequest) => {
-      const response = await fetch('/api/coupons', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(values),
-      })
-      const data = await response.json()
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to create coupon')
-      }
-      return data.data
-    },
+    mutationFn: (values: CreateCouponRequest) => fetchCreateCoupon(values),
     onSuccess: () => {
       message.success('쿠폰이 성공적으로 생성되었습니다.')
-      queryClient.invalidateQueries({ queryKey: ['coupons'] })
+      queryClient.invalidateQueries({ queryKey: ['search-coupon'] })
       onCancel()
       form.resetFields()
     },
@@ -50,23 +36,11 @@ const CouponEditModal = ({
   })
 
   const updateCouponMutation = useMutation({
-    mutationFn: async (values: UpdateCouponRequest) => {
-      const response = await fetch(`/api/coupons/${coupon?.id}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(values),
-      })
-      const data = await response.json()
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to update coupon')
-      }
-      return data.data
-    },
+    mutationFn: (values: UpdateCouponRequest) =>
+      fetchUpdateCoupon(coupon?.id, values),
     onSuccess: () => {
       message.success('쿠폰이 성공적으로 수정되었습니다.')
-      queryClient.invalidateQueries({ queryKey: ['coupons'] })
+      queryClient.invalidateQueries({ queryKey: ['search-coupon'] })
       onCancel()
       form.resetFields()
     },

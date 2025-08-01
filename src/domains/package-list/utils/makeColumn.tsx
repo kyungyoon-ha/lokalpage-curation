@@ -1,6 +1,5 @@
 import { Space, Tag } from 'antd'
 import { ColumnsType } from 'antd/es/table'
-import Link from 'next/link'
 import { Button } from 'antd'
 import { useRouter } from 'next/router'
 import { formatNumber } from '../../../utils/formatNumber'
@@ -59,17 +58,17 @@ export const makeColumn = (
     ),
   },
   {
-    title: '액션',
+    title: '패키지 액션',
     key: 'action',
     align: 'center' as const,
     render: (_: unknown, record: Package) => (
       <Space>
-        <Link href={`/package/${record.id}`} passHref>
+        {/* <Link href={`/package/${record.id}`} passHref>
           <Button size="small">👁️ 상세</Button>
-        </Link>
+        </Link> */}
         <Button
           size="small"
-          onClick={() => router.push(`/package/form?id=${record.id}`)}
+          onClick={() => router.push(`/package/form?packageId=${record.id}`)}
         >
           ✏️ 수정
         </Button>

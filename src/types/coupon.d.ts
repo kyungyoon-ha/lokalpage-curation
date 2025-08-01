@@ -12,19 +12,3 @@ export interface Coupon {
   deposit: number
   category: CouponCategory
 }
-
-export interface CreateCouponRequest {
-  title: string
-  description: string
-  balance: number
-  deposit: number
-  category: CouponCategory
-}
-
-export interface UpdateCouponRequest {
-  title?: string
-  description?: string
-  balance?: number
-  deposit?: number
-  category?: CouponCategory
-}

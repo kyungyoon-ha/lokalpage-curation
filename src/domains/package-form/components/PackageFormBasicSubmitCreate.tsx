@@ -1,4 +1,4 @@
-import { Button, message } from 'antd'
+import { Button, Flex, message } from 'antd'
 import { FormInstance } from 'antd/lib/form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useUserContext } from '@/contexts/useUserContext'
@@ -8,7 +8,7 @@ interface Props {
   form: FormInstance<Package>
 }
 
-const PackageFormSubmitCreate = ({ form }: Props) => {
+const PackageFormBasicSubmitCreate = ({ form }: Props) => {
   const { admin } = useUserContext()
   const queryClient = useQueryClient()
   const router = useRouter()
@@ -44,10 +44,17 @@ const PackageFormSubmitCreate = ({ form }: Props) => {
   }
 
   return (
-    <Button type="primary" onClick={handleSubmit} loading={isPending}>
-      저장
-    </Button>
+    <Flex justify="center">
+      <Button
+        type="primary"
+        onClick={handleSubmit}
+        loading={isPending}
+        style={{ width: '300px' }}
+      >
+        저장
+      </Button>
+    </Flex>
   )
 }
 
-export default PackageFormSubmitCreate
+export default PackageFormBasicSubmitCreate

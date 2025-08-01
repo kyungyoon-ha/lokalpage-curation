@@ -5,7 +5,7 @@ import ReactMarkdown from 'react-markdown'
 const { Title } = Typography
 const { TabPane } = Tabs
 
-const PackageFormMdReason: React.FC = () => {
+const PackageFormBasicMdReason: React.FC = () => {
   const [activeTab, setActiveTab] = useState('edit')
 
   return (
@@ -83,4 +83,4 @@ const PackageFormMdReason: React.FC = () => {
   )
 }
 
-export default PackageFormMdReason
+export default PackageFormBasicMdReason

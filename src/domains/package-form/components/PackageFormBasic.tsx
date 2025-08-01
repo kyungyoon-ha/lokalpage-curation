@@ -1,0 +1,39 @@
+import { Form } from 'antd'
+import PackageFormBasicInfo from './PackageFormBasicInfo'
+import PackageFormBasicMdReason from './PackageFormBasicMdReason'
+import PackageFormBasicSubmitCreate from './PackageFormBasicSubmitCreate'
+import PackageFormBasicSubmitUpdate from './PackageFormBasicSubmitUpdate'
+import { useRouter } from 'next/router'
+import { useEffect } from 'react'
+
+interface Props {
+  packageData: Package
+}
+
+const PackageFormBasic = ({ packageData }: Props) => {
+  const router = useRouter()
+  const { id } = router.query
+  const [form] = Form.useForm()
+
+  useEffect(() => {
+    if (packageData) {
+      form.setFieldsValue(packageData)
+    }
+  }, [packageData, form])
+
+  return (
+    <Form form={form} layout="vertical" style={{ width: '100%' }}>
+      <PackageFormBasicInfo />
+      <PackageFormBasicMdReason />
+      <Form.Item>
+        {id ? (
+          <PackageFormBasicSubmitUpdate form={form} />
+        ) : (
+          <PackageFormBasicSubmitCreate form={form} />
+        )}
+      </Form.Item>
+    </Form>
+  )
+}
+
+export default PackageFormBasic

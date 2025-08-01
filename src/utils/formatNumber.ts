@@ -1,5 +1,9 @@
 export function formatNumber(number: number) {
-  const numStr = number.toString();
+  try {
+    const numStr = number.toString()
 
-  return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+  } catch {
+    return number
+  }
 }

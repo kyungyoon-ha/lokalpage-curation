@@ -3,7 +3,7 @@ import { ColumnsType } from 'antd/es/table'
 import { Button, Tag, Space } from 'antd'
 import { formatNumber } from '../../../utils/formatNumber'
 import { Coupon, CouponCategory } from '../../../types/coupon'
-
+import CouponDelete from '../components/CouponDelete'
 export const makeColumn = (
   router: ReturnType<typeof useRouter>,
   onEditCoupon: (coupon: Coupon) => void,
@@ -22,16 +22,26 @@ export const makeColumn = (
     ellipsis: true,
   },
   {
-    title: '할인',
-    dataIndex: 'discount',
-    key: 'discount',
+    title: '잔금 할인',
+    dataIndex: 'balance',
+    key: 'balance',
+    width: 100,
     align: 'center' as const,
-    render: (discount: number) => `₩${formatNumber(discount)}`,
+    render: (balance: number) => `₩${formatNumber(balance)}`,
+  },
+  {
+    title: '예약금 할인',
+    dataIndex: 'deposit',
+    key: 'deposit',
+    width: 100,
+    align: 'center' as const,
+    render: (deposit: number) => `₩${formatNumber(deposit)}`,
   },
   {
     title: '카테고리',
     dataIndex: 'category',
     key: 'category',
+    width: 80,
     align: 'center' as const,
     render: (category: CouponCategory) => {
       const colorMap = {
@@ -57,18 +67,7 @@ export const makeColumn = (
         <Button size="small" onClick={() => onEditCoupon(record)}>
           ✏️ 수정
         </Button>
-        <Button
-          size="small"
-          danger
-          onClick={() => {
-            if (confirm('정말 삭제하시겠습니까?')) {
-              // 삭제 로직 구현
-              console.log('Delete coupon:', record.id)
-            }
-          }}
-        >
-          🗑️ 삭제
-        </Button>
+        <CouponDelete couponId={record.id} />
       </Space>
     ),
   },

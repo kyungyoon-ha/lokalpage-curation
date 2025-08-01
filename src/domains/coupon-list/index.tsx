@@ -6,6 +6,8 @@ import { useQuery } from '@tanstack/react-query'
 import { css } from '@emotion/react'
 import { Coupon } from '../../types/coupon'
 import CouponEditModal from './components/CouponEditModal'
+import { fetchSearchCoupon } from '@/lib/coupon'
+import LoadingFullPage from '@/components/LoadingFullPage'
 
 const { Title } = Typography
 
@@ -35,14 +37,22 @@ const CouponList = () => {
 
   const columns = makeColumn(router, handleEditCoupon)
 
-  const { data: coupons, isLoading } = useQuery({
-    queryKey: ['coupons'],
-    queryFn: async (): Promise<Coupon[]> => {
-      const response = await fetch('http://localhost:3000/api/coupons')
-      const data = await response.json()
-      return data.data
-    },
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ['search-coupon'],
+    queryFn: () =>
+      fetchSearchCoupon({
+        page: 1,
+        size: 100,
+        query: {
+          title: '',
+          category: '',
+        },
+      }),
   })
+
+  const coupons = data?.data || []
+  if (isLoading) return <LoadingFullPage />
+  if (isError) return <div>Error</div>
 
   return (
     <div css={WrapperCSS}>
@@ -72,7 +82,11 @@ const CouponList = () => {
           columns={columns}
           dataSource={coupons}
           rowKey="id"
-          pagination={false}
+          pagination={{
+            pageSize: 100,
+            total: data?.total,
+            current: data?.page,
+          }}
           bordered
           loading={isLoading}
           size="small"

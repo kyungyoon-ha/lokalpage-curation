@@ -1,22 +1,12 @@
-import { GoogleSpreadsheet, GoogleSpreadsheetRow } from 'google-spreadsheet'
-import { JWT } from 'google-auth-library'
+import { GoogleSpreadsheetRow } from 'google-spreadsheet'
+
 import {
   Schedule,
   CreateScheduleRequest,
   UpdateScheduleRequest,
 } from '../types/schedule'
 
-const SPREADSHEET_ID = process.env.GOOGLE_SPREADSHEET_ID!
-const GOOGLE_SERVICE_ACCOUNT_EMAIL = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL!
-const GOOGLE_PRIVATE_KEY = process.env.GOOGLE_PRIVATE_KEY!.replace(/\\n/g, '\n')
-
-const auth = new JWT({
-  email: GOOGLE_SERVICE_ACCOUNT_EMAIL,
-  key: GOOGLE_PRIVATE_KEY,
-  scopes: ['https://www.googleapis.com/auth/spreadsheets'],
-})
-
-const doc = new GoogleSpreadsheet(SPREADSHEET_ID, auth)
+import { doc } from './googleSheetAuth'
 
 export class ScheduleService {
   private async initDoc() {
@@ -70,6 +60,21 @@ export class ScheduleService {
     return schedules
   }
 
+  async getSchedulesByPackageId(packageId: string): Promise<Schedule[]> {
+    await this.initDoc()
+    const sheet = doc.sheetsByTitle['Schedules']
+    if (!sheet) {
+      throw new Error('Schedules sheet not found')
+    }
+
+    const rows = await sheet.getRows()
+    const schedules = rows
+      .filter((row) => row.get('packageId') === packageId)
+      .map((row) => this.rowToSchedule(row))
+
+    return schedules
+  }
+
   async createSchedule(data: CreateScheduleRequest): Promise<Schedule> {
     await this.initDoc()
     const sheet = doc.sheetsByTitle['Schedules']
@@ -82,6 +87,7 @@ export class ScheduleService {
 
     const newRow = await sheet.addRow({
       id,
+      packageId: data.packageId,
       productId: data.productId,
       title: data.title,
       day: data.day.toString(),
@@ -117,6 +123,9 @@ export class ScheduleService {
       updatedAt: new Date().toISOString(),
     }
 
+    if (updateData.packageId !== undefined) {
+      updateFields.packageId = updateData.packageId
+    }
     if (updateData.productId !== undefined) {
       updateFields.productId = updateData.productId
     }
@@ -172,6 +181,7 @@ export class ScheduleService {
   private rowToSchedule(row: GoogleSpreadsheetRow): Schedule {
     return {
       id: row.get('id') || '',
+      packageId: row.get('packageId') || '',
       productId: row.get('productId') || '',
       title: row.get('title') || '',
       day: parseInt(row.get('day') || '0'),

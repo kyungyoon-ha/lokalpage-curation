@@ -1,5 +1,13 @@
 import React from 'react'
-import { Modal, Form, Input, InputNumber, message } from 'antd'
+import {
+  Modal,
+  Form,
+  Input,
+  InputNumber,
+  message,
+  TimePicker,
+  Radio,
+} from 'antd'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   Schedule,
@@ -14,7 +22,7 @@ interface Props {
   isCreate?: boolean
 }
 
-const ScheduleEditModal = ({
+const PackageFormScheduleForm = ({
   visible,
   onCancel,
   schedule,
@@ -132,7 +140,7 @@ const ScheduleEditModal = ({
           day: 1,
           startTime: '',
           duration: 1,
-          type: '',
+          type: '투어',
           description: '',
           amount: 0,
           deposit: 0,
@@ -140,19 +148,18 @@ const ScheduleEditModal = ({
         }}
       >
         <Form.Item
-          name="packageId"
-          label="패키지 ID"
-          rules={[{ required: true, message: '패키지 ID를 입력해주세요' }]}
+          name="type"
+          label="타입"
+          rules={[{ required: true, message: '타입을 입력해주세요' }]}
         >
-          <Input placeholder="패키지 ID를 입력하세요" />
-        </Form.Item>
-
-        <Form.Item
-          name="title"
-          label="제목"
-          rules={[{ required: true, message: '제목을 입력해주세요' }]}
-        >
-          <Input placeholder="제목을 입력하세요" />
+          <Radio.Group>
+            <Radio.Button value="투어">🏋️‍♂️ 투어</Radio.Button>
+            <Radio.Button value="마사지">💆 마사지</Radio.Button>
+            <Radio.Button value="차량">🚗 차량</Radio.Button>
+            <Radio.Button value="식사">🍽️ 식사</Radio.Button>
+            <Radio.Button value="쇼핑">🛍️ 쇼핑</Radio.Button>
+            <Radio.Button value="비행">✈️ 비행</Radio.Button>
+          </Radio.Group>
         </Form.Item>
 
         <Form.Item
@@ -167,12 +174,24 @@ const ScheduleEditModal = ({
           />
         </Form.Item>
 
+        <Form.Item name="packageId" label="패키지 ID" hidden={isCreate}>
+          <Input placeholder="패키지 ID를 입력하세요" />
+        </Form.Item>
+
+        <Form.Item
+          name="title"
+          label="제목"
+          rules={[{ required: true, message: '제목을 입력해주세요' }]}
+        >
+          <Input placeholder="제목을 입력하세요" />
+        </Form.Item>
+
         <Form.Item
           name="startTime"
           label="시작 시간"
           rules={[{ required: true, message: '시작 시간을 입력해주세요' }]}
         >
-          <Input placeholder="예: 09:00" />
+          <TimePicker placeholder="예: 09:00" format="HH:mm" />
         </Form.Item>
 
         <Form.Item
@@ -188,62 +207,15 @@ const ScheduleEditModal = ({
         </Form.Item>
 
         <Form.Item
-          name="type"
-          label="타입"
-          rules={[{ required: true, message: '타입을 입력해주세요' }]}
-        >
-          <Input placeholder="타입을 입력하세요" />
-        </Form.Item>
-
-        <Form.Item
           name="description"
           label="설명"
           rules={[{ required: true, message: '설명을 입력해주세요' }]}
         >
           <Input.TextArea rows={3} placeholder="설명을 입력하세요" />
         </Form.Item>
-
-        <Form.Item
-          name="amount"
-          label="금액"
-          rules={[{ required: true, message: '금액을 입력해주세요' }]}
-        >
-          <InputNumber
-            style={{ width: '100%' }}
-            placeholder="금액을 입력하세요"
-            min={0}
-            addonBefore="₩"
-          />
-        </Form.Item>
-
-        <Form.Item
-          name="deposit"
-          label="보증금"
-          rules={[{ required: true, message: '보증금을 입력해주세요' }]}
-        >
-          <InputNumber
-            style={{ width: '100%' }}
-            placeholder="보증금을 입력하세요"
-            min={0}
-            addonBefore="₩"
-          />
-        </Form.Item>
-
-        <Form.Item
-          name="balance"
-          label="잔액"
-          rules={[{ required: true, message: '잔액을 입력해주세요' }]}
-        >
-          <InputNumber
-            style={{ width: '100%' }}
-            placeholder="잔액을 입력하세요"
-            min={0}
-            addonBefore="₩"
-          />
-        </Form.Item>
       </Form>
     </Modal>
   )
 }
 
-export default ScheduleEditModal
+export default PackageFormScheduleForm

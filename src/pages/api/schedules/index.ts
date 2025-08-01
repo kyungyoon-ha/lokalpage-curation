@@ -22,6 +22,16 @@ export default async function handler(
         return res.status(200).json({ data: allSchedules })
 
       case 'POST':
+        const { packageId } = req.body
+
+        // packageId가 body에 있으면 getSchedulesByPackageId 호출
+        if (packageId && typeof packageId === 'string') {
+          const schedules =
+            await scheduleService.getSchedulesByPackageId(packageId)
+          return res.status(200).json({ data: schedules })
+        }
+
+        // packageId가 없으면 새로운 스케줄 생성
         const newSchedule = await scheduleService.createSchedule(req.body)
         return res.status(201).json({ data: newSchedule })
 

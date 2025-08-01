@@ -21,10 +21,7 @@ const CurationForm = () => {
 
   const { data, isLoading } = useQuery({
     queryKey: ['curation', id],
-    queryFn: () =>
-      fetch(`http://localhost:3000/api/curations/${id}`).then((res) =>
-        res.json(),
-      ),
+    queryFn: () => fetch(`/api/curations/${id}`).then((res) => res.json()),
     enabled: !!id,
   })
 

@@ -1,5 +1,4 @@
-import { Schedule, ScheduleType } from '../../../types/schedule'
-import { getTypeColor } from '../utils/getTypeColor'
+import { Schedule, ScheduleType } from '../../types/schedule'
 import { Tag } from 'antd'
 import { css } from '@emotion/react'
 
@@ -8,7 +7,29 @@ interface Props {
   totalDays: number
 }
 
-const PackageDetailScheduleTable = ({ schedules, totalDays }: Props) => {
+const getTypeColor = (type: ScheduleType) => {
+  switch (type) {
+    case '투어':
+      return '#90caf9'
+    case '마사지':
+      return '#ffe082'
+    case '차량':
+      return '#b2dfdb'
+    case '식사':
+      return '#c8e6c9'
+    case '쇼핑':
+      return '#f8bbd0'
+    case '비행':
+      return '#e3f2fd'
+    default:
+      return '#e3f2fd'
+  }
+}
+
+const ScheduleSlotDetail = ({ schedules, totalDays }: Props) => {
+  console.log('ScheduleSlotDetail schedules:', schedules)
+  console.log('ScheduleSlotDetail totalDays:', totalDays)
+
   const days = Array.from({ length: totalDays }, (_, i) => ({ day: i + 1 }))
   const dayNumbers = days.map((d) => d.day)
 
@@ -34,7 +55,7 @@ const PackageDetailScheduleTable = ({ schedules, totalDays }: Props) => {
             )
 
             // 현재 시간대의 겹침 감지
-            const hasOverlap = blocks && blocks.length > 1
+            const hasOverlap = Array.isArray(blocks) && blocks.length > 1
 
             return (
               <div
@@ -43,40 +64,42 @@ const PackageDetailScheduleTable = ({ schedules, totalDays }: Props) => {
                 style={{
                   background: hasOverlap
                     ? '#ffe6e6'
-                    : blocks?.length
+                    : Array.isArray(blocks) && blocks.length
                       ? '#e3f2fd'
                       : undefined,
                 }}
               >
-                {blocks?.map((block, idx) => {
-                  const startHour = parseInt(block.startTime.split(':')[0])
-                  return (
-                    startHour === hour && (
-                      <div
-                        key={block.id + idx}
-                        css={BlockCSS}
-                        style={{
-                          background: hasOverlap
-                            ? '#ff6b6b'
-                            : getTypeColor(block.type as ScheduleType),
-                          marginTop: idx > 0 ? 2 : 0,
-                          opacity: hasOverlap ? 0.8 : 1,
-                          color: hasOverlap ? '#ffffff' : '#000000',
-                        }}
-                      >
-                        {block.title}{' '}
-                        <Tag
-                          color={hasOverlap ? 'red' : 'blue'}
-                          style={{ marginLeft: 4 }}
+                {Array.isArray(blocks) &&
+                  blocks.map((block, idx) => {
+                    const startHour = parseInt(block.startTime.split(':')[0])
+                    return (
+                      startHour === hour && (
+                        <div
+                          key={block.id + idx}
+                          css={BlockCSS}
+                          style={{
+                            background: hasOverlap
+                              ? '#ff6b6b'
+                              : getTypeColor(block.type as ScheduleType),
+                            marginTop: idx > 0 ? 2 : 0,
+                            opacity: hasOverlap ? 0.8 : 1,
+                            color: hasOverlap ? '#ffffff' : '#000000',
+                          }}
                         >
-                          {hasOverlap ? '겹침' : block.type}
-                        </Tag>
-                      </div>
+                          {block.title}{' '}
+                          <Tag
+                            color={hasOverlap ? 'red' : 'blue'}
+                            style={{ marginLeft: 4 }}
+                          >
+                            {hasOverlap ? '겹침' : block.type}
+                          </Tag>
+                        </div>
+                      )
                     )
-                  )
-                })}
+                  })}
                 {hasOverlap &&
-                  !blocks?.some(
+                  Array.isArray(blocks) &&
+                  !blocks.some(
                     (block) => parseInt(block.startTime.split(':')[0]) === hour,
                   ) && (
                     <Tag color="red" style={{ marginTop: 4 }}>
@@ -92,7 +115,7 @@ const PackageDetailScheduleTable = ({ schedules, totalDays }: Props) => {
   )
 }
 
-export default PackageDetailScheduleTable
+export default ScheduleSlotDetail
 
 const WrapperCSS = css`
   margin: 16px 0;

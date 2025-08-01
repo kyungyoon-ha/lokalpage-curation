@@ -1,0 +1,33 @@
+import ScheduleSlot from '@/components/ScheduleSlot'
+import { useQuery } from '@tanstack/react-query'
+import LoadingFullPage from '@/components/LoadingFullPage'
+import { Flex } from 'antd'
+import PackageFormScheduleTable from './PackageFormScheduleTable'
+import { fethListSchedule } from '@/lib/schedule'
+
+interface Props {
+  totalDays: number
+  packageId: string
+}
+
+const PackageFormSchedule = ({ totalDays, packageId }: Props) => {
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ['list-schedule', packageId],
+    queryFn: () => fethListSchedule({ packageId }),
+    enabled: !!packageId,
+  })
+
+  const schedules = data?.data || []
+
+  if (isLoading) return <LoadingFullPage />
+  if (isError) return <div>Error</div>
+
+  return (
+    <Flex vertical gap={24}>
+      <PackageFormScheduleTable schedules={schedules} />
+      <ScheduleSlot totalDays={totalDays} schedules={schedules} />
+    </Flex>
+  )
+}
+
+export default PackageFormSchedule

@@ -4,7 +4,7 @@ import { Flex } from 'antd'
 import PackageDetailTop from './components/PackageDetailTop'
 import PackageDetailRecommendReason from './components/PackageDetailRecommendReason'
 import usePackageDetail from './hooks/usePackageDetail'
-import PackageDetailSchedule from './components/PackageDetailSchedule'
+import ScheduleSlot from '../../components/ScheduleSlot'
 import PackageDetailInfo from './components/PackageDetailInfo'
 import PackageDetailCoupon from './components/PackageDetailCoupon'
 import PackageDetailLoading from './components/PackageDetailLoading'
@@ -48,7 +48,7 @@ const PackageDetail = () => {
         thumbnailUrl={pkg.thumbnailUrl}
       />
       <PackageDetailRecommendReason recommendReason={pkg.recommendReason} />
-      <PackageDetailSchedule totalDays={pkg.duration} schedules={schedules} />
+      <ScheduleSlot totalDays={pkg.duration} schedules={schedules} />
       <PackageDetailInfo schedules={schedules} totalDays={pkg.duration} />
       <PackageDetailCoupon coupons={coupons} />
       {/* <PackageDetailQuotation coupons={coupons} /> */}
