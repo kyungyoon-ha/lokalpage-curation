@@ -1,9 +1,9 @@
-import { useState } from 'react'
 import { useRouter } from 'next/router'
 import { Card, Space, Table, Typography, Button } from 'antd'
 import { makeColumn } from '../utils/makeColumn'
 import { Schedule } from '../../../types/schedule'
-import PackageFormScheduleForm from './PackageFormScheduleForm'
+import ScheduleSlotDetailFormModal from '../../../components/ScheduleSlot/ScheduleSlotDetailFormModal'
+import useScheduleModal from '@/components/ScheduleSlot/useScheduleModal'
 
 const { Title } = Typography
 
@@ -13,29 +13,16 @@ interface Props {
 
 const PackageFormScheduleTable = ({ schedules }: Props) => {
   const router = useRouter()
-  const [editingSchedule, setEditingSchedule] = useState<Schedule | null>(null)
-  const [isModalVisible, setIsModalVisible] = useState(false)
-  const [isCreateMode, setIsCreateMode] = useState(false)
+  const {
+    editingSchedule,
+    isModalVisible,
+    isCreateMode,
+    onEditSchedule,
+    onCreateSchedule,
+    onModalCancel,
+  } = useScheduleModal()
 
-  const handleEditSchedule = (schedule: Schedule) => {
-    setEditingSchedule(schedule)
-    setIsCreateMode(false)
-    setIsModalVisible(true)
-  }
-
-  const handleCreateSchedule = () => {
-    setEditingSchedule(null)
-    setIsCreateMode(true)
-    setIsModalVisible(true)
-  }
-
-  const handleModalCancel = () => {
-    setIsModalVisible(false)
-    setEditingSchedule(null)
-    setIsCreateMode(false)
-  }
-
-  const columns = makeColumn(router, handleEditSchedule)
+  const columns = makeColumn(router, onEditSchedule)
 
   return (
     <>
@@ -56,7 +43,7 @@ const PackageFormScheduleTable = ({ schedules }: Props) => {
           <Title level={4} style={{ margin: 0 }}>
             ✅ 스케줄
           </Title>
-          <Button type="primary" onClick={handleCreateSchedule}>
+          <Button type="primary" onClick={() => onCreateSchedule()}>
             스케줄 추가
           </Button>
         </Space>
@@ -70,9 +57,9 @@ const PackageFormScheduleTable = ({ schedules }: Props) => {
         />
       </Card>
 
-      <PackageFormScheduleForm
+      <ScheduleSlotDetailFormModal
         visible={isModalVisible}
-        onCancel={handleModalCancel}
+        onCancel={onModalCancel}
         schedule={editingSchedule}
         isCreate={isCreateMode}
       />

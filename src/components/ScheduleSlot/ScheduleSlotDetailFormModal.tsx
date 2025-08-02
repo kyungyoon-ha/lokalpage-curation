@@ -9,11 +9,12 @@ import {
   Radio,
 } from 'antd'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import {
-  Schedule,
-  UpdateScheduleRequest,
-  CreateScheduleRequest,
-} from '../../../types/schedule'
+import { fetchCreateSchedule, fetchUpdateSchedule } from '@/lib/schedule'
+import { Schedule } from '@/types/schedule'
+import { CreateScheduleRequest } from '@/pages/api/new/schedule/create-schedule'
+import { UpdateScheduleRequest } from '@/pages/api/new/schedule/update-schedule'
+import { useRouter } from 'next/router'
+import dayjs from 'dayjs'
 
 interface Props {
   visible: boolean
@@ -22,33 +23,36 @@ interface Props {
   isCreate?: boolean
 }
 
-const PackageFormScheduleForm = ({
+export const defaultValuesScheduleForm: Schedule = {
+  id: '',
+  productId: '',
+  packageId: '',
+  title: '',
+  day: 1,
+  startTime: '',
+  duration: 1,
+  type: '투어',
+  description: '',
+}
+
+const ScheduleSlotDetailFormModal = ({
   visible,
   onCancel,
   schedule,
   isCreate = false,
 }: Props) => {
   const [form] = Form.useForm()
+  const router = useRouter()
   const queryClient = useQueryClient()
 
+  const packageId = router.query.packageId as string
+
   const createScheduleMutation = useMutation({
-    mutationFn: async (values: CreateScheduleRequest) => {
-      const response = await fetch('/api/schedules', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(values),
-      })
-      const data = await response.json()
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to create schedule')
-      }
-      return data.data
-    },
+    mutationFn: (values: CreateScheduleRequest) =>
+      fetchCreateSchedule({ ...values, packageId }),
     onSuccess: () => {
       message.success('스케줄이 성공적으로 생성되었습니다.')
-      queryClient.invalidateQueries({ queryKey: ['schedules'] })
+      queryClient.invalidateQueries({ queryKey: ['list-schedule'] })
       onCancel()
       form.resetFields()
     },
@@ -58,23 +62,11 @@ const PackageFormScheduleForm = ({
   })
 
   const updateScheduleMutation = useMutation({
-    mutationFn: async (values: UpdateScheduleRequest) => {
-      const response = await fetch(`/api/schedules/${schedule?.id}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(values),
-      })
-      const data = await response.json()
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to update schedule')
-      }
-      return data.data
-    },
+    mutationFn: (values: UpdateScheduleRequest) =>
+      fetchUpdateSchedule({ ...values }),
     onSuccess: () => {
       message.success('스케줄이 성공적으로 수정되었습니다.')
-      queryClient.invalidateQueries({ queryKey: ['schedules'] })
+      queryClient.invalidateQueries({ queryKey: ['list-schedule'] })
       onCancel()
       form.resetFields()
     },
@@ -86,16 +78,30 @@ const PackageFormScheduleForm = ({
   const handleOk = async () => {
     try {
       const values = await form.validateFields()
+
+      const formData = {
+        ...values,
+        startTime:
+          values.startTime && dayjs(values.startTime).isValid()
+            ? dayjs(values.startTime).format('HH:mm')
+            : '',
+      }
+
       if (isCreate) {
-        createScheduleMutation.mutate(values as CreateScheduleRequest)
+        createScheduleMutation.mutate(formData as CreateScheduleRequest)
       } else {
-        updateScheduleMutation.mutate(values as UpdateScheduleRequest)
+        const scheduleId = schedule?.id
+        if (!scheduleId) return
+        updateScheduleMutation.mutate({
+          id: scheduleId,
+          ...formData,
+        } as UpdateScheduleRequest)
       }
     } catch (error) {
       console.error('Form validation failed:', error)
     }
   }
-
+  //
   const handleCancel = () => {
     form.resetFields()
     onCancel()
@@ -104,14 +110,20 @@ const PackageFormScheduleForm = ({
   // 모달이 열릴 때 폼 초기값 설정
   React.useEffect(() => {
     if (visible) {
-      if (isCreate) {
+      if (!schedule) {
         form.resetFields()
-      } else if (schedule) {
+      } else {
         form.setFieldsValue({
           productId: schedule.productId,
+          packageId: schedule.packageId,
           title: schedule.title,
           day: schedule.day,
-          startTime: schedule.startTime,
+          startTime: schedule?.startTime
+            ? (() => {
+                const dayjsTime = dayjs(schedule.startTime, 'HH:mm')
+                return dayjsTime.isValid() ? dayjsTime : ''
+              })()
+            : '',
           duration: schedule.duration,
           type: schedule.type,
           description: schedule.description,
@@ -134,18 +146,7 @@ const PackageFormScheduleForm = ({
       <Form
         form={form}
         layout="vertical"
-        initialValues={{
-          packageId: '',
-          title: '',
-          day: 1,
-          startTime: '',
-          duration: 1,
-          type: '투어',
-          description: '',
-          amount: 0,
-          deposit: 0,
-          balance: 0,
-        }}
+        initialValues={defaultValuesScheduleForm}
       >
         <Form.Item
           name="type"
@@ -174,7 +175,7 @@ const PackageFormScheduleForm = ({
           />
         </Form.Item>
 
-        <Form.Item name="packageId" label="패키지 ID" hidden={isCreate}>
+        <Form.Item name="packageId" label="패키지 ID" hidden={true}>
           <Input placeholder="패키지 ID를 입력하세요" />
         </Form.Item>
 
@@ -218,4 +219,4 @@ const PackageFormScheduleForm = ({
   )
 }
 
-export default PackageFormScheduleForm
+export default ScheduleSlotDetailFormModal

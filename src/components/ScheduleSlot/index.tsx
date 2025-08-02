@@ -7,11 +7,12 @@ import ScheduleSlotDetail from './ScheduleSlotDetail'
 const { Title } = Typography
 
 interface Props {
+  isEditable?: boolean
   totalDays: number
   schedules: Schedule[]
 }
 
-const ScheduleSlot = ({ totalDays, schedules }: Props) => {
+const ScheduleSlot = ({ totalDays, schedules, isEditable = false }: Props) => {
   if (!schedules || schedules.length === 0) {
     return (
       <Card bordered style={{ marginBottom: 24 }}>
@@ -31,7 +32,11 @@ const ScheduleSlot = ({ totalDays, schedules }: Props) => {
         style={{ marginBottom: 16, minWidth: '800px' }}
       />
 
-      <ScheduleSlotDetail schedules={schedules} totalDays={totalDays} />
+      <ScheduleSlotDetail
+        schedules={schedules}
+        totalDays={totalDays}
+        isEditable={isEditable}
+      />
     </Card>
   )
 }

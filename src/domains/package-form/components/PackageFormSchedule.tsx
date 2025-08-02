@@ -24,8 +24,8 @@ const PackageFormSchedule = ({ totalDays, packageId }: Props) => {
 
   return (
     <Flex vertical gap={24}>
+      <ScheduleSlot totalDays={totalDays} schedules={schedules} isEditable />
       <PackageFormScheduleTable schedules={schedules} />
-      <ScheduleSlot totalDays={totalDays} schedules={schedules} />
     </Flex>
   )
 }

@@ -1,48 +1,38 @@
 import { Schedule, ScheduleType } from '../../types/schedule'
 import { Tag } from 'antd'
 import { css } from '@emotion/react'
+import ScheduleSlotDetailLayout from './ScheduleSlotDetailLayout'
+import useScheduleModal from './useScheduleModal'
+import ScheduleSlotDetailFormModal from './ScheduleSlotDetailFormModal'
+import { defaultValuesScheduleForm } from './ScheduleSlotDetailFormModal'
 
 interface Props {
   schedules: Schedule[]
   totalDays: number
+  isEditable: boolean
 }
 
-const getTypeColor = (type: ScheduleType) => {
-  switch (type) {
-    case '투어':
-      return '#90caf9'
-    case '마사지':
-      return '#ffe082'
-    case '차량':
-      return '#b2dfdb'
-    case '식사':
-      return '#c8e6c9'
-    case '쇼핑':
-      return '#f8bbd0'
-    case '비행':
-      return '#e3f2fd'
-    default:
-      return '#e3f2fd'
-  }
-}
-
-const ScheduleSlotDetail = ({ schedules, totalDays }: Props) => {
-  console.log('ScheduleSlotDetail schedules:', schedules)
-  console.log('ScheduleSlotDetail totalDays:', totalDays)
-
+const ScheduleSlotDetail = ({ schedules, totalDays, isEditable }: Props) => {
   const days = Array.from({ length: totalDays }, (_, i) => ({ day: i + 1 }))
   const dayNumbers = days.map((d) => d.day)
 
+  const {
+    editingSchedule,
+    isModalVisible,
+    isCreateMode,
+    onEditSchedule,
+    onCreateSchedule,
+    onModalCancel,
+  } = useScheduleModal()
+
   return (
-    <div css={WrapperCSS}>
-      <div css={HeaderCSS}>
-        <div css={TimeHeaderCSS}>시간</div>
-        {days.map(({ day }) => (
-          <div key={day} css={DayHeaderCSS}>
-            DAY{day}
-          </div>
-        ))}
-      </div>
+    <ScheduleSlotDetailLayout days={days}>
+      <ScheduleSlotDetailFormModal
+        visible={isModalVisible}
+        onCancel={onModalCancel}
+        schedule={editingSchedule}
+        isCreate={isCreateMode}
+      />
       {[...Array(25).keys()].map((hour) => (
         <div key={hour} css={RowCSS}>
           <div css={TimeCellCSS}>{hour}:00</div>
@@ -62,11 +52,30 @@ const ScheduleSlotDetail = ({ schedules, totalDays }: Props) => {
                 key={day}
                 css={DayCellCSS}
                 style={{
-                  background: hasOverlap
-                    ? '#ffe6e6'
-                    : Array.isArray(blocks) && blocks.length
-                      ? '#e3f2fd'
-                      : undefined,
+                  ...getCellBackgroundStyle(hasOverlap, blocks, hour),
+                  cursor: isEditable ? 'pointer' : 'default',
+                }}
+                onClick={() => {
+                  if (!isEditable) return
+
+                  if (
+                    hasOverlap &&
+                    Array.isArray(blocks) &&
+                    blocks.length > 0
+                  ) {
+                    // 겹치는 스케줄이 있는 경우 첫 번째 스케줄을 편집
+                    onEditSchedule(blocks[0])
+                  } else if (Array.isArray(blocks) && blocks.length > 0) {
+                    // 단일 스케줄이 있는 경우 해당 스케줄을 편집
+                    onEditSchedule(blocks[0])
+                  } else {
+                    // 스케줄이 없는 경우 새로 생성
+                    onCreateSchedule({
+                      ...defaultValuesScheduleForm,
+                      day,
+                      startTime: `${hour}:00`,
+                    })
+                  }
                 }}
               >
                 {Array.isArray(blocks) &&
@@ -76,15 +85,8 @@ const ScheduleSlotDetail = ({ schedules, totalDays }: Props) => {
                       startHour === hour && (
                         <div
                           key={block.id + idx}
-                          css={BlockCSS}
-                          style={{
-                            background: hasOverlap
-                              ? '#ff6b6b'
-                              : getTypeColor(block.type as ScheduleType),
-                            marginTop: idx > 0 ? 2 : 0,
-                            opacity: hasOverlap ? 0.8 : 1,
-                            color: hasOverlap ? '#ffffff' : '#000000',
-                          }}
+                          css={BlockCSS(hasOverlap)}
+                          style={{ marginTop: idx > 0 ? 2 : 0 }}
                         >
                           {block.title}{' '}
                           <Tag
@@ -111,37 +113,55 @@ const ScheduleSlotDetail = ({ schedules, totalDays }: Props) => {
           })}
         </div>
       ))}
-    </div>
+    </ScheduleSlotDetailLayout>
   )
 }
 
 export default ScheduleSlotDetail
 
-const WrapperCSS = css`
-  margin: 16px 0;
-  min-width: 800px;
-  overflow-x: auto;
-`
+const getTypeColor = (type: ScheduleType) => {
+  switch (type) {
+    case '투어':
+      return { main: '#3B82F6', sub: '#DBEAFE' } // 하늘색/파랑: 모험, 하늘, 자유
+    case '마사지':
+      return { main: '#10B981', sub: '#D1FAE5' } // 초록: 휴식, 힐링
+    case '차량':
+      return { main: '#6B7280', sub: '#E5E7EB' } // 다크그레이: 도로, 메탈, 기계
+    case '식사':
+      return { main: '#0EA5E9', sub: '#BAE6FD' }
+    case '쇼핑':
+      return { main: '#8B5CF6', sub: '#EDE9FE' } // 보라: 트렌디함, 다양함
+    case '비행':
+      return { main: '#F59E0B', sub: '#FEF3C7' }
+    case '숙소':
+      return { main: '#C084FC', sub: '#F3E8FF' } // 라벤더: 포근함, 휴식
+    default:
+      return { main: '#E5E7EB', sub: '#F9FAFB' } // 무채색 기본값
+  }
+}
 
-const HeaderCSS = css`
-  display: flex;
-  border-bottom: 1px solid #eee;
-  font-weight: 500;
-`
+const getCellBackgroundStyle = (
+  hasOverlap: boolean,
+  blocks: Schedule[] | undefined,
+  hour: number,
+) => {
+  if (hasOverlap) {
+    return { background: '#ffe6e6' }
+  }
 
-const TimeHeaderCSS = css`
-  width: 60px;
-  text-align: center;
-  background: #fafafa;
-`
+  if (Array.isArray(blocks) && blocks.length > 0) {
+    const block = blocks[0]
+    const startHour = parseInt(block.startTime.split(':')[0])
+    const color =
+      hour === startHour
+        ? getTypeColor(block.type as ScheduleType).main
+        : getTypeColor(block.type as ScheduleType).sub
 
-const DayHeaderCSS = css`
-  flex: 1;
-  text-align: center;
-  background: #fafafa;
-  border-left: 2px dotted #e0e0e0;
-  font-weight: 600;
-`
+    return { background: color }
+  }
+
+  return { background: undefined }
+}
 
 const RowCSS = css`
   display: flex;
@@ -165,7 +185,7 @@ const DayCellCSS = css`
   min-height: 24px;
 `
 
-const BlockCSS = css`
+const BlockCSS = (hasOverlap: boolean) => css`
   position: relative;
   margin-bottom: 2px;
   color: #222;
@@ -173,4 +193,7 @@ const BlockCSS = css`
   z-index: 1;
   font-weight: 500;
   padding: 2px;
+  background: transparent;
+  opacity: ${hasOverlap ? 0.8 : 1};
+  color: ${hasOverlap ? '#000000' : '#ffffff'};
 `
