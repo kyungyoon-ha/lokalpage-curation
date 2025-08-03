@@ -5,6 +5,7 @@ import PackageFormBasicSubmitCreate from './PackageFormBasicSubmitCreate'
 import PackageFormBasicSubmitUpdate from './PackageFormBasicSubmitUpdate'
 import { useRouter } from 'next/router'
 import { useEffect } from 'react'
+import PackageFormBasicCoupon from './PackageFormBasicCoupon'
 
 interface Props {
   packageData: Package
@@ -25,6 +26,7 @@ const PackageFormBasic = ({ packageData }: Props) => {
     <Form form={form} layout="vertical" style={{ width: '100%' }}>
       <PackageFormBasicInfo />
       <PackageFormBasicMdReason />
+      <PackageFormBasicCoupon />
       <Form.Item>
         {packageId ? (
           <PackageFormBasicSubmitUpdate

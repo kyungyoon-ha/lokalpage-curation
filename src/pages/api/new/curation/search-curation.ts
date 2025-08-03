@@ -93,7 +93,7 @@ export default async function handler(
     // 검색 필터링
     if (customerName.trim() || state.trim() || startDate.trim()) {
       allCurations = allCurations.filter((curation) => {
-        const curation_ = curation as Curation
+        const curation_ = curation as unknown as Curation
         const customerNameMatch =
           !customerName.trim() ||
           curation_.customerName

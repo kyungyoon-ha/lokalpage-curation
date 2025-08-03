@@ -12,8 +12,6 @@ interface Package {
   categorys: Category[]
   regions: Region[]
   duration: number
-  balance: number
-  deposit: number
   createdAt: string
   updatedAt: string
   createdBy: string

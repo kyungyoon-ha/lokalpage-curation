@@ -8,13 +8,13 @@ import {
   TimePicker,
   Radio,
 } from 'antd'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { fetchCreateSchedule, fetchUpdateSchedule } from '@/lib/schedule'
+import { useQueryClient } from '@tanstack/react-query'
 import { Schedule } from '@/types/schedule'
-import { CreateScheduleRequest } from '@/pages/api/new/schedule/create-schedule'
-import { UpdateScheduleRequest } from '@/pages/api/new/schedule/update-schedule'
 import { useRouter } from 'next/router'
 import dayjs from 'dayjs'
+import ScheduleSlotDetailFormModalCreate from './ScheduleSlotDetailFormModalCreate'
+import ScheduleSlotDetailFormModalUpdate from './ScheduleSlotDetailFormModalUpdate'
+import ScheduleSlotDetailFormModalProduct from './ScheduleSlotDetailFormModalProduct'
 
 interface Props {
   visible: boolean
@@ -47,65 +47,34 @@ const ScheduleSlotDetailFormModal = ({
 
   const packageId = router.query.packageId as string
 
-  const createScheduleMutation = useMutation({
-    mutationFn: (values: CreateScheduleRequest) =>
-      fetchCreateSchedule({ ...values, packageId }),
-    onSuccess: () => {
-      message.success('스케줄이 성공적으로 생성되었습니다.')
-      queryClient.invalidateQueries({ queryKey: ['list-schedule'] })
-      onCancel()
-      form.resetFields()
-    },
-    onError: (error) => {
-      message.error(`스케줄 생성 실패: ${error.message}`)
-    },
-  })
-
-  const updateScheduleMutation = useMutation({
-    mutationFn: (values: UpdateScheduleRequest) =>
-      fetchUpdateSchedule({ ...values }),
-    onSuccess: () => {
-      message.success('스케줄이 성공적으로 수정되었습니다.')
-      queryClient.invalidateQueries({ queryKey: ['list-schedule'] })
-      onCancel()
-      form.resetFields()
-    },
-    onError: (error) => {
-      message.error(`스케줄 수정 실패: ${error.message}`)
-    },
-  })
-
-  const handleOk = async () => {
-    try {
-      const values = await form.validateFields()
-
-      const formData = {
-        ...values,
-        startTime:
-          values.startTime && dayjs(values.startTime).isValid()
-            ? dayjs(values.startTime).format('HH:mm')
-            : '',
-      }
-
-      if (isCreate) {
-        createScheduleMutation.mutate(formData as CreateScheduleRequest)
-      } else {
-        const scheduleId = schedule?.id
-        if (!scheduleId) return
-        updateScheduleMutation.mutate({
-          id: scheduleId,
-          ...formData,
-        } as UpdateScheduleRequest)
-      }
-    } catch (error) {
-      console.error('Form validation failed:', error)
-    }
-  }
-  //
   const handleCancel = () => {
     form.resetFields()
     onCancel()
   }
+
+  const onSuccess = () => {
+    message.success('스케줄이 성공적으로 생성되었습니다.')
+    queryClient.invalidateQueries({ queryKey: ['list-schedule'] })
+    onCancel()
+    form.resetFields()
+  }
+
+  // 폼 값들을 실시간으로 감시
+  const formValues = Form.useWatch([], form)
+
+  // 현재 폼 데이터 계산
+  const formData = React.useMemo(() => {
+    if (!formValues) return { packageId }
+
+    return {
+      ...formValues,
+      packageId,
+      startTime:
+        formValues.startTime && dayjs(formValues.startTime).isValid()
+          ? dayjs(formValues.startTime).format('HH:mm')
+          : '',
+    }
+  }, [formValues, packageId])
 
   // 모달이 열릴 때 폼 초기값 설정
   React.useEffect(() => {
@@ -136,18 +105,41 @@ const ScheduleSlotDetailFormModal = ({
     <Modal
       title={isCreate ? '스케줄 생성' : '스케줄 수정'}
       open={visible}
-      onOk={handleOk}
       onCancel={handleCancel}
-      confirmLoading={
-        createScheduleMutation.isPending || updateScheduleMutation.isPending
-      }
       width={800}
+      footer={
+        isCreate ? (
+          <ScheduleSlotDetailFormModalCreate
+            schedule={formData}
+            onSuccess={onSuccess}
+          />
+        ) : (
+          <ScheduleSlotDetailFormModalUpdate
+            schedule={{ ...formData, id: schedule?.id }}
+            onSuccess={onSuccess}
+          />
+        )
+      }
     >
       <Form
         form={form}
         layout="vertical"
         initialValues={defaultValuesScheduleForm}
       >
+        <Form.Item label="투어 고르기(선택)">
+          <ScheduleSlotDetailFormModalProduct
+            onProductSelect={(productData) => {
+              form.setFieldsValue({
+                productId: productData.productId,
+                title: productData.title,
+                description: productData.description,
+                startTime: dayjs(productData.startTime, 'HH:mm'),
+                duration: productData.duration,
+                type: productData.type,
+              })
+            }}
+          />
+        </Form.Item>
         <Form.Item
           name="type"
           label="타입"

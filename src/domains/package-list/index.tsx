@@ -44,7 +44,7 @@ const PackageList = () => {
           }}
         >
           <Title level={2} style={{ margin: 0 }}>
-            패키지
+            패키지 목록
           </Title>
           <Button
             type="primary"

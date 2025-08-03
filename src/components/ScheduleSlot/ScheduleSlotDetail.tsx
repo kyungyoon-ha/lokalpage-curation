@@ -1,5 +1,6 @@
 import { Schedule, ScheduleType } from '../../types/schedule'
 import { Tag } from 'antd'
+import { PlusOutlined } from '@ant-design/icons'
 import { css } from '@emotion/react'
 import ScheduleSlotDetailLayout from './ScheduleSlotDetailLayout'
 import useScheduleModal from './useScheduleModal'
@@ -108,6 +109,13 @@ const ScheduleSlotDetail = ({ schedules, totalDays, isEditable }: Props) => {
                       겹침
                     </Tag>
                   )}
+                {/* 빈 셀에 + 아이콘 표시 */}
+                {isEditable &&
+                  (!Array.isArray(blocks) || blocks.length === 0) && (
+                    <div css={PlusIconCSS}>
+                      <PlusOutlined />
+                    </div>
+                  )}
               </div>
             )
           })}
@@ -196,4 +204,14 @@ const BlockCSS = (hasOverlap: boolean) => css`
   background: transparent;
   opacity: ${hasOverlap ? 0.8 : 1};
   color: ${hasOverlap ? '#000000' : '#ffffff'};
+`
+
+const PlusIconCSS = css`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #ccc;
+  font-size: 12px;
+  opacity: 0.6;
 `

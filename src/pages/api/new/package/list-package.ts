@@ -51,7 +51,10 @@ export default async function handler(
 
     // packageIds가 제공된 경우 해당하는 패키지들만 필터링
     if (packageIds && packageIds.length > 0) {
-      packages = packages.filter((pkg: Package) => packageIds.includes(pkg.id))
+      packages = packages.filter((pkg) => {
+        const pkg_ = pkg as unknown as Package
+        return packageIds.includes(pkg_.id)
+      })
     }
 
     // 최신 순으로 정렬

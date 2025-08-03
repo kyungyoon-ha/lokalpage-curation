@@ -76,7 +76,7 @@ export default async function handler(
       regions.length > 0
     ) {
       allPackages = allPackages.filter((package_) => {
-        const pkg = package_ as Package
+        const pkg = package_ as unknown as Package
         const titleMatch =
           !title.trim() ||
           pkg.title?.toLowerCase().includes(title.toLowerCase().trim())

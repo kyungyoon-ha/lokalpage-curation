@@ -13,7 +13,7 @@ interface Props {
 }
 
 const ScheduleSlot = ({ totalDays, schedules, isEditable = false }: Props) => {
-  if (!schedules || schedules.length === 0) {
+  if (!isEditable && (!schedules || schedules.length === 0)) {
     return (
       <Card bordered style={{ marginBottom: 24 }}>
         <Title level={4}>✅ 일정표</Title>

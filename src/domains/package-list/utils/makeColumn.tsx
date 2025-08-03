@@ -2,7 +2,6 @@ import { Space, Tag } from 'antd'
 import { ColumnsType } from 'antd/es/table'
 import { Button } from 'antd'
 import { useRouter } from 'next/router'
-import { formatNumber } from '../../../utils/formatNumber'
 import PackageDeleteButton from '../components/PackageDeleteButton'
 import formatCategory from '@/utils/formatCategory'
 import formatRegion from '@/utils/formatRegion'
@@ -23,8 +22,16 @@ export const makeColumn = (
               {formatCategory(category).label}
             </Tag>
           ))}
-          | {data.duration}박
         </div>
+      </Space>
+    ),
+  },
+  {
+    title: '기간',
+    key: 'title',
+    render: (data: Package) => (
+      <Space direction="vertical" size={0}>
+        <b>{data.duration}박</b>
       </Space>
     ),
   },
@@ -62,24 +69,18 @@ export const makeColumn = (
     key: 'couponCount',
     width: 60,
     render: (_: unknown, record: Package) => {
-      const couponIds = safeJsonParse(record.couponIds as unknown as string, [])
+      let couponIds: string[] = []
+
+      if (Array.isArray(record.couponIds)) {
+        couponIds = record.couponIds
+      } else if (typeof record.couponIds === 'string') {
+        couponIds = safeJsonParse(record.couponIds, []) as string[]
+      }
+
       return <div style={{ fontSize: 13 }}>{couponIds?.length || 0}</div>
     },
   },
-  {
-    title: '잔금',
-    key: 'estimate',
-    render: (_: unknown, record: Package) => (
-      <div style={{ fontSize: 13 }}>{formatNumber(record.deposit)}페소</div>
-    ),
-  },
-  {
-    title: '예약금',
-    key: 'deposit',
-    render: (_: unknown, record: Package) => (
-      <div style={{ fontSize: 13 }}>{formatNumber(record.deposit)}원</div>
-    ),
-  },
+
   {
     title: '생성자',
     key: 'createdBy',

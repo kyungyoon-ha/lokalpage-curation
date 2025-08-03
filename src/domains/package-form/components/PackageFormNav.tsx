@@ -1,8 +1,8 @@
 import { Button, Flex } from 'antd'
 
 interface Props {
-  step: 'basic' | 'schedule' | 'price'
-  setStep: (step: 'basic' | 'schedule' | 'price') => void
+  step: 'basic' | 'schedule'
+  setStep: (step: 'basic' | 'schedule') => void
   isEdit: boolean
 }
 
@@ -21,14 +21,6 @@ const PackageFormNav = ({ step, setStep, isEdit }: Props) => {
           type={step === 'schedule' ? 'primary' : 'default'}
         >
           일정
-        </Button>
-      )}
-      {isEdit && (
-        <Button
-          onClick={() => setStep('price')}
-          type={step === 'price' ? 'primary' : 'default'}
-        >
-          가격
         </Button>
       )}
     </Flex>

@@ -14,7 +14,7 @@ const PackageForm: React.FC = () => {
   const router = useRouter()
   const packageId = router.query.packageId as string
 
-  const [step, setStep] = useState<'basic' | 'schedule' | 'price'>('schedule')
+  const [step, setStep] = useState<'basic' | 'schedule'>('basic')
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['get-package', packageId],
@@ -37,7 +37,6 @@ const PackageForm: React.FC = () => {
           packageId={packageId}
         />
       )}
-      {step === 'price' && null}
     </Flex>
   )
 }
