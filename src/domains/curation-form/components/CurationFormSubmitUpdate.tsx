@@ -75,7 +75,6 @@ const CurationFormSubmitUpdate = ({ form, packageIds }: Props) => {
       block
       disabled={packageIds.length === 0}
       loading={isPending}
-      style={{ height: 48, fontSize: 18, fontWeight: 600 }}
       onClick={handleSubmit}
     >
       수정하기

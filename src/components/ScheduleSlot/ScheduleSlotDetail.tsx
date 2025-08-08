@@ -94,7 +94,11 @@ const ScheduleSlotDetail = ({ schedules, totalDays, isEditable }: Props) => {
                             color={hasOverlap ? 'red' : 'blue'}
                             style={{ marginLeft: 4 }}
                           >
-                            {hasOverlap ? '겹침' : block.type}
+                            {hasOverlap
+                              ? '겹침'
+                              : `${
+                                  getTypeColor(block.type as ScheduleType).icon
+                                } ${block.type}`}
                           </Tag>
                         </div>
                       )
@@ -130,21 +134,22 @@ export default ScheduleSlotDetail
 const getTypeColor = (type: ScheduleType) => {
   switch (type) {
     case '투어':
-      return { main: '#3B82F6', sub: '#DBEAFE' } // 하늘색/파랑: 모험, 하늘, 자유
+      return { main: '#3B82F6', sub: '#DBEAFE', icon: '🤿' } // 하늘색/파랑: 모험, 하늘, 자유
     case '마사지':
-      return { main: '#10B981', sub: '#D1FAE5' } // 초록: 휴식, 힐링
+      return { main: '#10B981', sub: '#D1FAE5', icon: '💆‍♂️' } // 초록: 휴식, 힐링
     case '차량':
-      return { main: '#6B7280', sub: '#E5E7EB' } // 다크그레이: 도로, 메탈, 기계
+      return { main: '#6B7280', sub: '#E5E7EB', icon: '🚗' } // 다크그레이: 도로, 메탈, 기계
     case '식사':
-      return { main: '#0EA5E9', sub: '#BAE6FD' }
+      return { main: '#0EA5E9', sub: '#BAE6FD', icon: '🍽️' }
     case '쇼핑':
-      return { main: '#8B5CF6', sub: '#EDE9FE' } // 보라: 트렌디함, 다양함
+      return { main: '#8B5CF6', sub: '#EDE9FE', icon: '🛍️' } // 보라: 트렌디함, 다양함
     case '비행':
-      return { main: '#F59E0B', sub: '#FEF3C7' }
+      return { main: '#F59E0B', sub: '#FEF3C7', icon: '✈️' }
     case '숙소':
-      return { main: '#C084FC', sub: '#F3E8FF' } // 라벤더: 포근함, 휴식
+      return { main: '#EC4899', sub: '#FCE7F3', icon: '🏨' } // 라벤더: 포근함, 휴식
+
     default:
-      return { main: '#E5E7EB', sub: '#F9FAFB' } // 무채색 기본값
+      return { main: '#E5E7EB', sub: '#F9FAFB', icon: '' } // 무채색 기본값
   }
 }
 

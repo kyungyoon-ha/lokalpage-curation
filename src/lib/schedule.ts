@@ -2,7 +2,7 @@ import apiLocal from '@/lib/apiLocal'
 import {
   ListScheduleRequest,
   ListScheduleResponse,
-} from '@/pages/api/new/shcedule/list-schedule'
+} from '@/pages/api/new/schedule/list-schedule'
 import {
   CreateScheduleRequest,
   CreateScheduleResponse,

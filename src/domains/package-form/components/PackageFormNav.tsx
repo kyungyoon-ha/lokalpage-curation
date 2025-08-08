@@ -13,7 +13,7 @@ const PackageFormNav = ({ step, setStep, isEdit }: Props) => {
         onClick={() => setStep('basic')}
         type={step === 'basic' ? 'primary' : 'default'}
       >
-        기본 정보
+        기본 정보 수정
       </Button>
       {isEdit && (
         <Button

@@ -19,6 +19,7 @@ const nextConfig = {
       'images.unsplash.com',
       'picsum.photos',
       'www.naver.com',
+      'source.unsplash.com',
     ],
   },
   transpilePackages: [

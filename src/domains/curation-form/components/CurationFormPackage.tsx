@@ -48,7 +48,7 @@ const CurationFormPackage = ({
   }
 
   return (
-    <div>
+    <div style={{ width: '100%' }}>
       <h3>패키지 선택</h3>
       <Transfer
         dataSource={transferData}
@@ -59,7 +59,7 @@ const CurationFormPackage = ({
         onSelectChange={handleSelectChange}
         render={(item) => item.title}
         listStyle={{
-          width: 400,
+          width: 350,
           height: 400,
         }}
         showSearch

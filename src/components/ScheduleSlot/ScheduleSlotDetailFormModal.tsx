@@ -152,6 +152,7 @@ const ScheduleSlotDetailFormModal = ({
             <Radio.Button value="식사">🍽️ 식사</Radio.Button>
             <Radio.Button value="쇼핑">🛍️ 쇼핑</Radio.Button>
             <Radio.Button value="비행">✈️ 비행</Radio.Button>
+            <Radio.Button value="숙소">🏨 숙소</Radio.Button>
           </Radio.Group>
         </Form.Item>
 
