@@ -6,6 +6,7 @@ import CurationFormNav from './components/CurationFormNav'
 import CurationFormBasic from './components/CurationFormBasic'
 import CurationPrice from './components/CurationPrice'
 import { fetchGetCuration } from '@/lib/curation'
+import { Flex } from 'antd'
 
 const CurationForm = () => {
   const router = useRouter()
@@ -25,13 +26,13 @@ const CurationForm = () => {
   if (!curation) return <div>Curation not found</div>
 
   return (
-    <div css={WrapperCSS}>
+    <Flex css={WrapperCSS} vertical gap={32}>
       <CurationFormNav step={step} setStep={setStep} isEdit={!!id} />
       {step === 'basic' && (
         <CurationFormBasic curation={curation} isEdit={!!id} />
       )}
       {step === 'price' && <CurationPrice curation={curation} />}
-    </div>
+    </Flex>
   )
 }
 

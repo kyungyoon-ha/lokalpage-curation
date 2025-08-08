@@ -8,9 +8,10 @@ import { css } from '@emotion/react'
 interface Props {
   pkg: Package
   coupons: Coupon[]
+  curationId: string
 }
 
-const CurationDetailCard = ({ pkg, coupons }: Props) => {
+const CurationDetailCard = ({ pkg, coupons, curationId }: Props) => {
   const router = useRouter()
 
   return (
@@ -92,7 +93,9 @@ const CurationDetailCard = ({ pkg, coupons }: Props) => {
           <div css={ButtonContainerCSS}>
             <Button
               type="primary"
-              onClick={() => router.push(`/package/${pkg.id}`)}
+              onClick={() =>
+                router.push(`/package/${pkg.id}?curationId=${curationId}`)
+              }
               css={ButtonCSS}
             >
               자세히 보기

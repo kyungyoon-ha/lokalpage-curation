@@ -82,7 +82,6 @@ export default async function handler(
       updateFields.startTime = formatedStartTime
     }
 
-    console.log('?', updateFields.startTime)
     if (updateData.duration !== undefined) {
       updateFields.duration = updateData.duration.toString()
     }

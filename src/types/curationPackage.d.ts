@@ -8,7 +8,7 @@ export interface CurationPackage {
   deposit: number
   balance: number
   createdAt: string
-  deletedAt?: string
+  updatedAt?: string
 }
 
 export interface CreateCurationPackageRequest {

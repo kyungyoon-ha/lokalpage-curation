@@ -220,7 +220,7 @@ export class CurationPackageService {
       deposit: parseFloat(row.get('deposit') || '0'),
       balance: parseFloat(row.get('balance') || '0'),
       createdAt: row.get('createdAt') || '',
-      deletedAt: row.get('deletedAt') || undefined,
+      updatedAt: row.get('updatedAt') || '',
     }
   }
 }

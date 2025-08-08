@@ -1,5 +1,6 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 import { doc } from '@/lib/googleSheetAuth'
+import { CurationPackage } from '@/types/curationPackage'
 
 export interface ListCurationPackageRequest {
   curationId: string
@@ -9,19 +10,6 @@ export interface ListCurationPackageRequest {
 export interface ListCurationPackageResponse {
   success: boolean
   data: CurationPackage[]
-}
-
-interface CurationPackage {
-  id: string
-  curationId: string
-  packageId: string
-  title: string
-  productId: string
-  amount: number
-  deposit: number
-  balance: number
-  createdAt: string
-  updatedAt: string
 }
 
 // list-curation-package

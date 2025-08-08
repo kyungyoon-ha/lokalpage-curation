@@ -20,7 +20,7 @@ export const fethListSchedule = async (
   payload: ListScheduleRequest,
 ): Promise<ListScheduleResponse> => {
   const response = await apiLocal.post<ListScheduleResponse>(
-    '/api/new/shcedule/list-schedule',
+    '/api/new/schedule/list-schedule',
     payload,
   )
 

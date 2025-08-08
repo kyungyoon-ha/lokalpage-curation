@@ -1,5 +1,9 @@
 import api from '@/lib/api'
 import {
+  GetProduct_GetProductRequest,
+  GetProduct_GetProductResponse,
+} from '@/protocol/proto-typescript/it/lokalpage/tour/service/admin/v1/get_product'
+import {
   ListProducts_ListProductsRequest,
   ListProducts_ListProductsResponse,
 } from '@/protocol/proto-typescript/it/lokalpage/tour/service/admin/v1/list_products'
@@ -9,6 +13,16 @@ export const fetchListProducts = async (
 ): Promise<ListProducts_ListProductsResponse> => {
   const response = await api.post<ListProducts_ListProductsResponse>(
     '/list-products',
+    payload,
+  )
+  return response.data
+}
+
+export const fetchGetProduct = async (
+  payload: GetProduct_GetProductRequest,
+): Promise<GetProduct_GetProductResponse> => {
+  const response = await api.post<GetProduct_GetProductResponse>(
+    '/get-product',
     payload,
   )
   return response.data

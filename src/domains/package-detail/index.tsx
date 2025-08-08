@@ -8,7 +8,7 @@ import ScheduleSlot from '../../components/ScheduleSlot'
 import PackageDetailInfo from './components/PackageDetailInfo'
 import PackageDetailCoupon from './components/PackageDetailCoupon'
 import PackageDetailLoading from './components/PackageDetailLoading'
-// import PackageDetailQuotation from './components/PackageDetailQuotation'
+import PackageDetailQuotation from './components/PackageDetailQuotation'
 import PackageDetailQuotation2 from '@/domains/package-detail/components/PackageDetailQuotation2'
 
 const PackageDetail = () => {
@@ -43,7 +43,7 @@ const PackageDetail = () => {
       <ScheduleSlot totalDays={pkg.duration} schedules={schedules} />
       <PackageDetailInfo schedules={schedules} totalDays={pkg.duration} />
       <PackageDetailCoupon coupons={coupons} />
-      {/* <PackageDetailQuotation coupons={coupons} /> */}
+      <PackageDetailQuotation coupons={coupons} />
       <PackageDetailQuotation2 coupons={coupons} />
     </Flex>
   )

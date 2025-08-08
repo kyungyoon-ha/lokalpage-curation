@@ -9,16 +9,16 @@ import CurationDetailCard from './CurationDetailCard'
 
 const CurationDetailPage: React.FC = () => {
   const router = useRouter()
-  const { id } = router.query
+  const curationId = router.query.curationId as string
 
   const {
     data: curationResponse,
     isLoading,
     error,
   } = useQuery({
-    queryKey: ['curation', id],
-    queryFn: () => fetchGetCuration({ curationId: String(id) }),
-    enabled: !!id,
+    queryKey: ['curation', curationId],
+    queryFn: () => fetchGetCuration({ curationId }),
+    enabled: !!curationId,
   })
 
   const curation = curationResponse?.data
@@ -34,7 +34,12 @@ const CurationDetailPage: React.FC = () => {
     <CurationDetailLayout>
       <CurationDetailGuest curation={curation} />
       {packageDetails.map((pkg) => (
-        <CurationDetailCard key={pkg.id} pkg={pkg} coupons={[]} />
+        <CurationDetailCard
+          key={pkg.id}
+          pkg={pkg}
+          coupons={[]}
+          curationId={curationId}
+        />
       ))}
     </CurationDetailLayout>
   )
