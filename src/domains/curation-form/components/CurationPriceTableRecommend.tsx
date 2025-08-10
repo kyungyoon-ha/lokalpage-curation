@@ -81,6 +81,7 @@ const CurationPriceTableRecommend = ({
                     deposit: 0,
                     balance: 0,
                     title: '',
+                    description: '',
                     createdAt: '',
                     updatedAt: '',
                   })

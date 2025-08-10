@@ -5,6 +5,7 @@ export interface CreateCurationPackageRequest {
   curationId: string
   packageId: string
   title: string
+  description: string
   productId: string
   amount: number
   deposit: number
@@ -17,6 +18,7 @@ export interface CreateCurationPackageResponse {
     curationId: string
     packageId: string
     title: string
+    description: string
     productId: string
     amount: string
     deposit: string
@@ -42,6 +44,7 @@ export default async function handler(
       curationId,
       packageId,
       title,
+      description,
       productId,
       amount,
       deposit,
@@ -69,6 +72,7 @@ export default async function handler(
       curationId,
       packageId,
       title,
+      description,
       productId,
       amount: amount.toString(),
       deposit: deposit.toString(),

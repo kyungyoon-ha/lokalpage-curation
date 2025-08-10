@@ -64,10 +64,13 @@ const CurationPriceTableFormModalProduct = ({ productId, form }: Props) => {
         price.money?.currencyCode === 'PHP' &&
         price.amountType === amountType,
     )
+    console.log({ option })
 
     return {
       deposit: deposit ? deposit.money?.amount * amount : 0,
       balance: balance ? balance.money?.amount * amount : 0,
+      optionTitle:
+        option?.title + (option.subTitle ? ` (${option.subTitle})` : ''),
     }
   }
 
@@ -90,6 +93,7 @@ const CurationPriceTableFormModalProduct = ({ productId, form }: Props) => {
     form.setFieldsValue({
       deposit: prices.deposit,
       balance: prices.balance,
+      description: prices.optionTitle || '',
     })
   }
 
@@ -117,6 +121,7 @@ const CurationPriceTableFormModalProduct = ({ productId, form }: Props) => {
     // 폼 값 초기화
     form.setFieldsValue({
       title: product?.name,
+      description: product?.description || '',
       productId: product?.id,
       amount: 1,
       deposit: 0,
@@ -175,7 +180,8 @@ const CurationPriceTableFormModalProduct = ({ productId, form }: Props) => {
           >
             {product?.productOptions?.map((option) => (
               <Select.Option key={option.id} value={option.id}>
-                {option.title || `옵션 ${option.id}`}
+                {option.title +
+                  (option.subTitle ? ` (${option.subTitle})` : '')}
               </Select.Option>
             ))}
           </Select>

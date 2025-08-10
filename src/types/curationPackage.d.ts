@@ -3,6 +3,7 @@ export interface CurationPackage {
   curationId: string
   packageId: string
   title: string
+  description: string
   productId: string
   amount: number
   deposit: number
@@ -15,6 +16,7 @@ export interface CreateCurationPackageRequest {
   curationId: string
   packageId: string
   title: string
+  description: string
   productId: string
   amount: number
   deposit: number
@@ -25,6 +27,7 @@ export interface UpdateCurationPackageRequest {
   curationId?: string
   packageId?: string
   title?: string
+  description?: string
   productId?: string
   amount?: number
   deposit?: number

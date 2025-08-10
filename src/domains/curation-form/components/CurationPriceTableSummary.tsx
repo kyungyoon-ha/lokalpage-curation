@@ -30,7 +30,7 @@ const CurationPriceTableSummary = ({ curationPackages }: Props) => {
         <div style={{ fontSize: 16, fontWeight: 600 }}>
           총 잔금:{' '}
           <span style={{ color: THEME.curation.primary, fontSize: 18 }}>
-            ₩
+            ₱
             {formatNumber(
               curationPackages.reduce((acc, curr) => acc + curr.balance, 0),
             )}

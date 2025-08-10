@@ -17,7 +17,15 @@ const PackageDetailTop = ({
   thumbnailUrl,
 }: Props) => {
   return (
-    <Card bordered>
+    <Card
+      bordered
+      style={{
+        width: '100%',
+        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.12)',
+        borderRadius: 12,
+        border: '1px solid #f0f0f0',
+      }}
+    >
       <Row gutter={32} align="middle">
         <Col xs={24} md={8}>
           <Image

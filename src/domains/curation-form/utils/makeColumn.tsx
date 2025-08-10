@@ -13,21 +13,27 @@ export const makeColumn = (
     key: 'title',
   },
   {
+    title: '가격 상세',
+    dataIndex: 'description',
+    key: 'description',
+    ellipsis: true,
+  },
+  {
     title: '개수',
     dataIndex: 'amount',
     key: 'amount',
   },
   {
-    title: '예약금',
+    title: '예약금 (KRW)',
     dataIndex: 'deposit',
     key: 'deposit',
-    render: (value: number) => <span>{formatNumber(value)}</span>,
+    render: (value: number) => <span>₩{formatNumber(value)}</span>,
   },
   {
-    title: '잔금',
+    title: '잔금 (PHP)',
     dataIndex: 'balance',
     key: 'balance',
-    render: (value: number) => <span>{formatNumber(value)}</span>,
+    render: (value: number) => <span>₱{formatNumber(value)}</span>,
   },
   {
     title: '액션',

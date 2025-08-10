@@ -30,6 +30,7 @@ const PackageDetailCoupon = ({ coupons }: Props) => {
     <Card
       bordered
       style={{
+        width: '100%',
         borderRadius: 12,
         boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
         overflow: 'hidden',
@@ -61,12 +62,87 @@ const PackageDetailCoupon = ({ coupons }: Props) => {
               >
                 <div css={CouponLeftCSS} style={{ backgroundColor: color.bg }}>
                   <div css={CouponDiscountCSS}>
-                    <Text css={DiscountAmountCSS} style={{ color: color.text }}>
-                      ₩{coupon.deposit?.toLocaleString() || 0}
-                    </Text>
-                    <Text css={DiscountTextCSS} style={{ color: color.text }}>
-                      할인
-                    </Text>
+                    {coupon.deposit > 0 && coupon.balance > 0 ? (
+                      // 둘 다 있는 경우
+                      <>
+                        <div css={DiscountItemCSS}>
+                          <Text
+                            css={DiscountAmountCSS}
+                            style={{ color: color.text }}
+                          >
+                            ₩{coupon.deposit.toLocaleString()}
+                          </Text>
+                          <Text
+                            css={DiscountTextCSS}
+                            style={{ color: color.text }}
+                          >
+                            예약금 할인
+                          </Text>
+                        </div>
+                        <div css={DiscountItemCSS}>
+                          <Text
+                            css={DiscountAmountCSS}
+                            style={{ color: color.text }}
+                          >
+                            ₱{coupon.balance.toLocaleString()}
+                          </Text>
+                          <Text
+                            css={DiscountTextCSS}
+                            style={{ color: color.text }}
+                          >
+                            잔금 할인
+                          </Text>
+                        </div>
+                      </>
+                    ) : coupon.deposit > 0 ? (
+                      // 예약금만 있는 경우
+                      <div css={DiscountItemCSS}>
+                        <Text
+                          css={DiscountAmountCSS}
+                          style={{ color: color.text }}
+                        >
+                          ₩{coupon.deposit.toLocaleString()}
+                        </Text>
+                        <Text
+                          css={DiscountTextCSS}
+                          style={{ color: color.text }}
+                        >
+                          예약금 할인
+                        </Text>
+                      </div>
+                    ) : coupon.balance > 0 ? (
+                      // 잔금만 있는 경우
+                      <div css={DiscountItemCSS}>
+                        <Text
+                          css={DiscountAmountCSS}
+                          style={{ color: color.text }}
+                        >
+                          ₱{coupon.balance.toLocaleString()}
+                        </Text>
+                        <Text
+                          css={DiscountTextCSS}
+                          style={{ color: color.text }}
+                        >
+                          잔금 할인
+                        </Text>
+                      </div>
+                    ) : (
+                      // 둘 다 없는 경우
+                      <div css={DiscountItemCSS}>
+                        <Text
+                          css={DiscountAmountCSS}
+                          style={{ color: color.text }}
+                        >
+                          ₩0
+                        </Text>
+                        <Text
+                          css={DiscountTextCSS}
+                          style={{ color: color.text }}
+                        >
+                          할인 없음
+                        </Text>
+                      </div>
+                    )}
                   </div>
                 </div>
                 <div css={CouponRightCSS}>
@@ -139,6 +215,13 @@ const CouponLeftCSS = css`
 `
 
 const CouponDiscountCSS = css`
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`
+
+const DiscountItemCSS = css`
   text-align: center;
 `
 

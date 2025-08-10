@@ -6,6 +6,7 @@ export interface UpdateCurationPackageRequest {
   curationId?: string
   packageId?: string
   title?: string
+  description?: string
   productId?: string
   amount?: number
   deposit?: number
@@ -19,6 +20,7 @@ export interface UpdateCurationPackageResponse {
     curationId: string
     packageId: string
     title: string
+    description: string
     productId: string
     amount: string
     deposit: string
@@ -53,13 +55,11 @@ export default async function handler(
 
     const row = rows.find((r) => r.get('id') === id)
     if (!row) {
-      return res
-        .status(404)
-        .json({
-          success: false,
-          data: null,
-          error: 'Curation package not found',
-        })
+      return res.status(404).json({
+        success: false,
+        data: null,
+        error: 'Curation package not found',
+      })
     }
 
     // Update fields if provided
@@ -68,6 +68,8 @@ export default async function handler(
     if (updateData.packageId !== undefined)
       row.set('packageId', updateData.packageId)
     if (updateData.title !== undefined) row.set('title', updateData.title)
+    if (updateData.description !== undefined)
+      row.set('description', updateData.description)
     if (updateData.productId !== undefined)
       row.set('productId', updateData.productId)
     if (updateData.amount !== undefined)
@@ -85,6 +87,7 @@ export default async function handler(
       curationId: row.get('curationId'),
       packageId: row.get('packageId'),
       title: row.get('title'),
+      description: row.get('description'),
       productId: row.get('productId'),
       amount: row.get('amount'),
       deposit: row.get('deposit'),

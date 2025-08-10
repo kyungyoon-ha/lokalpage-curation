@@ -22,6 +22,7 @@ export const defaultValuesCurationPackageForm = {
   curationId: '',
   packageId: '',
   title: '',
+  description: '',
   productId: '',
   amount: 1,
   deposit: 0,
@@ -38,8 +39,6 @@ const CurationPriceTableFormModal = ({
 }: Props) => {
   const [form] = Form.useForm()
   const queryClient = useQueryClient()
-
-  console.log({ curationPackage })
 
   const handleCancel = () => {
     form.resetFields()
@@ -103,6 +102,7 @@ const CurationPriceTableFormModal = ({
           curationId: curationPackage.curationId,
           packageId: curationPackage.packageId,
           title: curationPackage.title,
+          description: curationPackage.description,
           productId: curationPackage.productId,
           amount: Number(curationPackage.amount),
           deposit: Number(curationPackage.deposit),
@@ -148,6 +148,15 @@ const CurationPriceTableFormModal = ({
           <Input placeholder="제목을 입력하세요" />
         </Form.Item>
 
+        <Form.Item name="description" label="설명">
+          <Input.TextArea
+            placeholder="설명을 입력하세요"
+            rows={3}
+            showCount
+            maxLength={500}
+          />
+        </Form.Item>
+
         <Form.Item name="productId" label="상품 ID" hidden={true}>
           <Input placeholder="상품 ID를 입력하세요" disabled />
         </Form.Item>
@@ -190,9 +199,9 @@ const CurationPriceTableFormModal = ({
             placeholder="잔금을 입력하세요"
             min={0}
             formatter={(value) =>
-              `₩ ${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+              `₱ ${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
             }
-            // parser={(value) => value!.replace(/\₩\s?|(,*)/g, '')}
+            // parser={(value) => value!.replace(/\₱\s?|(,*)/g, '')}
           />
         </Form.Item>
       </Form>

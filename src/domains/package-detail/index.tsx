@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router'
 import { css } from '@emotion/react'
-import { Flex } from 'antd'
+import { Flex, Button } from 'antd'
 import PackageDetailTop from './components/PackageDetailTop'
 import PackageDetailRecommendReason from './components/PackageDetailRecommendReason'
 import usePackageDetail from './hooks/usePackageDetail'
@@ -8,8 +8,7 @@ import ScheduleSlot from '../../components/ScheduleSlot'
 import PackageDetailInfo from './components/PackageDetailInfo'
 import PackageDetailCoupon from './components/PackageDetailCoupon'
 import PackageDetailLoading from './components/PackageDetailLoading'
-import PackageDetailQuotation from './components/PackageDetailQuotation'
-import PackageDetailQuotation2 from '@/domains/package-detail/components/PackageDetailQuotation2'
+import PackageDetailQuotation from '@/domains/package-detail/components/PackageDetailQuotation'
 
 const PackageDetail = () => {
   const router = useRouter()
@@ -32,7 +31,7 @@ const PackageDetail = () => {
   if (!schedules) return <div css={WrapperCSS}>Schedules not found</div>
 
   return (
-    <Flex css={WrapperCSS} vertical gap={24}>
+    <Flex css={WrapperCSS} vertical gap={24} align="center">
       <PackageDetailTop
         title={pkg.title}
         description={pkg.description}
@@ -44,7 +43,9 @@ const PackageDetail = () => {
       <PackageDetailInfo schedules={schedules} totalDays={pkg.duration} />
       <PackageDetailCoupon coupons={coupons} />
       <PackageDetailQuotation coupons={coupons} />
-      <PackageDetailQuotation2 coupons={coupons} />
+      <Button type="primary" style={{ width: '500px' }}>
+        바로 구매하기
+      </Button>
     </Flex>
   )
 }
@@ -52,7 +53,7 @@ const PackageDetail = () => {
 export default PackageDetail
 
 const WrapperCSS = css`
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 40px auto;
   padding: 24px;
 `
