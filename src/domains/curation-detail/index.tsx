@@ -6,6 +6,7 @@ import LoadingFullPage from '@/components/LoadingFullPage'
 import CurationDetailLayout from './CurationDetailLayout'
 import CurationDetailGuest from './CurationDetailGuest'
 import CurationDetailCard from './CurationDetailCard'
+import { fetchListCurationPackage } from '@/lib/curationPackage'
 
 const CurationDetailPage: React.FC = () => {
   const router = useRouter()
@@ -21,10 +22,22 @@ const CurationDetailPage: React.FC = () => {
     enabled: !!curationId,
   })
 
+  const packageIds = curationResponse?.data?.packages.map((pkg) => pkg.id)
+
+  const {
+    data: curationPackagesResponse,
+    isLoading: isCurationPackagesLoading,
+  } = useQuery({
+    queryKey: ['curation-packages', curationId, packageIds],
+    queryFn: () => fetchListCurationPackage({ curationId, packageIds }),
+    enabled: !!curationId && !!packageIds,
+  })
+
   const curation = curationResponse?.data
   const packageDetails = curation?.packages || []
+  const curationPackages = curationPackagesResponse?.data || []
 
-  if (isLoading) return <LoadingFullPage />
+  if (isLoading || isCurationPackagesLoading) return <LoadingFullPage />
 
   if (error || !curation) {
     return <div>존재하지 않는 큐레이션입니다.</div>
@@ -37,7 +50,9 @@ const CurationDetailPage: React.FC = () => {
         <CurationDetailCard
           key={pkg.id}
           pkg={pkg}
-          coupons={[]}
+          curationPackages={curationPackages.filter(
+            (cp) => cp.packageId === pkg.id,
+          )}
           curationId={curationId}
         />
       ))}

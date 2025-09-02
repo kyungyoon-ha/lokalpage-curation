@@ -23,7 +23,7 @@ const CurationForm = () => {
   const curation = data?.data
   if (isLoading) return <div>Loading...</div>
   if (isError) return <div>Error</div>
-  if (!curation) return <div>Curation not found</div>
+  // if (!curation) return <div>Curation not found</div>
 
   return (
     <Flex css={WrapperCSS} vertical gap={32}>

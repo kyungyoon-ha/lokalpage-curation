@@ -1,5 +1,6 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 import { doc } from '@/lib/googleSheetAuth'
+import { Package } from '@/types/package'
 
 export interface CreatePackageRequest {
   title: string

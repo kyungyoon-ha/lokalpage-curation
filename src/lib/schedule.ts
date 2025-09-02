@@ -2,25 +2,25 @@ import apiLocal from '@/lib/apiLocal'
 import {
   ListScheduleRequest,
   ListScheduleResponse,
-} from '@/pages/api/new/schedule/list-schedule'
+} from '@/pages/api/schedule/list-schedule'
 import {
   CreateScheduleRequest,
   CreateScheduleResponse,
-} from '@/pages/api/new/schedule/create-schedule'
+} from '@/pages/api/schedule/create-schedule'
 import {
   UpdateScheduleRequest,
   UpdateScheduleResponse,
-} from '@/pages/api/new/schedule/update-schedule'
+} from '@/pages/api/schedule/update-schedule'
 import {
   DeleteScheduleRequest,
   DeleteScheduleResponse,
-} from '@/pages/api/new/schedule/delete-schedule'
+} from '@/pages/api/schedule/delete-schedule'
 
 export const fethListSchedule = async (
   payload: ListScheduleRequest,
 ): Promise<ListScheduleResponse> => {
   const response = await apiLocal.post<ListScheduleResponse>(
-    '/api/new/schedule/list-schedule',
+    '/api/schedule/list-schedule',
     payload,
   )
 
@@ -31,7 +31,7 @@ export const fetchCreateSchedule = async (
   payload: CreateScheduleRequest,
 ): Promise<CreateScheduleResponse> => {
   const response = await apiLocal.post<CreateScheduleResponse>(
-    '/api/new/schedule/create-schedule',
+    '/api/schedule/create-schedule',
     payload,
   )
 
@@ -42,7 +42,7 @@ export const fetchUpdateSchedule = async (
   payload: UpdateScheduleRequest,
 ): Promise<UpdateScheduleResponse> => {
   const response = await apiLocal.put<UpdateScheduleResponse>(
-    '/api/new/schedule/update-schedule',
+    '/api/schedule/update-schedule',
     payload,
   )
 
@@ -53,7 +53,7 @@ export const fetchDeleteSchedule = async (
   payload: DeleteScheduleRequest,
 ): Promise<DeleteScheduleResponse> => {
   const response = await apiLocal.delete<DeleteScheduleResponse>(
-    '/api/new/schedule/delete-schedule',
+    '/api/schedule/delete-schedule',
     { data: payload },
   )
 

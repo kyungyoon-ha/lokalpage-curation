@@ -27,15 +27,15 @@ interface CurationPackageProductOption {
   balance: number
 }
 
-interface CreateCurationRequest {
-  customerName: string
-  amountAdult: number
-  amountKid: number
-  startDate: string
-  duration: string
-  packageIds: string[]
-}
+// interface CreateCurationRequest {
+//   customerName: string
+//   amountAdult: number
+//   amountKid: number
+//   startDate: string
+//   duration: string
+//   packageIds: string[]
+// }
 
-interface UpdateCurationRequest extends Partial<CreateCurationRequest> {
-  id: string
-}
+// interface UpdateCurationRequest extends Partial<CreateCurationRequest> {
+//   id: string
+// }

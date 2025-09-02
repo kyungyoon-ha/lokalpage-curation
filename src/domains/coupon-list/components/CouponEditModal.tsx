@@ -2,8 +2,8 @@ import React from 'react'
 import { Modal, Form, Input, InputNumber, Select, message } from 'antd'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Coupon } from '@/types/coupon'
-import { CreateCouponRequest } from '@/pages/api/new/coupon/create-coupon'
-import { UpdateCouponRequest } from '@/pages/api/new/coupon/update-coupon'
+import { CreateCouponRequest } from '@/pages/api/coupon/create-coupon'
+import { UpdateCouponRequest } from '@/pages/api/coupon/update-coupon'
 import { fetchCreateCoupon, fetchUpdateCoupon } from '@/lib/coupon'
 
 interface Props {

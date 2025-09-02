@@ -6,16 +6,20 @@ interface LoginRequest {
 }
 
 interface LoginResponse {
-  accessToken: string
-  user: {
-    id: string
-    username: string
+  success: boolean
+  error?: string
+  data?: {
+    accessToken: string
+    user: {
+      id: string
+      username: string
+    }
   }
 }
 
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse<ApiResponse<LoginResponse>>,
+  res: NextApiResponse<LoginResponse>,
 ) {
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, error: 'Method not allowed' })
@@ -29,14 +33,17 @@ export default async function handler(
       const accessToken = `token_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
 
       const response: LoginResponse = {
-        accessToken,
-        user: {
-          id: '1',
-          username: 'admin',
+        success: true,
+        data: {
+          accessToken,
+          user: {
+            id: '1',
+            username: 'admin',
+          },
         },
       }
 
-      res.status(200).json({ success: true, data: response })
+      res.status(200).json(response)
     } else {
       res
         .status(401)

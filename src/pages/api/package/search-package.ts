@@ -1,6 +1,7 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 import { doc } from '@/lib/googleSheetAuth'
 import { safeJsonParse } from '@/utils/safeJsonParse'
+import { Package } from '@/types/package'
 
 export interface SearchPackageRequest {
   page?: number

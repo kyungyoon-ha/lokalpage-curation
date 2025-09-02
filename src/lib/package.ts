@@ -2,33 +2,33 @@ import apiLocal from '@/lib/apiLocal'
 import {
   GetPackageRequest,
   GetPackageResponse,
-} from '@/pages/api/new/package/get-package'
+} from '@/pages/api/package/get-package'
 import {
   SearchPackageRequest,
   SearchPackageResponse,
-} from '@/pages/api/new/package/search-package'
+} from '@/pages/api/package/search-package'
 import {
   ListPackageRequest,
   ListPackageResponse,
-} from '@/pages/api/new/package/list-package'
+} from '@/pages/api/package/list-package'
 import {
   CreatePackageRequest,
   CreatePackageResponse,
-} from '@/pages/api/new/package/create-package'
+} from '@/pages/api/package/create-package'
 import {
   UpdatePackageRequest,
   UpdatePackageResponse,
-} from '@/pages/api/new/package/update-package'
+} from '@/pages/api/package/update-package'
 import {
   DeletePackageRequest,
   DeletePackageResponse,
-} from '@/pages/api/new/package/delete-package'
+} from '@/pages/api/package/delete-package'
 
 export const fetchGetPackage = async (
   payload: GetPackageRequest,
 ): Promise<GetPackageResponse> => {
   const response = await apiLocal.post<GetPackageResponse>(
-    '/api/new/package/get-package',
+    '/api/package/get-package',
     payload,
   )
 
@@ -39,7 +39,7 @@ export const fetchSearchPackage = async (
   payload: SearchPackageRequest,
 ): Promise<SearchPackageResponse> => {
   const response = await apiLocal.post<SearchPackageResponse>(
-    '/api/new/package/search-package',
+    '/api/package/search-package',
     payload,
   )
 
@@ -50,7 +50,7 @@ export const fetchListPackage = async (
   payload: ListPackageRequest,
 ): Promise<ListPackageResponse> => {
   const response = await apiLocal.post<ListPackageResponse>(
-    '/api/new/package/list-package',
+    '/api/package/list-package',
     payload,
   )
 
@@ -61,7 +61,7 @@ export const fetchCreatePackage = async (
   payload: CreatePackageRequest,
 ): Promise<CreatePackageResponse> => {
   const response = await apiLocal.post<CreatePackageResponse>(
-    '/api/new/package/create-package',
+    '/api/package/create-package',
     payload,
   )
 
@@ -72,7 +72,7 @@ export const fetchUpdatePackage = async (
   payload: UpdatePackageRequest,
 ): Promise<UpdatePackageResponse> => {
   const response = await apiLocal.put<UpdatePackageResponse>(
-    '/api/new/package/update-package',
+    '/api/package/update-package',
     payload,
   )
 
@@ -83,7 +83,7 @@ export const fetchDeletePackage = async (
   payload: DeletePackageRequest,
 ): Promise<DeletePackageResponse> => {
   const response = await apiLocal.delete<DeletePackageResponse>(
-    '/api/new/package/delete-package',
+    '/api/package/delete-package',
     { data: payload },
   )
 

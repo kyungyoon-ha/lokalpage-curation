@@ -2,6 +2,7 @@ import { Transfer, Spin } from 'antd'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { fetchListPackage } from '@/lib/package'
+import { Package } from '@/types/package'
 
 interface TransferItem {
   key: string

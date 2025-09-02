@@ -3,6 +3,8 @@ import { useMutation } from '@tanstack/react-query'
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'next/router'
 import { message } from 'antd'
+import { fetchCreateCuration } from '@/lib/curation'
+import { CreateCurationRequest } from '@/pages/api/curation/create-curation'
 
 interface Props {
   packageIds: string[]
@@ -14,22 +16,7 @@ const CurationFormSubmitCreate = ({ form, packageIds }: Props) => {
   const router = useRouter()
 
   const { mutate: createCuration, isPending } = useMutation({
-    mutationFn: async (data: CreateCurationRequest) => {
-      const response = await fetch('http://localhost:3000/api/curations', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      })
-
-      if (!response.ok) {
-        const errorData = await response.text()
-        throw new Error(`HTTP ${response.status}: ${errorData}`)
-      }
-
-      return response.json()
-    },
+    mutationFn: (data: CreateCurationRequest) => fetchCreateCuration(data),
     onSuccess: () => {
       message.success('큐레이션 생성 완료')
       queryClient.invalidateQueries({ queryKey: ['curations'] })

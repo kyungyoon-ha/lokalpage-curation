@@ -2,6 +2,7 @@ import { NextApiRequest, NextApiResponse } from 'next'
 import { doc } from '@/lib/googleSheetAuth'
 import { Coupon } from '@/types/coupon'
 import { safeJsonParse } from '@/utils/safeJsonParse'
+import { Package } from '@/types/package'
 
 export interface GetPackageRequest {
   packageId: string

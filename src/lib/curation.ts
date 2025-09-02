@@ -2,17 +2,25 @@ import apiLocal from '@/lib/apiLocal'
 import {
   SearchCurationRequest,
   SearchCurationResponse,
-} from '@/pages/api/new/curation/search-curation'
+} from '@/pages/api/curation/search-curation'
 import {
   GetCurationRequest,
   GetCurationResponse,
-} from '@/pages/api/new/curation/get-curation'
+} from '@/pages/api/curation/get-curation'
+import {
+  CreateCurationRequest,
+  CreateCurationResponse,
+} from '@/pages/api/curation/create-curation'
+import {
+  DeleteCurationRequest,
+  DeleteCurationResponse,
+} from '@/pages/api/curation/delete-curation'
 
 export const fetchSearchCuration = async (
   payload: SearchCurationRequest,
 ): Promise<SearchCurationResponse> => {
   const response = await apiLocal.post<SearchCurationResponse>(
-    '/api/new/curation/search-curation',
+    '/api/curation/search-curation',
     payload,
   )
 
@@ -23,7 +31,29 @@ export const fetchGetCuration = async (
   payload: GetCurationRequest,
 ): Promise<GetCurationResponse> => {
   const response = await apiLocal.post<GetCurationResponse>(
-    '/api/new/curation/get-curation',
+    '/api/curation/get-curation',
+    payload,
+  )
+
+  return response.data
+}
+
+export const fetchCreateCuration = async (
+  payload: CreateCurationRequest,
+): Promise<CreateCurationResponse> => {
+  const response = await apiLocal.post<CreateCurationResponse>(
+    '/api/curation/create-curation',
+    payload,
+  )
+
+  return response.data
+}
+
+export const fetchDeleteCuration = async (
+  payload: DeleteCurationRequest,
+): Promise<DeleteCurationResponse> => {
+  const response = await apiLocal.post<DeleteCurationResponse>(
+    '/api/curation/delete-curation',
     payload,
   )
 

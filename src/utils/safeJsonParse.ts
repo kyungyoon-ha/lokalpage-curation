@@ -12,7 +12,14 @@ export const safeJsonParse = (
   }
 
   try {
-    return JSON.parse(value)
+    const parsed = JSON.parse(value)
+
+    // JSON 파싱이 성공했지만 단일값인 경우 배열로 변환
+    if (typeof parsed === 'string' || typeof parsed === 'number') {
+      return [parsed]
+    }
+
+    return parsed
   } catch {
     // JSON 파싱 실패 시, 단순 문자열을 배열로 변환 시도
     if (value.includes(',')) {

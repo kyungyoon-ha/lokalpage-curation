@@ -51,7 +51,7 @@ const CurationPriceTableFormModal = ({
     ) => fetchCreateCurationPackage(data),
     onSuccess: () => {
       message.success('패키지가 성공적으로 생성되었습니다.')
-      queryClient.invalidateQueries({ queryKey: ['list-curation-package'] })
+      queryClient.invalidateQueries({ queryKey: ['get-curation-package'] })
       onCancel()
       form.resetFields()
     },
@@ -64,7 +64,7 @@ const CurationPriceTableFormModal = ({
     mutationFn: (data: CurationPackage) => fetchUpdateCurationPackage(data),
     onSuccess: () => {
       message.success('패키지가 성공적으로 수정되었습니다.')
-      queryClient.invalidateQueries({ queryKey: ['list-curation-package'] })
+      queryClient.invalidateQueries({ queryKey: ['get-curation-package'] })
       onCancel()
       form.resetFields()
     },

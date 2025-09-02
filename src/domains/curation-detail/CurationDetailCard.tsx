@@ -1,18 +1,44 @@
 import { Card, Tag } from 'antd'
 import Image from 'next/image'
-import { Coupon } from '@/types/coupon'
 import { Button } from 'antd'
 import { useRouter } from 'next/router'
 import { css } from '@emotion/react'
+import { CurationPackage } from '@/types/curationPackage'
+import { Package } from '@/types/package'
+import { useQuery } from '@tanstack/react-query'
+import { fetchListCoupon } from '@/lib/coupon'
+import LoadingFullPage from '@/components/LoadingFullPage'
 
 interface Props {
   pkg: Package
-  coupons: Coupon[]
   curationId: string
+  curationPackages: CurationPackage[]
 }
 
-const CurationDetailCard = ({ pkg, coupons, curationId }: Props) => {
+const CurationDetailCard = ({ pkg, curationId, curationPackages }: Props) => {
   const router = useRouter()
+
+  const { data, isLoading } = useQuery({
+    queryKey: ['list-coupon', pkg.couponIds],
+    queryFn: () => fetchListCoupon({ couponIds: pkg.couponIds }),
+    enabled: !!pkg.couponIds,
+  })
+  const coupons = data?.data || []
+  if (isLoading) return <LoadingFullPage />
+
+  let totalDeposit = curationPackages.reduce(
+    (acc, cur) => acc + cur.deposit * cur.amount,
+    0,
+  )
+  let totalBalance = curationPackages.reduce(
+    (acc, cur) => acc + cur.balance * cur.amount,
+    0,
+  )
+
+  coupons.forEach((coupon) => {
+    totalDeposit -= coupon.deposit
+    totalBalance -= coupon.balance
+  })
 
   return (
     <Card key={pkg.id} css={CardCSS}>
@@ -44,51 +70,37 @@ const CurationDetailCard = ({ pkg, coupons, curationId }: Props) => {
               <span css={DurationCSS}>{pkg.duration}박</span>
             </div>
             <div css={TitleCSS}>{pkg.title}</div>
-            <div css={PriceCSS}>
-              <span css={PriceTextCSS}>가격 문의</span>
+            {/* 가격 정보 */}
+
+            <div css={PriceContainerCSS}>
+              <div css={PriceRowCSS}>
+                <span css={PriceLabelCSS}>총 예약금:</span>
+                <span css={PriceValueCSS}>
+                  ₩{totalDeposit.toLocaleString()}
+                </span>
+              </div>
+              <div css={PriceRowCSS}>
+                <span css={PriceLabelCSS}>총 잔금:</span>
+                <span css={PriceValueCSS}>
+                  ₱{totalBalance.toLocaleString()}
+                </span>
+              </div>
             </div>
+
             <div css={DescriptionCSS}>{pkg.description}</div>
             {pkg.recommendReason && (
               <div css={RecommendReasonCSS}>💡 {pkg.recommendReason}</div>
             )}
-            {(() => {
-              let couponIds: string[] = []
-              const couponIdsValue = pkg.couponIds as
-                | string
-                | string[]
-                | undefined
 
-              if (typeof couponIdsValue === 'string') {
-                try {
-                  couponIds = JSON.parse(couponIdsValue)
-                } catch {
-                  couponIds = couponIdsValue
-                    .split(',')
-                    .map((id: string) => id.trim())
-                }
-              } else if (Array.isArray(couponIdsValue)) {
-                couponIds = couponIdsValue
-              }
-
-              return couponIds.length > 0 ? (
-                <>
-                  <div css={CouponTitleCSS}>적용된 쿠폰</div>
-                  <div css={CouponContainerCSS}>
-                    {couponIds.map((couponId: string) => {
-                      const coupon = coupons.find((c) => c.id === couponId)
-                      const couponTitle = coupon
-                        ? coupon.title
-                        : `쿠폰 ${couponId}`
-                      return (
-                        <Tag key={couponId} color="orange" css={CouponTagCSS}>
-                          {couponTitle}
-                        </Tag>
-                      )
-                    })}
-                  </div>
-                </>
-              ) : null
-            })()}
+            <div css={CouponTitleCSS}>적용된 쿠폰</div>
+            <div css={CouponContainerCSS}>
+              {coupons?.length > 0 &&
+                coupons.map((coupon) => (
+                  <Tag key={coupon.id} color="orange" css={CouponTagCSS}>
+                    {coupon.title}
+                  </Tag>
+                ))}
+            </div>
           </div>
           <div css={ButtonContainerCSS}>
             <Button
@@ -114,6 +126,7 @@ const CardCSS = css`
   border-radius: 16px;
   background: #fff;
   padding: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 `
 
 const CardContentCSS = css`
@@ -169,19 +182,6 @@ const TitleCSS = css`
   margin-bottom: 4px;
 `
 
-const PriceCSS = css`
-  color: #1976d2;
-  font-weight: 600;
-  font-size: 15px;
-  margin-bottom: 8px;
-`
-
-const PriceTextCSS = css`
-  color: #888;
-  font-weight: 400;
-  font-size: 14px;
-`
-
 const DescriptionCSS = css`
   color: #444;
   font-size: 15px;
@@ -223,4 +223,34 @@ const ButtonContainerCSS = css`
 
 const ButtonCSS = css`
   font-weight: 600;
+`
+
+const PriceContainerCSS = css`
+  margin-bottom: 16px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+`
+
+const PriceRowCSS = css`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+`
+
+const PriceLabelCSS = css`
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+`
+
+const PriceValueCSS = css`
+  color: #1976d2;
+  font-weight: 600;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 `

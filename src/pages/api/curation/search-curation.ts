@@ -65,10 +65,9 @@ export default async function handler(
     let allCurations = rows.map((row) => {
       const rawData = row.toObject()
       const packageIds = safeJsonParse(rawData.packageIds, [])
-
       // packageIds를 사용하여 해당 패키지들을 조회
       const packages = packageRows
-        .filter((pkgRow) => packageIds.includes(pkgRow.get('id')))
+        .filter((pkgRow) => packageIds?.includes(pkgRow.get('id')))
         .map((pkgRow) => {
           const pkgRawData = pkgRow.toObject()
           return {

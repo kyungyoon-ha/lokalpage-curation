@@ -1,3 +1,5 @@
+import { Coupon } from './coupon'
+
 // === 아래부터 전체 교체 ===
 
 interface Package {

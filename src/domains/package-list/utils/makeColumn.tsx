@@ -6,6 +6,7 @@ import PackageDeleteButton from '../components/PackageDeleteButton'
 import formatCategory from '@/utils/formatCategory'
 import formatRegion from '@/utils/formatRegion'
 import { safeJsonParse } from '@/utils/safeJsonParse'
+import { Package } from '@/types/package'
 
 export const makeColumn = (
   router: ReturnType<typeof useRouter>,

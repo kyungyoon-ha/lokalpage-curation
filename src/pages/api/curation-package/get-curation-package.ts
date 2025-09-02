@@ -2,17 +2,17 @@ import { NextApiRequest, NextApiResponse } from 'next'
 import { doc } from '@/lib/googleSheetAuth'
 import { CurationPackage } from '@/types/curationPackage'
 
-export interface ListCurationPackageRequest {
+export interface GetCurationPackageRequest {
   curationId: string
   packageId: string
 }
 
-export interface ListCurationPackageResponse {
+export interface GetCurationPackageResponse {
   success: boolean
   data: CurationPackage[]
 }
 
-// list-curation-package
+// get-curation-package
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse,

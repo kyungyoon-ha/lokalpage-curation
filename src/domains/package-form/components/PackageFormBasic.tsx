@@ -6,6 +6,7 @@ import PackageFormBasicSubmitUpdate from './PackageFormBasicSubmitUpdate'
 import { useRouter } from 'next/router'
 import { useEffect } from 'react'
 import PackageFormBasicCoupon from './PackageFormBasicCoupon'
+import { Package } from '@/types/package'
 
 interface Props {
   packageData: Package

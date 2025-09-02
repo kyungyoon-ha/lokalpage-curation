@@ -1,6 +1,6 @@
 import { Table, Card, Spin, Flex, Button } from 'antd'
 import { useQuery } from '@tanstack/react-query'
-import { fetchListCurationPackage } from '@/lib/curationPackage'
+import { fetchGetCurationPackage } from '@/lib/curationPackage'
 import { Typography } from 'antd'
 import CurationPriceTableSummary from './CurationPriceTableSummary'
 import CurationPriceTableRecommend from './CurationPriceTableRecommend'
@@ -27,7 +27,7 @@ const CurationPriceTable = ({ curationId, packageId }: Props) => {
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['list-curation-package', curationId, packageId],
-    queryFn: () => fetchListCurationPackage({ curationId, packageId }),
+    queryFn: () => fetchGetCurationPackage({ curationId, packageId }),
     enabled: !!curationId && !!packageId,
   })
 

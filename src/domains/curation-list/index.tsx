@@ -3,6 +3,8 @@ import { Card, Space, Table, Typography, Button } from 'antd'
 import { makeColumn } from './utils/makeColumn'
 import { useQuery } from '@tanstack/react-query'
 import { css } from '@emotion/react'
+import { fetchSearchCuration } from '@/lib/curation'
+import LoadingFullPage from '@/components/LoadingFullPage'
 
 const { Title } = Typography
 
@@ -10,14 +12,19 @@ const CurationList = () => {
   const router = useRouter()
   const columns = makeColumn(router)
 
-  const { data: curations, isLoading } = useQuery({
-    queryKey: ['curations'],
-    queryFn: async (): Promise<Curation[]> => {
-      const response = await fetch('http://localhost:3000/api/curations')
-      const data = await response.json()
-      return data.data
-    },
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ['search-curation'],
+    queryFn: () =>
+      fetchSearchCuration({
+        page: 1,
+        size: 100,
+        query: {},
+      }),
   })
+
+  const curations = data?.data || []
+  if (isLoading) return <LoadingFullPage />
+  if (isError) return <div>Error</div>
 
   return (
     <div css={WrapperCSS}>

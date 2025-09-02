@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { Button, message } from 'antd'
 import { fetchUpdateSchedule } from '@/lib/schedule'
-import { UpdateScheduleRequest } from '@/pages/api/new/schedule/update-schedule'
+import { UpdateScheduleRequest } from '@/pages/api/schedule/update-schedule'
 
 interface Props {
   schedule: UpdateScheduleRequest | null

@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { useRouter } from 'next/router'
 import { fetchUpdatePackage } from '@/lib/package'
+import { Package } from '@/types/package'
 interface Props {
   packageId: string
   form: FormInstance<Package>

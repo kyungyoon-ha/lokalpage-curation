@@ -215,6 +215,7 @@ export class CurationPackageService {
       curationId: row.get('curationId') || '',
       packageId: row.get('packageId') || '',
       title: row.get('title') || '',
+      description: row.get('description') || '',
       productId: row.get('productId') || '',
       amount: parseFloat(row.get('amount') || '0'),
       deposit: parseFloat(row.get('deposit') || '0'),

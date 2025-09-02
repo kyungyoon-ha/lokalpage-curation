@@ -19,7 +19,7 @@ const CurationPriceTableDelete = ({
   const { mutate: deleteCurationPackage } = useMutation({
     mutationFn: () => fetchDeleteCurationPackage({ curationPackageId }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['list-curation-package'] })
+      queryClient.invalidateQueries({ queryKey: ['get-curation-package'] })
       message.success('패키지가 삭제되었습니다.')
       setIsOpen(false)
     },

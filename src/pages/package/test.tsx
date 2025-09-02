@@ -488,7 +488,7 @@ const PackageDetailPage: React.FC = () => {
       </Card>
 
       {/* 추천 포인트 섹션 */}
-      <Card bordered style={{ marginBottom: 24 }}>
+      <Card bordered style={{ marginBottom: 24, width: '100%' }}>
         <Title level={4}>이런 분께 추천해요</Title>
         <Paragraph>{pkg.mdReason}</Paragraph>
       </Card>

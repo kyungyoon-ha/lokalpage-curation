@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useUserContext } from '@/contexts/useUserContext'
 import { useRouter } from 'next/router'
 import { fetchCreatePackage } from '@/lib/package'
+import { Package } from '@/types/package'
 
 interface Props {
   form: FormInstance<Package>

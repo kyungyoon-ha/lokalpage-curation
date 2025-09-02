@@ -5,7 +5,7 @@ import { css } from '@emotion/react'
 import { useMediaQuery } from 'react-responsive'
 import { Coupon } from '@/types/coupon'
 import { CurationPackage } from '@/types/curationPackage'
-import { fetchListCurationPackage } from '@/lib/curationPackage'
+import { fetchGetCurationPackage } from '@/lib/curationPackage'
 
 const { Title, Text } = Typography
 
@@ -20,8 +20,8 @@ const PackageDetailQuotation = ({ coupons }: Props) => {
   const isMobile = useMediaQuery({ maxWidth: 768 })
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['list-curation-package', curationId, packageId],
-    queryFn: () => fetchListCurationPackage({ curationId, packageId }),
+    queryKey: ['get-curation-package', curationId, packageId],
+    queryFn: () => fetchGetCurationPackage({ curationId, packageId }),
     enabled: !!curationId && !!packageId,
   })
 

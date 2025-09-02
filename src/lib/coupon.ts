@@ -2,29 +2,29 @@ import apiLocal from '@/lib/apiLocal'
 import {
   ListCouponRequest,
   ListCouponResponse,
-} from '@/pages/api/new/coupon/list-coupon'
+} from '@/pages/api/coupon/list-coupon'
 import {
   SearchCouponRequest,
   SearchCouponResponse,
-} from '@/pages/api/new/coupon/search-coupon'
+} from '@/pages/api/coupon/search-coupon'
 import {
   CreateCouponResponse,
   CreateCouponRequest,
-} from '@/pages/api/new/coupon/create-coupon'
+} from '@/pages/api/coupon/create-coupon'
 import {
   UpdateCouponResponse,
   UpdateCouponRequest,
-} from '@/pages/api/new/coupon/update-coupon'
+} from '@/pages/api/coupon/update-coupon'
 import {
   DeleteCouponRequest,
   DeleteCouponResponse,
-} from '@/pages/api/new/coupon/delete-coupon'
+} from '@/pages/api/coupon/delete-coupon'
 
 export const fetchListCoupon = async (
   payload: ListCouponRequest,
 ): Promise<ListCouponResponse> => {
   const response = await apiLocal.post<ListCouponResponse>(
-    '/api/new/coupon/list-coupon',
+    '/api/coupon/list-coupon',
     payload,
   )
 
@@ -35,7 +35,7 @@ export const fetchSearchCoupon = async (
   payload: SearchCouponRequest,
 ): Promise<SearchCouponResponse> => {
   const response = await apiLocal.post<SearchCouponResponse>(
-    '/api/new/coupon/search-coupon',
+    '/api/coupon/search-coupon',
     payload,
   )
 
@@ -46,7 +46,7 @@ export const fetchCreateCoupon = async (
   payload: CreateCouponRequest,
 ): Promise<CreateCouponResponse> => {
   const response = await apiLocal.post<CreateCouponResponse>(
-    '/api/new/coupon/create-coupon',
+    '/api/coupon/create-coupon',
     payload,
   )
 
@@ -58,7 +58,7 @@ export const fetchUpdateCoupon = async (
   payload: UpdateCouponRequest,
 ): Promise<UpdateCouponResponse> => {
   const response = await apiLocal.put<UpdateCouponResponse>(
-    '/api/new/coupon/update-coupon',
+    '/api/coupon/update-coupon',
     { id, ...payload },
   )
 
@@ -69,7 +69,7 @@ export const fetchDeleteCoupon = async (
   payload: DeleteCouponRequest,
 ): Promise<DeleteCouponResponse> => {
   const response = await apiLocal.delete<DeleteCouponResponse>(
-    '/api/new/coupon/delete-coupon',
+    '/api/coupon/delete-coupon',
     { data: payload },
   )
 
