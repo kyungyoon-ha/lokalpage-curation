@@ -105,9 +105,7 @@ const CurationDetailCard = ({ pkg, curationId, curationPackages }: Props) => {
           <div css={ButtonContainerCSS}>
             <Button
               type="primary"
-              onClick={() =>
-                router.push(`/package/${pkg.id}?curationId=${curationId}`)
-              }
+              onClick={() => router.push(`/curation/${curationId}/${pkg.id}`)}
               css={ButtonCSS}
             >
               자세히 보기

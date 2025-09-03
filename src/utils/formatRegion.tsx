@@ -5,7 +5,11 @@ export const mapRegion: Record<Region, { label: string; color: string }> = {
 }
 
 const formatRegion = (region: Region) => {
-  return mapRegion[region]
+  try {
+    return mapRegion[region]
+  } catch {
+    return { label: '', color: 'gray' }
+  }
 }
 
 export default formatRegion

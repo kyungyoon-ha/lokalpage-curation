@@ -48,7 +48,7 @@ const CurationList = () => {
           </Title>
           <Button
             type="primary"
-            onClick={() => router.push('/workspace/curation/form')}
+            onClick={() => router.push('/workspace/curation/form-basic')}
           >
             큐레이션 만들기
           </Button>

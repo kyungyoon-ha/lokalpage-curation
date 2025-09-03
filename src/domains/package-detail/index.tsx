@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router'
 import { css } from '@emotion/react'
-import { Flex, Button } from 'antd'
+import { Flex } from 'antd'
 import PackageDetailTop from './components/PackageDetailTop'
 import PackageDetailRecommendReason from './components/PackageDetailRecommendReason'
 import usePackageDetail from './hooks/usePackageDetail'
@@ -43,9 +43,6 @@ const PackageDetail = () => {
       <PackageDetailInfo schedules={schedules} totalDays={pkg.duration} />
       <PackageDetailCoupon coupons={coupons} />
       <PackageDetailQuotation coupons={coupons} />
-      <Button type="primary" style={{ width: '500px' }}>
-        바로 구매하기
-      </Button>
     </Flex>
   )
 }

@@ -30,7 +30,11 @@ export const mapCategory: Record<
 }
 
 const formatCategory = (category: Category) => {
-  return mapCategory[category]
+  try {
+    return mapCategory[category]
+  } catch {
+    return { label: '', color: 'gray' }
+  }
 }
 
 export default formatCategory

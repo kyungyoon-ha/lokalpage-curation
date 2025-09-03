@@ -1,74 +1,88 @@
-import { Transfer, Spin } from 'antd'
+import { Card, Table, Typography } from 'antd'
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { fetchListPackage } from '@/lib/package'
 import { Package } from '@/types/package'
+import CurationFormPackageFilter from '@/domains/curation-form-basic/components/CurationFormPackageFilter'
+import CurationFormPackageColumn from '@/domains/curation-form-basic/components/CurationFormPackageColumn'
 
-interface TransferItem {
-  key: string
-  title: string
-  description: string
-}
+const { Title } = Typography
 
-const CurationFormPackage = ({
-  packageIds,
-  setPackageIds,
-}: {
+interface Props {
   packageIds: string[]
   setPackageIds: (keys: string[]) => void
-}) => {
-  const [selectedKeys, setSelectedKeys] = useState<string[]>([])
+}
+
+const CurationFormPackage = ({ packageIds, setPackageIds }: Props) => {
+  const [searchText, setSearchText] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState<string>('')
+  const [selectedRegion, setSelectedRegion] = useState<string>('')
+  const [selectedState, setSelectedState] = useState<string>('')
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['list-package'],
     queryFn: () => fetchListPackage({ packageIds: [] }),
   })
 
-  const packages = data?.data
+  const packages = useMemo(() => data?.data || [], [data?.data])
 
-  if (isLoading) return <Spin size="large" />
+  // 필터링된 패키지 목록
+  const filteredPackages = useMemo(() => {
+    return packages.filter((pkg: Package) => {
+      const matchesSearch =
+        !searchText ||
+        pkg.title.toLowerCase().includes(searchText.toLowerCase()) ||
+        pkg.description.toLowerCase().includes(searchText.toLowerCase())
+
+      const matchesCategory =
+        !selectedCategory ||
+        pkg.categorys.some((cat) => cat === selectedCategory)
+
+      const matchesRegion =
+        !selectedRegion ||
+        pkg.regions.some((region) => region === selectedRegion)
+
+      const matchesState = !selectedState || pkg.state === selectedState
+
+      return matchesSearch && matchesCategory && matchesRegion && matchesState
+    })
+  }, [packages, searchText, selectedCategory, selectedRegion, selectedState])
+
+  const handleDeselectAll = () => {
+    const filteredIds = filteredPackages.map((pkg: Package) => pkg.id)
+    setPackageIds(packageIds.filter((id) => !filteredIds.includes(id)))
+  }
+
+  if (isLoading) return <div>로딩 중...</div>
   if (isError) return <div>데이터를 불러올 수 없습니다.</div>
-  if (!packages) return <div>패키지가 없습니다.</div>
-
-  // Transfer 컴포넌트용 데이터 변환
-  const transferData: TransferItem[] = packages.map((pkg: Package) => ({
-    key: pkg.id,
-    title: `${pkg.title} (${pkg.categorys.join(', ')})`,
-    description: pkg.description,
-  }))
-
-  const handleChange = (nextTargetKeys: string[]) => {
-    setPackageIds(nextTargetKeys)
-  }
-
-  const handleSelectChange = (
-    sourceSelectedKeys: string[],
-    targetSelectedKeys: string[],
-  ) => {
-    setSelectedKeys([...sourceSelectedKeys, ...targetSelectedKeys])
-  }
 
   return (
-    <div style={{ width: '100%' }}>
-      <h3>패키지 선택</h3>
-      <Transfer
-        dataSource={transferData}
-        titles={['사용 가능한 패키지', '선택된 패키지']}
-        targetKeys={packageIds}
-        selectedKeys={selectedKeys}
-        onChange={handleChange}
-        onSelectChange={handleSelectChange}
-        render={(item) => item.title}
-        listStyle={{
-          width: 350,
-          height: 400,
-        }}
-        showSearch
-        filterOption={(inputValue, item) =>
-          item.title.indexOf(inputValue) !== -1
-        }
+    <Card>
+      <Title level={4} style={{ marginBottom: 16 }}>
+        패키지 선택 ({packageIds.length}개 선택됨)
+      </Title>
+      <CurationFormPackageFilter
+        packages={packages}
+        searchText={searchText}
+        setSearchText={setSearchText}
+        selectedCategory={selectedCategory}
+        setSelectedCategory={setSelectedCategory}
+        selectedRegion={selectedRegion}
+        setSelectedRegion={setSelectedRegion}
+        selectedState={selectedState}
+        setSelectedState={setSelectedState}
+        handleDeselectAll={handleDeselectAll}
       />
-    </div>
+
+      <Table
+        columns={CurationFormPackageColumn({ packageIds, setPackageIds })}
+        dataSource={filteredPackages}
+        rowKey="id"
+        pagination={false}
+        scroll={{ x: 'max-content' }}
+        size="small"
+      />
+    </Card>
   )
 }
 

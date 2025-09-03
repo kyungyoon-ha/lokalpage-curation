@@ -4,11 +4,11 @@ import { useQuery } from '@tanstack/react-query'
 
 import { fetchGetCuration } from '@/lib/curation'
 import { Card, DatePicker, Form, Input, Select, InputNumber, Flex } from 'antd'
-import CurationFormPackage from '@/domains/curation-form-basic/components/CurationFormPackage'
 import CurationFormBasicSubmitUpdate from '@/domains/curation-form-basic/components/CurationFormBasicSubmitUpdate'
 import CurationFormBasicSubmitCreate from '@/domains/curation-form-basic/components/CurationFormBasicSubmitCreate'
 import { useEffect, useState } from 'react'
 import dayjs from 'dayjs'
+import CurationFormPackage2 from '@/domains/curation-form-basic/components/CurationFormPackage'
 
 const { Option } = Select
 
@@ -28,7 +28,6 @@ const CurationForm = () => {
 
   useEffect(() => {
     if (curation) {
-      // 날짜 필드를 dayjs 객체로 변환
       const formData = {
         ...curation,
         startDate: curation.startDate ? dayjs(curation.startDate) : undefined,
@@ -92,7 +91,7 @@ const CurationForm = () => {
             <InputNumber min={1} style={{ width: '100%' }} />
           </Form.Item>
           <Form.Item>
-            <CurationFormPackage
+            <CurationFormPackage2
               packageIds={packageIds}
               setPackageIds={setPackageIds}
             />
