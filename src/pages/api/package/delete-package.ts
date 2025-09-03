@@ -47,11 +47,14 @@ export default async function handler(
         .json({ success: false, error: 'Package not found' })
     }
 
-    await row.delete()
+    // 패키지를 삭제하지 않고 state를 inactive로 변경
+    row.set('state', 'inactive')
+    row.set('updatedAt', new Date().toISOString())
+    await row.save()
 
     res.status(200).json({
       success: true,
-      message: 'Package deleted successfully',
+      message: 'Package deactivated successfully',
     })
   } catch (error) {
     console.error('API Error:', error)

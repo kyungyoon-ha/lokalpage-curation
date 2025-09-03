@@ -64,15 +64,18 @@ export default async function handler(
     // packageIds를 사용하여 해당 패키지들을 조회
     const packages = packageRows
       .filter((pkgRow) => packageIds.includes(pkgRow.get('id')))
+      .filter((pkgRow) => pkgRow.get('state') === 'active')
       .map((pkgRow) => {
         const pkgRawData = pkgRow.toObject()
         return {
           ...pkgRawData,
+          couponIds: safeJsonParse(pkgRawData.couponIds, []),
           categorys: safeJsonParse(pkgRawData.categorys, []),
           regions: safeJsonParse(pkgRawData.regions, []),
           duration: parseInt(pkgRawData.duration || '0'),
           balance: parseInt(pkgRawData.balance || '0'),
           deposit: parseInt(pkgRawData.deposit || '0'),
+          state: pkgRawData.state,
         }
       })
 

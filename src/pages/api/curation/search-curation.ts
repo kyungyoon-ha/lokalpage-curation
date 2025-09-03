@@ -68,6 +68,7 @@ export default async function handler(
       // packageIds를 사용하여 해당 패키지들을 조회
       const packages = packageRows
         .filter((pkgRow) => packageIds?.includes(pkgRow.get('id')))
+        .filter((pkgRow) => pkgRow.get('state') === 'active')
         .map((pkgRow) => {
           const pkgRawData = pkgRow.toObject()
           return {
@@ -77,17 +78,24 @@ export default async function handler(
             duration: parseInt(pkgRawData.duration || '0'),
             balance: parseInt(pkgRawData.balance || '0'),
             deposit: parseInt(pkgRawData.deposit || '0'),
+            state: pkgRawData.state,
           }
         })
 
       return {
         ...rawData,
         packageIds: packageIds,
-        packages, // 실제 패키지 객체들
+        packages,
         amountAdult: parseInt(rawData.amountAdult || '0'),
         amountKid: parseInt(rawData.amountKid || '0'),
+        state: rawData.state,
       }
     })
+
+    // DELETED 상태인 큐레이션 제외
+    allCurations = allCurations.filter(
+      (curation) => curation.state !== 'DELETED',
+    )
 
     // 검색 필터링
     if (customerName.trim() || state.trim() || startDate.trim()) {
@@ -101,6 +109,7 @@ export default async function handler(
         const stateMatch = !state.trim() || curation_.state === state.trim()
         const startDateMatch =
           !startDate.trim() || curation_.startDate === startDate.trim()
+
         return customerNameMatch && stateMatch && startDateMatch
       })
     }

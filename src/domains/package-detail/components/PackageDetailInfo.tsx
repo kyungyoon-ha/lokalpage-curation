@@ -32,6 +32,7 @@ const PackageDetailInfo = ({ schedules, totalDays }: Props) => {
         borderRadius: 12,
         boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
         overflow: 'hidden',
+        width: '100%',
       }}
     >
       <Title level={4} style={{ marginBottom: 24, color: '#1a1a1a' }}>

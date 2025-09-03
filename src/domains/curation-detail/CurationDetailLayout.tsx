@@ -1,10 +1,7 @@
 import { PropsWithChildren } from 'react'
 import { Card, Flex } from 'antd'
-import {
-  MessageOutlined,
-  PhoneOutlined,
-  GlobalOutlined,
-} from '@ant-design/icons'
+import { MessageOutlined, GlobalOutlined } from '@ant-design/icons'
+import Link from 'next/link'
 
 const CurationDetailLayout = ({ children }: PropsWithChildren) => {
   return (
@@ -41,7 +38,7 @@ const CurationDetailLayout = ({ children }: PropsWithChildren) => {
       </div>
       {children}
       {/* 문의 및 상담 */}
-      <div style={{ display: 'flex', gap: 24, marginBottom: 40 }}>
+      <div style={{ display: 'flex', gap: 24 }}>
         <Card
           style={{
             flex: 1,
@@ -60,44 +57,33 @@ const CurationDetailLayout = ({ children }: PropsWithChildren) => {
             </div>
           </div>
         </Card>
-        <Card
-          style={{
-            flex: 1,
-            borderRadius: 12,
-            background: '#e7fbe7',
-            border: 'none',
-          }}
+
+        <Link
+          href="https://lokalpagetour.com"
+          target="_blank"
+          style={{ flex: 1 }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <PhoneOutlined style={{ fontSize: 28, color: '#43a047' }} />
-            <div>
-              <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 2 }}>
-                전화 상담
-              </div>
-              <div style={{ color: '#888', fontSize: 15 }}>02-1234-5678</div>
-            </div>
-          </div>
-        </Card>
-        <Card
-          style={{
-            flex: 1,
-            borderRadius: 12,
-            background: '#e7f0fb',
-            border: 'none',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <GlobalOutlined style={{ fontSize: 28, color: '#1976d2' }} />
-            <div>
-              <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 2 }}>
-                웹사이트
-              </div>
-              <div style={{ color: '#888', fontSize: 15 }}>
-                lokalpagetour.com
+          <Card
+            style={{
+              flex: 1,
+              borderRadius: 12,
+              background: '#e7f0fb',
+              border: 'none',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <GlobalOutlined style={{ fontSize: 28, color: '#1976d2' }} />
+              <div>
+                <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 2 }}>
+                  웹사이트
+                </div>
+                <div style={{ color: '#888', fontSize: 15 }}>
+                  lokalpagetour.com
+                </div>
               </div>
             </div>
-          </div>
-        </Card>
+          </Card>
+        </Link>
       </div>
 
       {/* 회사 정보/수치 */}
@@ -120,40 +106,6 @@ const CurationDetailLayout = ({ children }: PropsWithChildren) => {
             프리미엄 여행 서비스를 제공합니다.
             <br />
             단순한 여행이 아닌, 평생 기억에 남을 특별한 경험을 선사해드립니다.
-          </div>
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              gap: 48,
-              marginTop: 16,
-              marginBottom: 8,
-            }}
-          >
-            <div>
-              <div style={{ fontWeight: 800, fontSize: 22, color: '#1976d2' }}>
-                15+
-              </div>
-              <div style={{ color: '#888', fontSize: 14 }}>년 경력</div>
-            </div>
-            <div>
-              <div style={{ fontWeight: 800, fontSize: 22, color: '#1976d2' }}>
-                5,000+
-              </div>
-              <div style={{ color: '#888', fontSize: 14 }}>만족 고객</div>
-            </div>
-            <div>
-              <div style={{ fontWeight: 800, fontSize: 22, color: '#1976d2' }}>
-                4.9/5
-              </div>
-              <div style={{ color: '#888', fontSize: 14 }}>고객 만족도</div>
-            </div>
-            <div>
-              <div style={{ fontWeight: 800, fontSize: 22, color: '#1976d2' }}>
-                24/7
-              </div>
-              <div style={{ color: '#888', fontSize: 14 }}>고객 지원</div>
-            </div>
           </div>
         </div>
       </Card>

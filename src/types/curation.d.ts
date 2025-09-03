@@ -14,7 +14,12 @@ interface Curation {
   state: CurationState
 }
 
-type CurationState = 'PENDING' | 'CONFIRMED' | 'CANCELLED' | 'COMPLETED'
+type CurationState =
+  | 'PENDING'
+  | 'CONFIRMED'
+  | 'CANCELLED'
+  | 'COMPLETED'
+  | 'DELETED'
 
 interface CurationPackageProductOption {
   id: string
@@ -26,16 +31,3 @@ interface CurationPackageProductOption {
   deposit: number
   balance: number
 }
-
-// interface CreateCurationRequest {
-//   customerName: string
-//   amountAdult: number
-//   amountKid: number
-//   startDate: string
-//   duration: string
-//   packageIds: string[]
-// }
-
-// interface UpdateCurationRequest extends Partial<CreateCurationRequest> {
-//   id: string
-// }

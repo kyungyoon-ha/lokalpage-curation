@@ -31,6 +31,7 @@ const PackageFormScheduleTable = ({ schedules }: Props) => {
         style={{
           borderRadius: 12,
           boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
+          width: '100%',
         }}
       >
         <Space

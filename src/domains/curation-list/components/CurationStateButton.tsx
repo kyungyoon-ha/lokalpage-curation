@@ -12,6 +12,7 @@ const colorMap = {
   CONFIRMED: { color: 'green', label: '확정' },
   CANCELLED: { color: 'red', label: '취소' },
   COMPLETED: { color: 'purple', label: '완료' },
+  DELETED: { color: 'gray', label: '삭제' },
 }
 
 const CurationStateButton = ({ id, state }: Props) => {

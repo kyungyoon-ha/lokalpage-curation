@@ -3,6 +3,7 @@ import { Button, message, Popconfirm } from 'antd'
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { DeleteOutlined } from '@ant-design/icons'
+import { fetchDeleteCuration } from '@/lib/curation'
 
 interface Props {
   id: string
@@ -12,11 +13,7 @@ const CurationDeleteButton = ({ id }: Props) => {
   const queryClient = useQueryClient()
   const [isOpen, setIsOpen] = useState(false)
   const { mutate: deleteCuration, isPending } = useMutation({
-    mutationFn: async () => {
-      await fetch(`http://localhost:3000/api/curation-delete?id=${id}`, {
-        method: 'DELETE',
-      })
-    },
+    mutationFn: () => fetchDeleteCuration({ curationId: id }),
     onSuccess: () => {
       message.success('큐레이션이 삭제되었습니다.')
       queryClient.invalidateQueries({ queryKey: ['search-curation'] })

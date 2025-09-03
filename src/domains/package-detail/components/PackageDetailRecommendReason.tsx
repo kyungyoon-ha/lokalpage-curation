@@ -13,6 +13,7 @@ const PackageDetailRecommendReason = ({ recommendReason }: Props) => {
       bordered
       style={{
         boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
+        width: '100%',
       }}
     >
       <Title level={4} underline>

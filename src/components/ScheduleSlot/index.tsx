@@ -15,7 +15,7 @@ interface Props {
 const ScheduleSlot = ({ totalDays, schedules, isEditable = false }: Props) => {
   if (!isEditable && (!schedules || schedules.length === 0)) {
     return (
-      <Card bordered style={{ marginBottom: 24 }}>
+      <Card bordered style={{ marginBottom: 24, width: '100%' }}>
         <Title level={4}>✅ 일정표</Title>
         <Alert message="등록된 일정이 없습니다." type="info" showIcon />
       </Card>

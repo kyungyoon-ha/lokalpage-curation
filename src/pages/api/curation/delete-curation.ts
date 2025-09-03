@@ -51,8 +51,9 @@ export default async function handler(
       })
     }
 
-    // 큐레이션 삭제
-    await curationRow.delete()
+    curationRow.set('state', 'DELETED')
+    curationRow.set('updatedAt', new Date().toISOString())
+    await curationRow.save()
 
     res.status(200).json({
       success: true,

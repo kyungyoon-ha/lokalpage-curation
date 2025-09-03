@@ -8,6 +8,9 @@ import { Package } from '@/types/package'
 import { useQuery } from '@tanstack/react-query'
 import { fetchListCoupon } from '@/lib/coupon'
 import LoadingFullPage from '@/components/LoadingFullPage'
+import formatCategory from '@/utils/formatCategory'
+import formatRegion from '@/utils/formatRegion'
+import ReactMarkdown from 'react-markdown'
 
 interface Props {
   pkg: Package
@@ -21,7 +24,7 @@ const CurationDetailCard = ({ pkg, curationId, curationPackages }: Props) => {
   const { data, isLoading } = useQuery({
     queryKey: ['list-coupon', pkg.couponIds],
     queryFn: () => fetchListCoupon({ couponIds: pkg.couponIds }),
-    enabled: !!pkg.couponIds,
+    enabled: pkg.couponIds.length > 0,
   })
   const coupons = data?.data || []
   if (isLoading) return <LoadingFullPage />
@@ -62,10 +65,14 @@ const CurationDetailCard = ({ pkg, curationId, curationPackages }: Props) => {
           <div>
             <div css={TagContainerCSS}>
               <Tag color="blue" style={{ fontWeight: 600 }}>
-                {pkg.categorys?.join(', ') || '카테고리 없음'}
+                {pkg.categorys
+                  .map((ctg) => formatCategory(ctg).label)
+                  .join(', ')}
               </Tag>
               <Tag color="green" style={{ fontWeight: 600 }}>
-                {pkg.regions?.join(', ') || '지역 없음'}
+                {pkg.regions
+                  .map((region) => formatRegion(region).label)
+                  .join(', ')}
               </Tag>
               <span css={DurationCSS}>{pkg.duration}박</span>
             </div>
@@ -89,19 +96,56 @@ const CurationDetailCard = ({ pkg, curationId, curationPackages }: Props) => {
 
             <div css={DescriptionCSS}>{pkg.description}</div>
             {pkg.recommendReason && (
-              <div css={RecommendReasonCSS}>💡 {pkg.recommendReason}</div>
+              <div
+                style={{
+                  fontFamily:
+                    '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                  fontSize: '14px',
+                  lineHeight: '1.6',
+                  maxHeight: '100px',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  display: '-webkit-box',
+                  WebkitLineClamp: 4,
+                  WebkitBoxOrient: 'vertical',
+                  color: '#888',
+                }}
+              >
+                <style
+                  dangerouslySetInnerHTML={{
+                    __html: `
+                    .markdown-content ul, .markdown-content ol { padding-left: 20px; margin: 8px 0; }
+                    .markdown-content ul ul, .markdown-content ol ol, .markdown-content ul ol, .markdown-content ol ul { padding-left: 20px; margin: 4px 0; }
+                    .markdown-content li { margin: 4px 0; }
+                    .markdown-content h1, .markdown-content h2, .markdown-content h3, .markdown-content h4, .markdown-content h5, .markdown-content h6 { margin: 16px 0 8px 0; }
+                    .markdown-content p { margin: 8px 0; }
+                    .markdown-content strong { font-weight: 600; }
+                    .markdown-content em { font-style: italic; }
+                    .markdown-content code { background: #f5f5f5; padding: 2px 4px; border-radius: 3px; font-family: 'Monaco', 'Menlo', monospace; }
+                  `,
+                  }}
+                />
+                <div className="markdown-content">
+                  <ReactMarkdown>{pkg.recommendReason}</ReactMarkdown>
+                </div>
+              </div>
+              // <div css={RecommendReasonCSS}>💡 {pkg.recommendReason}</div>
             )}
 
-            <div css={CouponTitleCSS}>적용된 쿠폰</div>
-            <div css={CouponContainerCSS}>
-              {coupons?.length > 0 &&
-                coupons.map((coupon) => (
-                  <Tag key={coupon.id} color="orange" css={CouponTagCSS}>
-                    {coupon.title}
-                  </Tag>
-                ))}
-            </div>
+            {coupons?.length > 0 && (
+              <>
+                <div css={CouponTitleCSS}>적용된 쿠폰</div>
+                <div css={CouponContainerCSS}>
+                  {coupons.map((coupon) => (
+                    <Tag key={coupon.id} color="orange" css={CouponTagCSS}>
+                      {coupon.title}
+                    </Tag>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
+
           <div css={ButtonContainerCSS}>
             <Button
               type="primary"
@@ -165,7 +209,6 @@ const InfoWrapperCSS = css`
 const TagContainerCSS = css`
   display: flex;
   align-items: center;
-  gap: 8px;
   margin-bottom: 4px;
 `
 
@@ -184,13 +227,7 @@ const DescriptionCSS = css`
   color: #444;
   font-size: 15px;
   margin-bottom: 8px;
-`
-
-const RecommendReasonCSS = css`
-  color: #666;
-  font-size: 14px;
-  margin-bottom: 8px;
-  font-style: italic;
+  font-weight: 600;
 `
 
 const CouponTitleCSS = css`
@@ -225,7 +262,7 @@ const ButtonCSS = css`
 
 const PriceContainerCSS = css`
   margin-bottom: 16px;
-  padding: 16px;
+  padding: 8px 16px;
   background: #f8f9fa;
   border-radius: 8px;
   border: 1px solid #e9ecef;

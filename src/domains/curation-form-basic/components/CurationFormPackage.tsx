@@ -24,7 +24,10 @@ const CurationFormPackage = ({ packageIds, setPackageIds }: Props) => {
     queryFn: () => fetchListPackage({ packageIds: [] }),
   })
 
-  const packages = useMemo(() => data?.data || [], [data?.data])
+  const packages = useMemo(
+    () => data?.data.filter((pkg: Package) => pkg.state === 'active') || [],
+    [data?.data],
+  )
 
   // 필터링된 패키지 목록
   const filteredPackages = useMemo(() => {

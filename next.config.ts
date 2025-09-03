@@ -20,6 +20,7 @@ const nextConfig = {
       'picsum.photos',
       'www.naver.com',
       'source.unsplash.com',
+      'fastly.picsum.photos',
     ],
   },
   transpilePackages: [

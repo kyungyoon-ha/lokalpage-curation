@@ -66,6 +66,7 @@ export default async function handler(
         duration: parseInt(rawData.duration || '0'),
         balance: parseInt(rawData.balance || '0'),
         deposit: parseInt(rawData.deposit || '0'),
+        state: rawData.state,
       }
     })
 
@@ -92,6 +93,7 @@ export default async function handler(
       })
     }
 
+    allPackages = allPackages.filter((pkg) => pkg.state === 'active')
     // 최신 순으로 정렬 (reverse)
     allPackages = allPackages.reverse()
 
