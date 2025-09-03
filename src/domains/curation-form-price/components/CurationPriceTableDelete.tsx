@@ -3,6 +3,7 @@ import { Button, message, Popconfirm } from 'antd'
 import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { useQueryClient } from '@tanstack/react-query'
+import { DeleteOutlined } from '@ant-design/icons'
 
 interface Props {
   title?: string
@@ -10,7 +11,7 @@ interface Props {
 }
 
 const CurationPriceTableDelete = ({
-  title = '🗑️ 삭제',
+  title = '삭제',
   curationPackageId,
 }: Props) => {
   const queryClient = useQueryClient()
@@ -34,7 +35,12 @@ const CurationPriceTableDelete = ({
       open={isOpen}
       onCancel={() => setIsOpen(false)}
     >
-      <Button danger size="small" onClick={() => setIsOpen(true)}>
+      <Button
+        danger
+        size="small"
+        onClick={() => setIsOpen(true)}
+        icon={<DeleteOutlined />}
+      >
         {title}
       </Button>
     </Popconfirm>

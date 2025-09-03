@@ -135,20 +135,20 @@ const Header: React.FC = () => {
               ✕
             </button>
             <SidebarMenuLink
-              href="/curation"
-              active={router.pathname.startsWith('/curation')}
+              href="/workspace/curation"
+              active={router.pathname.startsWith('/workspace/curation')}
             >
               큐레이션
             </SidebarMenuLink>
             <SidebarMenuLink
-              href="/package"
-              active={router.pathname.startsWith('/package')}
+              href="/workspace/package"
+              active={router.pathname.startsWith('/workspace/package')}
             >
               패키지
             </SidebarMenuLink>
             <SidebarMenuLink
-              href="/coupon"
-              active={router.pathname.startsWith('/coupon')}
+              href="/workspace/coupon"
+              active={router.pathname.startsWith('/workspace/coupon')}
             >
               쿠폰
             </SidebarMenuLink>

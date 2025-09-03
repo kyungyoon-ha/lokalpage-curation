@@ -49,7 +49,7 @@ const PackageList = () => {
           <Button
             type="primary"
             icon={<PlusOutlined />}
-            onClick={() => router.push('/package/form')}
+            onClick={() => router.push('/workspace/package/form')}
           >
             패키지 추가
           </Button>

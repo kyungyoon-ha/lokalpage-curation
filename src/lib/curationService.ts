@@ -1,6 +1,8 @@
 import { GoogleSpreadsheet, GoogleSpreadsheetRow } from 'google-spreadsheet'
 import { JWT } from 'google-auth-library'
 import { format } from 'date-fns'
+import { CreateCurationRequest } from '@/pages/api/curation/create-curation'
+import { UpdateCurationRequest } from '@/pages/api/curation/update-curation'
 
 const SPREADSHEET_ID = process.env.GOOGLE_SPREADSHEET_ID!
 const GOOGLE_SERVICE_ACCOUNT_EMAIL = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL!

@@ -25,7 +25,7 @@ const Home = () => {
 
       const redirectUrl = router.query.redirect
         ? decodeURIComponent(router.query.redirect as string)
-        : '/curation'
+        : '/workspace/curation'
 
       message.success('로그인 성공!')
       router.push(redirectUrl)

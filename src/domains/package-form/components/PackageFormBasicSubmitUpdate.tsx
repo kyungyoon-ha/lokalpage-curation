@@ -21,7 +21,7 @@ const PackageFormBasicSubmitUpdate = ({ form, packageId }: Props) => {
       message.success('패키지 수정 완료')
       queryClient.invalidateQueries({ queryKey: ['search-package'] })
       form.resetFields()
-      router.push('/package')
+      router.push('/workspace/package')
     },
     onError: () => {
       message.error('패키지 수정 실패')

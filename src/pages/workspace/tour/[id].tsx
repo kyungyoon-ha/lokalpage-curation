@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
-import { pricePolicies } from '../../data/pricePolicies'
+import { pricePolicies } from '../../../data/pricePolicies'
 import {
   Card,
   Form,
@@ -11,7 +11,7 @@ import {
   Space,
   message,
 } from 'antd'
-import type { PriceOption } from '../../data/pricePolicies'
+import type { PriceOption } from '../../../data/pricePolicies'
 
 const { Option } = Select
 

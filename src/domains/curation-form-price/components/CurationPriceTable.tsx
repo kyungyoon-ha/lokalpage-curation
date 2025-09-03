@@ -3,10 +3,10 @@ import { useQuery } from '@tanstack/react-query'
 import { fetchGetCurationPackage } from '@/lib/curationPackage'
 import { Typography } from 'antd'
 import CurationPriceTableSummary from './CurationPriceTableSummary'
-import CurationPriceTableRecommend from './CurationPriceTableRecommend'
 import { makeColumn } from '../utils/makeColumn'
-import CurationPriceTableFormModal from './CurationPriceTableFormModal'
 import useCurationPriceUpdate from '../hooks/useCurationPriceUpdate'
+import CurationPriceTableRecommend from '@/domains/curation-form-price/components/CurationPriceTableRecommend'
+import CurationPriceTableFormModal from '@/domains/curation-form-price/components/CurationPriceTableFormModal'
 
 const { Title } = Typography
 

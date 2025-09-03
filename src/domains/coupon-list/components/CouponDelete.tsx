@@ -2,6 +2,7 @@ import { fetchDeleteCoupon } from '@/lib/coupon'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Button, message, Popconfirm } from 'antd'
 import { useState } from 'react'
+import { DeleteOutlined } from '@ant-design/icons'
 
 interface Props {
   couponId: string
@@ -29,8 +30,13 @@ const CouponDelete = ({ couponId }: Props) => {
       open={isOpen}
       onCancel={() => setIsOpen(false)}
     >
-      <Button danger size="small" onClick={() => setIsOpen(true)}>
-        🗑️ 삭제
+      <Button
+        danger
+        size="small"
+        onClick={() => setIsOpen(true)}
+        icon={<DeleteOutlined />}
+      >
+        삭제
       </Button>
     </Popconfirm>
   )

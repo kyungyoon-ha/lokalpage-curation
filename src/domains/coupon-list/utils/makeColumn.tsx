@@ -4,6 +4,7 @@ import { Button, Tag, Space } from 'antd'
 import { formatNumber } from '../../../utils/formatNumber'
 import { Coupon, CouponCategory } from '../../../types/coupon'
 import CouponDelete from '../components/CouponDelete'
+import { EditOutlined } from '@ant-design/icons'
 export const makeColumn = (
   router: ReturnType<typeof useRouter>,
   onEditCoupon: (coupon: Coupon) => void,
@@ -59,13 +60,17 @@ export const makeColumn = (
     },
   },
   {
-    title: '액션',
+    title: '쿠폰 액션',
     key: 'action',
     align: 'center' as const,
     render: (_: unknown, record: Coupon) => (
       <Space>
-        <Button size="small" onClick={() => onEditCoupon(record)}>
-          ✏️ 수정
+        <Button
+          size="small"
+          onClick={() => onEditCoupon(record)}
+          icon={<EditOutlined />}
+        >
+          수정
         </Button>
         <CouponDelete couponId={record.id} />
       </Space>

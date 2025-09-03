@@ -1,6 +1,6 @@
 import '../styles/globals.css'
 import type { AppProps } from 'next/app'
-import Layout from '@/components/Layout'
+import LayoutWorkspace from '@/components/LayoutWorkspace'
 import 'antd/dist/reset.css'
 import {
   QueryClient,
@@ -15,6 +15,8 @@ import { ErrorBoundary } from 'react-error-boundary'
 import { useRouter } from 'next/router'
 import { UserProvider } from '@/contexts/useUserContext'
 import { AxiosError } from 'axios'
+import LayoutLogin from '@/components/LayoutLogin'
+import LayoutDefault from '@/components/LayoutDefault'
 
 function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter()
@@ -51,19 +53,21 @@ function MyApp({ Component, pageProps }: AppProps) {
   )
 
   const isLoginPage = router.pathname === '/' || router.pathname === '/login'
+  const isWorkspaceRoute = router.pathname.startsWith('/workspace')
+  const Layout = isLoginPage
+    ? LayoutLogin
+    : isWorkspaceRoute
+      ? LayoutWorkspace
+      : LayoutDefault
 
   return (
     <QueryClientProvider client={queryClient}>
       <Suspense fallback={<FallbackSuspense />}>
         <ErrorBoundary FallbackComponent={FallbackError}>
           <UserProvider>
-            {isLoginPage ? (
+            <Layout>
               <Component {...pageProps} />
-            ) : (
-              <Layout>
-                <Component {...pageProps} />
-              </Layout>
-            )}
+            </Layout>
           </UserProvider>
         </ErrorBoundary>
       </Suspense>

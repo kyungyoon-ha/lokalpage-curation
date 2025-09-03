@@ -57,12 +57,12 @@ const CurationPriceTableRecommend = ({
 
   return (
     <div css={WrapperCSS}>
-      <div css={TitleCSS}>💡 체크 사항</div>
+      <div css={TitleCSS}>💡 가격추가 체크 사항</div>
 
       {recommendAdd.length > 0 && (
         <div style={{ marginBottom: 8 }}>
           <div style={{ fontSize: 12, color: '#666', marginBottom: 4 }}>
-            추가 권장:
+            추가 권장: 스케줄에 등록된 상품들은 금액 추가가 필요합니다.
           </div>
           <Flex gap={8}>
             {recommendAdd.map((productId) => (

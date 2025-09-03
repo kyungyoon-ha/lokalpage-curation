@@ -15,6 +15,10 @@ import {
   DeleteCurationRequest,
   DeleteCurationResponse,
 } from '@/pages/api/curation/delete-curation'
+import {
+  UpdateCurationRequest,
+  UpdateCurationResponse,
+} from '@/pages/api/curation/update-curation'
 
 export const fetchSearchCuration = async (
   payload: SearchCurationRequest,
@@ -46,6 +50,16 @@ export const fetchCreateCuration = async (
     payload,
   )
 
+  return response.data
+}
+
+export const fetchUpdateCuration = async (
+  payload: UpdateCurationRequest,
+): Promise<UpdateCurationResponse> => {
+  const response = await apiLocal.post<UpdateCurationResponse>(
+    '/api/curation/update-curation',
+    payload,
+  )
   return response.data
 }
 

@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { format } from 'date-fns'
 import CurationDeleteButton from '@/domains/curation-list/components/CurationDeleteButton'
 import CurationStateButton from '../components/CurationStateButton'
+import { EditOutlined, LinkOutlined } from '@ant-design/icons'
 
 export const makeColumn = (
   router: ReturnType<typeof useRouter>,
@@ -91,19 +92,40 @@ export const makeColumn = (
     },
   },
   {
+    title: '바로가기',
+    key: 'link',
+    align: 'center' as const,
+    render: (_: unknown, record: Curation) => (
+      <Link href={`/curation/${record.id}`} passHref>
+        <Button size="small" icon={<LinkOutlined />}>
+          바로가기
+        </Button>
+      </Link>
+    ),
+  },
+  {
     title: '큐레이션 액션',
     key: 'action',
     align: 'center' as const,
     render: (_: unknown, record: Curation) => (
       <Space>
-        <Link href={`/curation/${record.id}`} passHref>
-          <Button size="small">👁️ 상세</Button>
-        </Link>
         <Button
           size="small"
-          onClick={() => router.push(`/curation/form?id=${record.id}`)}
+          onClick={() =>
+            router.push(`/workspace/curation/form-basic?id=${record.id}`)
+          }
+          icon={<EditOutlined />}
         >
-          ✏️ 수정
+          정보 수정
+        </Button>
+        <Button
+          size="small"
+          onClick={() =>
+            router.push(`/workspace/curation/form-price?id=${record.id}`)
+          }
+          icon={<EditOutlined />}
+        >
+          가격 수정
         </Button>
         <CurationDeleteButton id={record.id} />
       </Space>

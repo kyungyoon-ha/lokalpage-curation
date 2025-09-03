@@ -3,6 +3,7 @@ import { Button, message, Popconfirm } from 'antd'
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { fetchDeletePackage } from '@/lib/package'
+import { DeleteOutlined } from '@ant-design/icons'
 
 interface Props {
   packageId: string
@@ -39,6 +40,7 @@ const PackageDeleteButton = ({ packageId }: Props) => {
         danger
         onClick={() => setIsOpen(true)}
         loading={isPending}
+        icon={<DeleteOutlined />}
       >
         삭제
       </Button>

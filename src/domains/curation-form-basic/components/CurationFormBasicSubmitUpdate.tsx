@@ -3,43 +3,27 @@ import { useMutation } from '@tanstack/react-query'
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'next/router'
 import { message } from 'antd'
+import { UpdateCurationRequest } from '@/pages/api/curation/update-curation'
+import { fetchUpdateCuration } from '@/lib/curation'
 
 interface Props {
   packageIds: string[]
-  form: FormInstance<CreateCurationRequest>
+  form: FormInstance<UpdateCurationRequest>
 }
 
-const CurationFormSubmitUpdate = ({ form, packageIds }: Props) => {
+const CurationFormBasicSubmitUpdate = ({ form, packageIds }: Props) => {
   const queryClient = useQueryClient()
   const router = useRouter()
   const { id } = router.query
 
   const { mutate: updateCuration, isPending } = useMutation({
-    mutationFn: async (data: CreateCurationRequest) => {
-      const response = await fetch(
-        `http://localhost:3000/api/curations/${id}`,
-        {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(data),
-        },
-      )
-
-      if (!response.ok) {
-        const errorData = await response.text()
-        throw new Error(`HTTP ${response.status}: ${errorData}`)
-      }
-
-      return response.json()
-    },
-    onSuccess: (updatedData) => {
+    mutationFn: (data: UpdateCurationRequest) => fetchUpdateCuration(data),
+    onSuccess: () => {
       message.success('큐레이션 수정 완료')
-      queryClient.invalidateQueries({ queryKey: ['curations'] })
-      queryClient.setQueryData(['curation', id], updatedData)
+      queryClient.invalidateQueries({ queryKey: ['search-curation'] })
+      queryClient.invalidateQueries({ queryKey: ['get-curation', id] })
       form.resetFields()
-      router.push('/curation')
+      router.push('/workspace/curation')
     },
     onError: (error: Error) => {
       console.error('큐레이션 수정 에러:', error)
@@ -59,9 +43,10 @@ const CurationFormSubmitUpdate = ({ form, packageIds }: Props) => {
         const formData = {
           ...values,
           packageIds,
+          id: id as string,
         }
         console.log('전송할 데이터:', formData)
-        updateCuration(formData as CreateCurationRequest)
+        updateCuration(formData as UpdateCurationRequest)
       })
       .catch((error) => {
         console.error('폼 검증 에러:', error)
@@ -77,9 +62,9 @@ const CurationFormSubmitUpdate = ({ form, packageIds }: Props) => {
       loading={isPending}
       onClick={handleSubmit}
     >
-      수정하기
+      큐레이션 수정하기
     </Button>
   )
 }
 
-export default CurationFormSubmitUpdate
+export default CurationFormBasicSubmitUpdate

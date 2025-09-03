@@ -40,7 +40,7 @@ const CurationStateButton = ({ id, state }: Props) => {
       return response.json()
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['curations'] })
+      queryClient.invalidateQueries({ queryKey: ['search-curation'] })
     },
   })
 

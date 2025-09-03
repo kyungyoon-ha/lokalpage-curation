@@ -7,6 +7,7 @@ import formatCategory from '@/utils/formatCategory'
 import formatRegion from '@/utils/formatRegion'
 import { safeJsonParse } from '@/utils/safeJsonParse'
 import { Package } from '@/types/package'
+import { EditOutlined } from '@ant-design/icons'
 
 export const makeColumn = (
   router: ReturnType<typeof useRouter>,
@@ -97,9 +98,12 @@ export const makeColumn = (
       <Space>
         <Button
           size="small"
-          onClick={() => router.push(`/package/form?packageId=${record.id}`)}
+          onClick={() =>
+            router.push(`/workspace/package/form?packageId=${record.id}`)
+          }
+          icon={<EditOutlined />}
         >
-          ✏️ 수정
+          수정
         </Button>
         <PackageDeleteButton packageId={record.id} />
       </Space>

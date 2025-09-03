@@ -25,7 +25,7 @@ const PackageFormBasicSubmitCreate = ({ form }: Props) => {
     onSuccess: () => {
       message.success('패키지 저장 완료')
       queryClient.invalidateQueries({ queryKey: ['search-package'] })
-      router.push('/package')
+      router.push('/workspace/package')
     },
     onError: () => {
       message.error('패키지 저장 실패')

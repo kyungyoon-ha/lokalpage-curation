@@ -1,4 +1,4 @@
-import PackageForm from '../../domains/package-form'
+import PackageForm from '../../../domains/package-form'
 
 const PackageFormPage: React.FC = () => {
   return <PackageForm />

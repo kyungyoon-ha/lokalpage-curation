@@ -11,7 +11,7 @@ interface Props {
   form: FormInstance<CreateCurationRequest>
 }
 
-const CurationFormSubmitCreate = ({ form, packageIds }: Props) => {
+const CurationFormBasicSubmitCreate = ({ form, packageIds }: Props) => {
   const queryClient = useQueryClient()
   const router = useRouter()
 
@@ -19,8 +19,8 @@ const CurationFormSubmitCreate = ({ form, packageIds }: Props) => {
     mutationFn: (data: CreateCurationRequest) => fetchCreateCuration(data),
     onSuccess: () => {
       message.success('큐레이션 생성 완료')
-      queryClient.invalidateQueries({ queryKey: ['curations'] })
-      router.push('/curation')
+      queryClient.invalidateQueries({ queryKey: ['search-curation'] })
+      router.push('/workspace/curation')
     },
     onError: (error: Error) => {
       console.error('큐레이션 생성 에러:', error)
@@ -63,4 +63,4 @@ const CurationFormSubmitCreate = ({ form, packageIds }: Props) => {
   )
 }
 
-export default CurationFormSubmitCreate
+export default CurationFormBasicSubmitCreate

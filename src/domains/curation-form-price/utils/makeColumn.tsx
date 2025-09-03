@@ -3,6 +3,7 @@ import { CurationPackage } from '@/types/curationPackage'
 import { Button, Space } from 'antd'
 import CurationPriceTableDelete from '../components/CurationPriceTableDelete'
 import { formatNumber } from '@/utils/formatNumber'
+import { EditOutlined } from '@ant-design/icons'
 
 export const makeColumn = (
   onEditCurationPackage: (curationPackage: CurationPackage) => void,
@@ -35,15 +36,20 @@ export const makeColumn = (
     key: 'balance',
     render: (value: number) => <span>₱{formatNumber(value)}</span>,
   },
+
   {
-    title: '액션',
+    title: '가격 액션',
     key: 'action',
     align: 'center' as const,
-    width: 100,
+
     render: (data: CurationPackage) => (
       <Space>
-        <Button size="small" onClick={() => onEditCurationPackage(data)}>
-          ✏️ 수정
+        <Button
+          size="small"
+          onClick={() => onEditCurationPackage(data)}
+          icon={<EditOutlined />}
+        >
+          수정
         </Button>
         <CurationPriceTableDelete curationPackageId={data.id} />
       </Space>

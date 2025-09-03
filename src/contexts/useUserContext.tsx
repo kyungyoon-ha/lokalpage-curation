@@ -50,7 +50,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
 
     if (isLoginPage && initToken && initToken !== authToken) {
       message.success('이미 로그인 되었습니다.')
-      router.push('/curation')
+      router.push('/workspace/curation')
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authToken])

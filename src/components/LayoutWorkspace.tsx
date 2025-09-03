@@ -1,7 +1,7 @@
 import Header from '@/components/Header'
 // import Footer from '@/components/Footer'
 
-const Layout = ({ children }: { children: React.ReactNode }) => {
+const LayoutWorkspace = ({ children }: { children: React.ReactNode }) => {
   return (
     <div
       style={{
@@ -17,4 +17,4 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   )
 }
 
-export default Layout
+export default LayoutWorkspace
