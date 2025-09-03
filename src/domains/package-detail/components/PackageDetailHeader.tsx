@@ -1,5 +1,5 @@
 import { css } from '@emotion/react'
-import { Menu } from 'antd'
+import { Button, Flex, Menu } from 'antd'
 import { useEffect, useState } from 'react'
 import { Package } from '@/types/package'
 import { Schedule } from '@/types/schedule'
@@ -7,9 +7,16 @@ import { Schedule } from '@/types/schedule'
 interface Props {
   pkg: Package
   schedules: Schedule[]
+  setShowSummary: (showSummary: boolean) => void
+  showSummary: boolean
 }
 
-const PackageDetailHeader = ({ pkg, schedules }: Props) => {
+const PackageDetailHeader = ({
+  pkg,
+  schedules,
+  setShowSummary,
+  showSummary,
+}: Props) => {
   const [activeSection, setActiveSection] = useState('schedule')
 
   const handleMenuClick = (sectionId: string) => {
@@ -85,23 +92,32 @@ const PackageDetailHeader = ({ pkg, schedules }: Props) => {
   }, [pkg, schedules])
 
   return (
-    <div css={NavigationCSS}>
-      <Menu
-        mode="horizontal"
-        selectedKeys={[activeSection]}
-        items={menuItems}
-        onClick={(e) => {
-          console.log('Menu onClick event:', e)
-          handleMenuClick(e.key)
-        }}
-      />
-    </div>
+    <Flex css={NavigationCSS} align="center">
+      {!showSummary ? (
+        <Menu
+          mode="horizontal"
+          selectedKeys={[activeSection]}
+          items={menuItems}
+          style={{ width: '100%' }}
+          onClick={(e) => {
+            console.log('Menu onClick event:', e)
+            handleMenuClick(e.key)
+          }}
+        />
+      ) : (
+        <div style={{ width: '100%', height: 47 }}></div>
+      )}
+      <Button type="primary" onClick={() => setShowSummary(!showSummary)}>
+        {showSummary ? '상세보기' : '요약보기'}
+      </Button>
+    </Flex>
   )
 }
 
 export default PackageDetailHeader
 
 const NavigationCSS = css`
+  padding: 0 16px;
   background: white;
   border-bottom: 1px solid #f0f0f0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
