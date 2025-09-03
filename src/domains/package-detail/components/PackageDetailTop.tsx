@@ -18,6 +18,7 @@ const PackageDetailTop = ({
 }: Props) => {
   return (
     <Card
+      id="overview"
       bordered
       style={{
         width: '100%',

@@ -23,7 +23,7 @@ const ScheduleSlot = ({ totalDays, schedules, isEditable = false }: Props) => {
   }
 
   return (
-    <Card bordered css={WrapperCSS}>
+    <Card bordered css={WrapperCSS} id="schedule">
       <Title level={4}>✅ 일정표</Title>
       <Alert
         message="실제 스케줄과 오차가 있을 수 있습니다. 정확한 일정은 하단을 참고해주세요."

@@ -28,6 +28,7 @@ const PackageDetailInfo = ({ schedules, totalDays }: Props) => {
   return (
     <Card
       bordered
+      id="info"
       style={{
         borderRadius: 12,
         boxShadow: '0 2px 8px rgba(0,0,0,0.06)',

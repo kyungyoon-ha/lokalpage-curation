@@ -28,6 +28,7 @@ const PackageDetailCoupon = ({ coupons }: Props) => {
 
   return (
     <Card
+      id="coupon"
       bordered
       style={{
         width: '100%',

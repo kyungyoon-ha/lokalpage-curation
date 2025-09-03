@@ -182,7 +182,7 @@ const PackageDetailQuotation = ({ coupons }: Props) => {
   ]
 
   return (
-    <Card css={QuotationCardCSS}>
+    <Card css={QuotationCardCSS} id="quotation">
       <div css={HeaderCSS}>
         <Title level={3} css={TitleCSS}>
           📋 견적서

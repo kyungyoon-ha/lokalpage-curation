@@ -9,10 +9,10 @@ import PackageDetailInfo from './components/PackageDetailInfo'
 import PackageDetailCoupon from './components/PackageDetailCoupon'
 import PackageDetailLoading from './components/PackageDetailLoading'
 import PackageDetailQuotation from '@/domains/package-detail/components/PackageDetailQuotation'
+import PackageDetailHeader from '@/domains/package-detail/components/PackageDetailHeader'
 
 const PackageDetail = () => {
   const router = useRouter()
-
   const packageId = router.query.packageId as string
 
   const { getPackageQuery, getScheduleQuery } = usePackageDetail({
@@ -31,19 +31,23 @@ const PackageDetail = () => {
   if (!schedules) return <div css={WrapperCSS}>Schedules not found</div>
 
   return (
-    <Flex css={WrapperCSS} vertical gap={24} align="center">
-      <PackageDetailTop
-        title={pkg.title}
-        description={pkg.description}
-        categorys={pkg.categorys}
-        thumbnailUrl={pkg.thumbnailUrl}
-      />
-      <PackageDetailRecommendReason recommendReason={pkg.recommendReason} />
-      <ScheduleSlot totalDays={pkg.duration} schedules={schedules} />
-      <PackageDetailInfo schedules={schedules} totalDays={pkg.duration} />
-      <PackageDetailCoupon coupons={coupons} />
-      <PackageDetailQuotation coupons={coupons} />
-    </Flex>
+    <>
+      <PackageDetailHeader pkg={pkg} schedules={schedules} />
+
+      <Flex css={WrapperCSS} vertical gap={24} align="center">
+        <PackageDetailTop
+          title={pkg.title}
+          description={pkg.description}
+          categorys={pkg.categorys}
+          thumbnailUrl={pkg.thumbnailUrl}
+        />
+        <PackageDetailRecommendReason recommendReason={pkg.recommendReason} />
+        <ScheduleSlot totalDays={pkg.duration} schedules={schedules} />
+        <PackageDetailInfo schedules={schedules} totalDays={pkg.duration} />
+        <PackageDetailCoupon coupons={coupons} />
+        <PackageDetailQuotation coupons={coupons} />
+      </Flex>
+    </>
   )
 }
 
