@@ -19,8 +19,10 @@ const UserContext = createContext<UserContextType | null>(null)
 export const UserProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter()
   const isLoginPage = router.pathname === '/' || router.pathname === '/sign-up'
+  const isWorkspaceRoute = router.pathname.startsWith('/workspace')
   const [authToken, setAuthToken] = useState<string | null>(null)
-
+  console.log('isLoginPage', isLoginPage)
+  console.log('isWorkspaceRoute', isWorkspaceRoute)
   useEffect(() => {
     const initAuthToken = getLocalStorage('authToken')
     if (authToken !== initAuthToken) {
@@ -31,7 +33,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
   const { data } = useQuery({
     queryKey: ['get-my-info', authToken],
     queryFn: () => fetchGetMyInfo(authToken),
-    enabled: !isLoginPage && !!authToken,
+    enabled: !isLoginPage && !isWorkspaceRoute && !!authToken,
   })
 
   const logout = () => {
@@ -42,13 +44,18 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const initToken = getLocalStorage('authToken')
-    if (!isLoginPage && !initToken) {
+    if (!isLoginPage && isWorkspaceRoute && !initToken) {
       setAuthToken(null)
       message.warning('다시 로그인해 주세요.')
       router.replace('/')
     }
 
-    if (isLoginPage && initToken && initToken !== authToken) {
+    if (
+      isLoginPage &&
+      isWorkspaceRoute &&
+      initToken &&
+      initToken !== authToken
+    ) {
       message.success('이미 로그인 되었습니다.')
       router.push('/workspace/curation')
     }

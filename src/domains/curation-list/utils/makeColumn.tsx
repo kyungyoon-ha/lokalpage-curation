@@ -96,7 +96,7 @@ export const makeColumn = (
     key: 'link',
     align: 'center' as const,
     render: (_: unknown, record: Curation) => (
-      <Link href={`/curation/${record.id}`} passHref>
+      <Link href={`/curation/${record.id}`} passHref target="_blank">
         <Button size="small" icon={<LinkOutlined />}>
           바로가기
         </Button>
