@@ -238,11 +238,11 @@ const PackageDetailQuotation = ({ coupons }: Props) => {
               <Text css={SummaryLabelCSS}>총 예약금</Text>
               <div css={PriceRowCSS}>
                 <Text css={SummaryOriginalPriceCSS}>
-                  ₩{totalDeposit.toLocaleString()}
+                  ₩{totalDeposit?.toLocaleString()}
                 </Text>
                 {coupons && coupons.length > 0 && (
                   <Text css={SummaryFinalPriceCSS}>
-                    ₩{finalDeposit.toLocaleString()}
+                    ₩{finalDeposit?.toLocaleString()}
                   </Text>
                 )}
               </div>
@@ -254,11 +254,11 @@ const PackageDetailQuotation = ({ coupons }: Props) => {
               <Text css={SummaryLabelCSS}>총 잔금</Text>
               <div css={PriceRowCSS}>
                 <Text css={SummaryOriginalPriceCSS}>
-                  ₱{totalBalance.toLocaleString()}
+                  ₱{totalBalance?.toLocaleString()}
                 </Text>
                 {coupons && coupons.length > 0 && (
                   <Text css={SummaryFinalPriceCSS}>
-                    ₱{finalBalance.toLocaleString()}
+                    ₱{finalBalance?.toLocaleString()}
                   </Text>
                 )}
               </div>

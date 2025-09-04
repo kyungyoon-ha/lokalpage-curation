@@ -2,6 +2,8 @@ import { useRouter } from 'next/router'
 import { ColumnsType } from 'antd/es/table'
 import { Button, Space } from 'antd'
 import { Schedule } from '../../../types/schedule'
+import { EditOutlined } from '@ant-design/icons'
+import PackageFormScheduleTableDelete from '../components/PackageFormScheduleTableDelete'
 
 export const makeColumn = (
   router: ReturnType<typeof useRouter>,
@@ -55,21 +57,14 @@ export const makeColumn = (
     align: 'center' as const,
     render: (_: unknown, record: Schedule) => (
       <Space>
-        <Button size="small" onClick={() => onEditSchedule(record)}>
-          ✏️ 수정
-        </Button>
         <Button
           size="small"
-          danger
-          onClick={() => {
-            if (confirm('정말 삭제하시겠습니까?')) {
-              // 삭제 로직 구현
-              console.log('Delete schedule:', record.id)
-            }
-          }}
+          onClick={() => onEditSchedule(record)}
+          icon={<EditOutlined />}
         >
-          🗑️ 삭제
+          수정
         </Button>
+        <PackageFormScheduleTableDelete scheduleId={record.id} />
       </Space>
     ),
   },

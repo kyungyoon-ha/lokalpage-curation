@@ -17,8 +17,17 @@ const ScheduleSlotDetailFormModalCreate = ({ schedule, onSuccess }: Props) => {
     },
   })
 
+  const handleClick = () => {
+    if (!schedule?.title) return message.error('제목을 입력해주세요')
+    if (!schedule?.day) return message.error('일차를 입력해주세요')
+    if (!schedule?.startTime) return message.error('시작 시간을 입력해주세요')
+    if (!schedule?.duration) return message.error('소요 시간을 입력해주세요')
+
+    createSchedule()
+  }
+
   return (
-    <Button type="primary" onClick={() => createSchedule()}>
+    <Button type="primary" onClick={handleClick}>
       생성하기
     </Button>
   )

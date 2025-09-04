@@ -26,7 +26,7 @@ const CurationPriceTable = ({ curationId, packageId }: Props) => {
   } = useCurationPriceUpdate()
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['list-curation-package', curationId, packageId],
+    queryKey: ['get-curation-package', curationId, packageId],
     queryFn: () => fetchGetCurationPackage({ curationId, packageId }),
     enabled: !!curationId && !!packageId,
   })

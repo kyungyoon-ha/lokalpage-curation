@@ -21,8 +21,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
   const isLoginPage = router.pathname === '/' || router.pathname === '/sign-up'
   const isWorkspaceRoute = router.pathname.startsWith('/workspace')
   const [authToken, setAuthToken] = useState<string | null>(null)
-  console.log('isLoginPage', isLoginPage)
-  console.log('isWorkspaceRoute', isWorkspaceRoute)
+
   useEffect(() => {
     const initAuthToken = getLocalStorage('authToken')
     if (authToken !== initAuthToken) {

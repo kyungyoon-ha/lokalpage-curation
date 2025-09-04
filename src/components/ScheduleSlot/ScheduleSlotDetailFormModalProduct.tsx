@@ -1,8 +1,9 @@
-import useListProducts from '@/hooks/useListProducts'
 import { Button, Flex, Modal, Select } from 'antd'
 import { useState } from 'react'
 import productItinerary from '@/data/productItinerary'
 import { css } from '@emotion/react'
+import { useQuery } from '@tanstack/react-query'
+import { fetchListSimpleProduct } from '@/lib/product'
 
 interface Props {
   onProductSelect?: (productData: {
@@ -21,11 +22,16 @@ const ScheduleSlotDetailFormModalProduct = ({ onProductSelect }: Props) => {
     null,
   )
 
-  const { listProductsQuery } = useListProducts({
-    productIds: [],
+  // const { listProductsQuery } = useListProducts({
+  //   productIds: [],
+  // })
+
+  const { data } = useQuery({
+    queryKey: ['list-simple-products'],
+    queryFn: () => fetchListSimpleProduct({ productIds: [] }),
   })
 
-  const allProducts = listProductsQuery.data || []
+  const allProducts = data?.products || []
 
   const selectedProductItinerary = selectedProductId
     ? productItinerary[selectedProductId]

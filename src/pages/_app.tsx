@@ -17,6 +17,14 @@ import { UserProvider } from '@/contexts/useUserContext'
 // import { AxiosError } from 'axios'
 import LayoutLogin from '@/components/LayoutLogin'
 import LayoutDefault from '@/components/LayoutDefault'
+import { message } from 'antd'
+
+// message 설정
+message.config({
+  top: 100,
+  duration: 3,
+  maxCount: 3,
+})
 
 function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter()

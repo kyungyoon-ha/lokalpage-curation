@@ -52,6 +52,7 @@ const CurationPriceTableFormModal = ({
     onSuccess: () => {
       message.success('패키지가 성공적으로 생성되었습니다.')
       queryClient.invalidateQueries({ queryKey: ['get-curation-package'] })
+      queryClient.invalidateQueries({ queryKey: ['list-products'] })
       onCancel()
       form.resetFields()
     },
@@ -65,6 +66,7 @@ const CurationPriceTableFormModal = ({
     onSuccess: () => {
       message.success('패키지가 성공적으로 수정되었습니다.')
       queryClient.invalidateQueries({ queryKey: ['get-curation-package'] })
+      queryClient.invalidateQueries({ queryKey: ['list-products'] })
       onCancel()
       form.resetFields()
     },

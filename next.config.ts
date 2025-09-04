@@ -21,6 +21,9 @@ const nextConfig = {
       'www.naver.com',
       'source.unsplash.com',
       'fastly.picsum.photos',
+      'github.com',
+      'postimg.cc',
+      'i.postimg.cc',
     ],
   },
   transpilePackages: [

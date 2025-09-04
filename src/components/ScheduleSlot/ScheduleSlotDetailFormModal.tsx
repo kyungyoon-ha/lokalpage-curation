@@ -156,6 +156,10 @@ const ScheduleSlotDetailFormModal = ({
           </Radio.Group>
         </Form.Item>
 
+        <Form.Item name="productId" label="productId" hidden>
+          <InputNumber style={{ width: '100%' }} />
+        </Form.Item>
+
         <Form.Item
           name="day"
           label="일차"

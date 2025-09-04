@@ -55,6 +55,7 @@ const CurationDetailCard = ({ pkg, curationId, curationPackages }: Props) => {
               width={200}
               height={200}
               css={ImageCSS}
+              unoptimized
             />
           ) : (
             <div css={ImagePlaceholderCSS} />
@@ -83,13 +84,13 @@ const CurationDetailCard = ({ pkg, curationId, curationPackages }: Props) => {
               <div css={PriceRowCSS}>
                 <span css={PriceLabelCSS}>총 예약금:</span>
                 <span css={PriceValueCSS}>
-                  ₩{totalDeposit.toLocaleString()}
+                  ₩{totalDeposit?.toLocaleString()}
                 </span>
               </div>
               <div css={PriceRowCSS}>
                 <span css={PriceLabelCSS}>총 잔금:</span>
                 <span css={PriceValueCSS}>
-                  ₱{totalBalance.toLocaleString()}
+                  ₱{totalBalance?.toLocaleString()}
                 </span>
               </div>
             </div>
@@ -196,6 +197,7 @@ const ImageCSS = css`
   object-fit: cover;
   border-radius: 16px;
   display: block;
+  object-position: bottom;
 `
 
 const InfoWrapperCSS = css`

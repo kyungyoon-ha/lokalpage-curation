@@ -70,7 +70,7 @@ const PackageDetail = () => {
           <PackageDetailQuotation coupons={coupons} />
         </Flex>
       ) : (
-        <PackageDetailSummary curation={curation} />
+        <PackageDetailSummary curation={curation} coupons={coupons} />
       )}
     </>
   )

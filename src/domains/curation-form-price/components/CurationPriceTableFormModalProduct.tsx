@@ -64,7 +64,6 @@ const CurationPriceTableFormModalProduct = ({ productId, form }: Props) => {
         price.money?.currencyCode === 'PHP' &&
         price.amountType === amountType,
     )
-    console.log({ option })
 
     return {
       deposit: deposit ? deposit.money?.amount * amount : 0,

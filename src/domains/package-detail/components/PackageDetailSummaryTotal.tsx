@@ -1,22 +1,43 @@
 import { Typography } from 'antd'
 import { css } from '@emotion/react'
+import { CurationPackage } from '@/types/curationPackage'
+import { Coupon } from '@/types/coupon'
 
 const { Text } = Typography
 
 interface Props {
-  grandTotal: number
+  curationPackages: CurationPackage[]
+  coupons: Coupon[]
 }
 
-const PackageDetailSummaryTotal = ({ grandTotal }: Props) => {
+const PackageDetailSummaryTotal = ({ curationPackages, coupons }: Props) => {
+  const totalDeposit = curationPackages.reduce(
+    (sum: number, cp: CurationPackage) => sum + cp.deposit,
+    0,
+  )
+  const totalBalance = curationPackages.reduce(
+    (sum: number, cp: CurationPackage) => sum + cp.balance,
+    0,
+  )
+
+  const finalDeposit =
+    totalDeposit -
+    (coupons ? coupons.reduce((sum, coupon) => sum + coupon.deposit, 0) : 0)
+  const finalBalance =
+    totalBalance -
+    (coupons ? coupons.reduce((sum, coupon) => sum + coupon.balance, 0) : 0)
+
   return (
     <div css={TotalSectionCSS}>
       <div css={TotalRowCSS}>
-        <Text css={TotalLabelCSS}>합계(공급가액/KRW):</Text>
-        <Text css={TotalValueCSS}>₩{grandTotal.toLocaleString()}</Text>
+        <Text css={TotalLabelCSS}>잔금 합계(₱):</Text>
+        <Text css={TotalValueCSS}>{finalBalance?.toLocaleString()} 페소</Text>
       </div>
       <div css={TotalRowCSS}>
-        <Text css={TotalLabelCSS}>총합계(KRW):</Text>
-        <Text css={GrandTotalValueCSS}>₩{grandTotal.toLocaleString()}</Text>
+        <Text css={TotalLabelCSS}>예약금 합계(₩):</Text>
+        <Text css={GrandTotalValueCSS}>
+          {finalDeposit?.toLocaleString()} 원
+        </Text>
       </div>
     </div>
   )
@@ -65,11 +86,11 @@ const TotalValueCSS = css`
 `
 
 const GrandTotalValueCSS = css`
-  font-size: 20px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 600;
   color: #ff6b35;
 
   @media (max-width: 768px) {
-    font-size: 18px;
+    font-size: 14px;
   }
 `

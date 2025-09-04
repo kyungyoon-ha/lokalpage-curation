@@ -82,7 +82,7 @@ const productItinerary: Record<number, ProductItinerary> = {
   // 6: 오슬롭 + 모알보알
   6: {
     startTime: '03:00',
-    duration: 12,
+    duration: 15,
     itinerary: [
       '03:00~04:00 숙소 픽업 (공항, 스파도 가능 / 이동 중 졸리비 조식 제공)',
       '06:00 오슬롭 도착 및 필수 안전 교육',
@@ -140,7 +140,7 @@ const productItinerary: Record<number, ProductItinerary> = {
   // 11: 골드호핑
   11: {
     startTime: '09:30',
-    duration: 6,
+    duration: 8,
     itinerary: [
       '09:30 이전 호텔 픽업',
       '09:40 출항 및 레크리에이션 (공연 및 사진촬영)',
@@ -156,7 +156,7 @@ const productItinerary: Record<number, ProductItinerary> = {
   // 12: 골드호핑 + 액티비티
   12: {
     startTime: '09:30',
-    duration: 6,
+    duration: 8,
     itinerary: [
       '09:30 이전 호텔 픽업',
       '09:40 출항 및 레크리에이션 (공연 및 사진촬영)',
