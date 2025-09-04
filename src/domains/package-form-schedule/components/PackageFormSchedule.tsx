@@ -2,8 +2,8 @@ import ScheduleSlot from '@/components/ScheduleSlot'
 import { useQuery } from '@tanstack/react-query'
 import LoadingFullPage from '@/components/LoadingFullPage'
 import { Flex } from 'antd'
-import PackageFormScheduleTable from './PackageFormScheduleTable'
 import { fethListSchedule } from '@/lib/schedule'
+import PackageFormScheduleTable from '@/domains/package-form-schedule/components/PackageFormScheduleTable'
 
 interface Props {
   totalDays: number

@@ -3,7 +3,7 @@ import { ColumnsType } from 'antd/es/table'
 import { Button, Space } from 'antd'
 import { Schedule } from '../../../types/schedule'
 import { EditOutlined } from '@ant-design/icons'
-import PackageFormScheduleTableDelete from '../components/PackageFormScheduleTableDelete'
+import PackageFormScheduleTableDelete from '../../package-form-schedule/components/PackageFormScheduleTableDelete'
 
 export const makeColumn = (
   router: ReturnType<typeof useRouter>,

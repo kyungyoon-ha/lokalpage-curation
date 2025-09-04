@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router'
 import { Card, Space, Table, Typography, Button } from 'antd'
-import { makeColumn } from '../utils/makeColumn'
+import { makeColumn } from '../../package-form-basic/utils/makeColumn'
 import { Schedule } from '../../../types/schedule'
 import ScheduleSlotDetailFormModal from '../../../components/ScheduleSlot/ScheduleSlotDetailFormModal'
 import useScheduleModal from '@/components/ScheduleSlot/useScheduleModal'

@@ -133,7 +133,7 @@ const CouponEditModal = ({
             style={{ width: '100%' }}
             placeholder="잔액을 입력하세요"
             min={0}
-            addonBefore="₩"
+            addonBefore="₱"
           />
         </Form.Item>
 

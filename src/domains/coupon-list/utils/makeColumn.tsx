@@ -28,7 +28,7 @@ export const makeColumn = (
     key: 'balance',
     width: 100,
     align: 'center' as const,
-    render: (balance: number) => `₩${formatNumber(balance)}`,
+    render: (balance: number) => `₱${formatNumber(balance)}`,
   },
   {
     title: '예약금 할인',
@@ -47,6 +47,7 @@ export const makeColumn = (
     render: (category: CouponCategory) => {
       const colorMap = {
         CACAOTREE_COUPON: { color: 'blue', label: '카카오트리' },
+        RESTAURANT_COUPON: { color: 'red', label: '식당' },
         CAR_COUPON: { color: 'green', label: '차량' },
         B2B_COUPON: { color: 'purple', label: 'B2B' },
         VIP_COUPON: { color: 'gold', label: 'VIP' },

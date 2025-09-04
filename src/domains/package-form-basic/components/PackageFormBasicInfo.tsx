@@ -73,14 +73,14 @@ const PackageFormBasicInfo: React.FC = () => {
         rules={[{ required: true, message: '기간을 선택하세요.' }]}
       >
         <Select placeholder="기간을 선택하세요">
-          <Option value="1">1박</Option>
-          <Option value="2">2박</Option>
-          <Option value="3">3박</Option>
-          <Option value="4">4박</Option>
-          <Option value="5">5박</Option>
-          <Option value="6">6박</Option>
-          <Option value="7">7박</Option>
-          <Option value="8">8박</Option>
+          <Option value="1">1일</Option>
+          <Option value="2">2일</Option>
+          <Option value="3">3일</Option>
+          <Option value="4">4일</Option>
+          <Option value="5">5일</Option>
+          <Option value="6">6일</Option>
+          <Option value="7">7알</Option>
+          <Option value="8">8일</Option>
         </Select>
       </Form.Item>
       <Form.Item

@@ -3,6 +3,7 @@ export type CouponCategory =
   | 'CAR_COUPON'
   | 'B2B_COUPON'
   | 'VIP_COUPON'
+  | 'RESTAURANT_COUPON'
 
 export interface Coupon {
   id: string

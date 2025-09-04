@@ -99,11 +99,23 @@ export const makeColumn = (
         <Button
           size="small"
           onClick={() =>
-            router.push(`/workspace/package/form?packageId=${record.id}`)
+            router.push(`/workspace/package/form-basic?packageId=${record.id}`)
           }
           icon={<EditOutlined />}
         >
-          수정
+          정보수정
+        </Button>
+
+        <Button
+          size="small"
+          onClick={() =>
+            router.push(
+              `/workspace/package/form-schedule?packageId=${record.id}`,
+            )
+          }
+          icon={<EditOutlined />}
+        >
+          일정수정
         </Button>
         <PackageDeleteButton packageId={record.id} />
       </Space>
