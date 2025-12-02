@@ -29,14 +29,8 @@ const CurationDetailCard = ({ pkg, curationId, curationPackages }: Props) => {
   const coupons = data?.data || []
   if (isLoading) return <LoadingFullPage />
 
-  let totalDeposit = curationPackages.reduce(
-    (acc, cur) => acc + cur.deposit * cur.amount,
-    0,
-  )
-  let totalBalance = curationPackages.reduce(
-    (acc, cur) => acc + cur.balance * cur.amount,
-    0,
-  )
+  let totalDeposit = curationPackages.reduce((acc, cur) => acc + cur.deposit, 0)
+  let totalBalance = curationPackages.reduce((acc, cur) => acc + cur.balance, 0)
 
   coupons.forEach((coupon) => {
     totalDeposit -= coupon.deposit

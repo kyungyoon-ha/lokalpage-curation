@@ -32,7 +32,7 @@ const PackageDetailSummaryInfo = ({ curation }: Props) => {
         </div>
         <div css={InfoRowCSS}>
           <Text css={InfoLabelCSS}>수신인:</Text>
-          <Text css={InfoValueCSS}>{curation.customerName}님</Text>
+          <Text css={InfoValueCSS}>{curation.customerName}</Text>
         </div>
       </div>
 
